@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Documentation System | AI Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/project-page.css">
+    <style>
+        .metric-strip { display: flex; flex-wrap: wrap; gap: 28px; margin: 8px 0 32px; padding: 16px 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; }
+        .metric-strip .metric { display: flex; flex-direction: column; gap: 2px; }
+        .metric-strip .metric .num { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.1; }
+        .metric-strip .metric .lbl { font-size: 11.5px; color: var(--text-secondary); letter-spacing: .2px; text-transform: uppercase; }
+        .diagram-caption { font-size: 0.85rem; color: #6b7280; margin: 0 0 24px; font-style: italic; }
+        .conf-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.92rem; }
+        .conf-table th, .conf-table td { text-align: left; padding: 10px 14px; border: 1px solid var(--border); vertical-align: top; }
+        .conf-table th { background: var(--bg-secondary); }
+        .table-wrap { overflow-x: auto; }
+        /* Diagram styling — local to this page */
+        .arch-diagram { width: 100%; max-width: 780px; height: auto; margin: 24px 0 8px; display: block; font-family: 'Inter', sans-serif; }
+        @media (max-width: 720px) { .arch-diagram .t-sub, .arch-diagram .t-inner { font-size: 10px; } .arch-diagram .t-title, .arch-diagram .t-node-title { font-size: 13px; } }
+        .arch-diagram .box { fill: #ffffff; stroke: #c7c9d1; stroke-width: 1.5; }
+        .arch-diagram .box-accent { fill: #eef0ff; stroke: #4F46E5; stroke-width: 1.5; }
+        .arch-diagram .box-node { fill: #0f1226; stroke: #1f2340; stroke-width: 1.5; }
+        .arch-diagram .box-inner { fill: #1b2040; stroke: #2a2f55; stroke-width: 1; }
+        .arch-diagram .box-fabric { fill: #4F46E5; stroke: #3b35b8; stroke-width: 1.5; }
+        .arch-diagram .t-title { font-size: 13px; font-weight: 700; fill: #111827; }
+        .arch-diagram .t-sub { font-size: 10.5px; fill: #4b5563; }
+        .arch-diagram .t-node-title { font-size: 14px; font-weight: 700; fill: #f4f5fb; }
+        .arch-diagram .t-node-sub { font-size: 10.5px; fill: #aeb4d4; }
+        .arch-diagram .t-inner { font-size: 10.5px; fill: #cdd2f2; font-family: 'Inter', monospace; }
+        .arch-diagram .t-col { font-size: 11px; font-weight: 700; fill: #4F46E5; letter-spacing: .6px; }
+        .arch-diagram .t-fabric { font-size: 12px; font-weight: 700; fill: #ffffff; letter-spacing: .3px; }
+        .arch-diagram .link { stroke: #4F46E5; stroke-width: 2; fill: none; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">AI Portfolio</a>
+            <ul class="nav-menu">
+                <li><a href="../index.html#projects">All Projects</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Header -->
+    <section class="project-header">
+        <div class="container">
+            <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
+            <h1 class="project-page-title">Architecture Documentation System</h1>
+            <p class="project-page-tagline">One markdown master &rarr; brief, full design document, workbooks, wiki and field guide that cannot drift apart</p>
+            <div class="project-page-badges">
+                <span class="badge">Client Engagement</span>
+                <span class="badge">Large Pharmaceutical Client</span>
+                <span class="badge">Docs-as-Code</span>
+                <span class="badge">AI-Assisted</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Content -->
+    <section class="project-content">
+        <div class="container">
+            <div class="readme-content">
+                <p class="lead">The high-level design for a data-warehouse-to-lakehouse migration at a large pharmaceutical client, built as a <em>system</em> rather than a Word file. One markdown master holds every fact and decision with its evidence. A build step generates every document the engagement needs: a 15-minute decision brief, a full design document, Excel workbooks, a wiki page and an onboarding field guide. Meetings feed rulings in; a release log records exactly what went out, to whom and when.</p>
+
+                <div class="metric-strip" aria-label="Headline metrics">
+                    <div class="metric"><span class="num">~53K</span><span class="lbl">words in the full edition</span></div>
+                    <div class="metric"><span class="num">~250 pp</span><span class="lbl">full edition &middot; 128 tables</span></div>
+                    <div class="metric"><span class="num">26</span><span class="lbl">versioned builds</span></div>
+                    <div class="metric"><span class="num">14</span><span class="lbl">figures, all from generators</span></div>
+                    <div class="metric"><span class="num">~50</span><span class="lbl">meetings processed</span></div>
+                    <div class="metric"><span class="num">45</span><span class="lbl">review comments answered in place</span></div>
+                </div>
+
+                <h2>The Problem</h2>
+                <p>A large migration design document gets edited by many hands, reviewed in many rooms, and re-issued every week. The usual result is several Word files that each hold a slightly different truth: the brief says one thing, the full document another, the spreadsheet a third. Decisions made in a meeting reach one copy and not the others. Diagrams go stale because nobody can maintain them. Reviewers cannot see what changed between versions.</p>
+                <p>The delivery team had a second problem: people knew parts of the platform well, but not how the parts connect from end to end. The design document had to double as the material that teaches a new engineer the whole chain.</p>
+
+                <h2>The System: One Source, Many Renders</h2>
+                <svg class="arch-diagram" viewBox="0 0 820 500" role="img" aria-label="Documentation pipeline: meetings, review comments and evidence flow into one markdown master, which builds a decision brief, full design document, workbooks, wiki page, field guide and review document">
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M0,0 L10,5 L0,10 z" fill="#4F46E5"/>
+                        </marker>
+                    </defs>
+
+                    <text x="120" y="26" text-anchor="middle" class="t-col">INPUTS</text>
+                    <text x="410" y="26" text-anchor="middle" class="t-col">SOURCE (THE ONLY THING EDITED)</text>
+                    <text x="700" y="26" text-anchor="middle" class="t-col">GENERATED RENDERS</text>
+
+                    <!-- Inputs -->
+                    <rect x="20" y="60" width="200" height="70" rx="8" class="box"/>
+                    <text x="120" y="88" text-anchor="middle" class="t-title">Meetings</text>
+                    <text x="120" y="106" text-anchor="middle" class="t-sub">transcript &rarr; context &rarr; outcomes</text>
+                    <text x="120" y="120" text-anchor="middle" class="t-sub">rulings become versioned edits</text>
+
+                    <rect x="20" y="160" width="200" height="70" rx="8" class="box"/>
+                    <text x="120" y="188" text-anchor="middle" class="t-title">Reviewer comments</text>
+                    <text x="120" y="206" text-anchor="middle" class="t-sub">answered in place, anchors kept</text>
+                    <text x="120" y="220" text-anchor="middle" class="t-sub">open ones escalated to the architect</text>
+
+                    <rect x="20" y="260" width="200" height="70" rx="8" class="box"/>
+                    <text x="120" y="288" text-anchor="middle" class="t-title">Evidence</text>
+                    <text x="120" y="306" text-anchor="middle" class="t-sub">code and config analysis</text>
+                    <text x="120" y="320" text-anchor="middle" class="t-sub">environment checks, inventories</text>
+
+                    <line x1="220" y1="95" x2="278" y2="150" class="link" marker-end="url(#arrow)"/>
+                    <line x1="220" y1="195" x2="278" y2="195" class="link" marker-end="url(#arrow)"/>
+                    <line x1="220" y1="295" x2="278" y2="240" class="link" marker-end="url(#arrow)"/>
+
+                    <!-- Source node -->
+                    <rect x="280" y="44" width="260" height="336" rx="10" class="box-node"/>
+                    <text x="410" y="70" text-anchor="middle" class="t-node-title">Markdown master</text>
+                    <text x="410" y="88" text-anchor="middle" class="t-node-sub">version-controlled &middot; every fact cites its source</text>
+                    <rect x="298" y="104" width="224" height="40" rx="6" class="box-inner"/>
+                    <text x="410" y="128" text-anchor="middle" class="t-inner">core: decisions, design, scope</text>
+                    <rect x="298" y="152" width="224" height="40" rx="6" class="box-inner"/>
+                    <text x="410" y="176" text-anchor="middle" class="t-inner">deep chapters + appendices</text>
+                    <rect x="298" y="200" width="224" height="40" rx="6" class="box-inner"/>
+                    <text x="410" y="224" text-anchor="middle" class="t-inner">decision log (context / options / impact)</text>
+                    <rect x="298" y="248" width="224" height="40" rx="6" class="box-inner"/>
+                    <text x="410" y="272" text-anchor="middle" class="t-inner">figure generator scripts</text>
+                    <rect x="298" y="296" width="224" height="40" rx="6" class="box-inner"/>
+                    <text x="410" y="320" text-anchor="middle" class="t-inner">release log: what went out, when</text>
+                    <text x="410" y="362" text-anchor="middle" class="t-node-sub">build = also the sanitisation step</text>
+
+                    <!-- Renders -->
+                    <rect x="600" y="44" width="200" height="46" rx="8" class="box-accent"/>
+                    <text x="700" y="64" text-anchor="middle" class="t-title">Decision brief</text>
+                    <text x="700" y="80" text-anchor="middle" class="t-sub">Word &middot; a 15-minute read</text>
+                    <rect x="600" y="100" width="200" height="46" rx="8" class="box-accent"/>
+                    <text x="700" y="120" text-anchor="middle" class="t-title">Full design document</text>
+                    <text x="700" y="136" text-anchor="middle" class="t-sub">Word &middot; delivery, onboarding, audit</text>
+                    <rect x="600" y="156" width="200" height="46" rx="8" class="box-accent"/>
+                    <text x="700" y="176" text-anchor="middle" class="t-title">Excel workbooks</text>
+                    <text x="700" y="192" text-anchor="middle" class="t-sub">reference + delivery tracker</text>
+                    <rect x="600" y="212" width="200" height="46" rx="8" class="box-accent"/>
+                    <text x="700" y="232" text-anchor="middle" class="t-title">Wiki page</text>
+                    <text x="700" y="248" text-anchor="middle" class="t-sub">teach-from-zero render</text>
+                    <rect x="600" y="268" width="200" height="46" rx="8" class="box-accent"/>
+                    <text x="700" y="288" text-anchor="middle" class="t-title">Field guide</text>
+                    <text x="700" y="304" text-anchor="middle" class="t-sub">12 chapters &middot; HTML, Word, markdown</text>
+                    <rect x="600" y="324" width="200" height="46" rx="8" class="box-accent"/>
+                    <text x="700" y="344" text-anchor="middle" class="t-title">Review-response doc</text>
+                    <text x="700" y="360" text-anchor="middle" class="t-sub">reviewer&rsquo;s file + answers inline</text>
+
+                    <line x1="540" y1="120" x2="598" y2="67" class="link" marker-end="url(#arrow)"/>
+                    <line x1="540" y1="150" x2="598" y2="123" class="link" marker-end="url(#arrow)"/>
+                    <line x1="540" y1="180" x2="598" y2="179" class="link" marker-end="url(#arrow)"/>
+                    <line x1="540" y1="230" x2="598" y2="235" class="link" marker-end="url(#arrow)"/>
+                    <line x1="540" y1="260" x2="598" y2="291" class="link" marker-end="url(#arrow)"/>
+                    <line x1="540" y1="300" x2="598" y2="347" class="link" marker-end="url(#arrow)"/>
+
+                    <!-- Rule bar -->
+                    <rect x="20" y="410" width="780" height="70" rx="10" class="box-fabric"/>
+                    <text x="410" y="438" text-anchor="middle" class="t-fabric">Generated files are never hand-edited &middot; one version number across every render</text>
+                    <text x="410" y="460" text-anchor="middle" class="t-fabric">A change is made in the master, then everything is rebuilt</text>
+                </svg>
+                <p class="diagram-caption">The pipeline. Meetings, review comments and evidence change only the master. Every document the client sees is built from it, so no two documents can say different things.</p>
+
+                <h2>Two Tracks, One Corpus</h2>
+                <p>Decision-makers and the delivery team need different documents, but two separately edited documents drift within a week. So there are two <em>tracks</em> built from one corpus:</p>
+                <div class="table-wrap">
+                <table class="conf-table">
+                    <tr><th>Track</th><th>Audience</th><th>Length</th><th>Purpose</th></tr>
+                    <tr><td><strong>Decision brief</strong></td><td>Architects, client leadership</td><td>~12 pages</td><td>Decisions, rationale, figures, open items</td></tr>
+                    <tr><td><strong>Full design document</strong></td><td>Delivery team, onboarding, audit</td><td>~250 pages</td><td>Everything in the brief, plus as-is walkthrough, conversion rulebook, test strategy, cutover runbook, environments, risks and RACI</td></tr>
+                </table>
+                </div>
+                <p>Core content is written once. The full edition includes the same text and then goes deeper; it never restates a decision in its own words. The executive summary sits at the front of both, so the long version is still a 15-minute read for someone who stops after the summary. Every deep section cites its evidence, which is what makes the length credible rather than suspicious.</p>
+
+                <h2>Meetings In, Releases Out</h2>
+                <ul>
+                    <li><strong>Meeting pipeline.</strong> Each of the ~50 meetings becomes a folder with a transcript, the context, and the outcomes. Rulings flow from the outcomes into the master as versioned edits. In one evening the master absorbed 15 architect rulings across the brief, the full edition, the workbooks and the figures, with no drift.</li>
+                    <li><strong>Decision log.</strong> Each decision is recorded ADR-style: context, the alternatives considered, and the consequences. Items are marked <em>proposed</em> until the architect rules, then <em>decided</em>.</li>
+                    <li><strong>Release log.</strong> Every slice that leaves the team is recorded: date, version, recipients, and what changed. The team never contradicts itself in two rooms, because the record of what each room has seen is one table.</li>
+                    <li><strong>Weekly slices.</strong> The document moves forward in small, reviewable versions, 26 builds from the first draft to the current edition, rather than one large drop nobody can review.</li>
+                </ul>
+
+                <h2>Answering Review Comments Where They Were Made</h2>
+                <p>A reviewer said it was hard to trace changes across two documents. The answer was a second build path. It starts from the reviewer&rsquo;s own commented Word file, keeps all 45 comment anchors in place, and inserts a highlighted response under each one: 40 answered directly, 5 flagged for the architect. Where an answer changed the text, the new wording is quoted inline, so the reviewer never needs a second file. The master and the main build stay the only source of truth; the review document is a view for one round, never edited by hand.</p>
+
+                <h2>Diagrams That Can Be Maintained</h2>
+                <p>The rule is simple: if a diagram cannot be regenerated, it is not drawn. All 14 figures come from generator scripts. The current-state, in-flight and future-state views come from one script with shared geometry, so the three stay in sync when the design changes.</p>
+
+                <h2>The Field Guide: Onboarding From Zero</h2>
+                <p>The same corpus feeds a 12-chapter field guide of about 14,800 words with 16 generated figures, delivered as HTML, Word and markdown. It takes a new engineer from &ldquo;why this project exists&rdquo; through the platform, the data layers, how one table gets loaded, the migration patterns, the design, code conversion and cutover, to the numbers, a FAQ and a glossary. Each chapter ends with a self-check, and every statement is marked as verified, testimony, open or careful.</p>
+
+                <h2>What I Learned</h2>
+                <ul>
+                    <li><strong>Drift is the real enemy of long documents.</strong> Once a hand-edited Word copy held content the master lacked. The fix was a round-trip extractor that pulls the master back out of the document, verified paragraph by paragraph, and then one rule: edit the master, run the build, never touch a generated file.</li>
+                    <li><strong>Length must be evidence, never padding.</strong> A 250-page document survives review only when every section traces to a meeting, an extract or an analysis.</li>
+                    <li><strong>Mark the status of every claim.</strong> <em>Proposed</em> versus <em>decided</em>, and where each count came from, saved more arguments than any diagram.</li>
+                    <li><strong>Make the method reusable.</strong> The system is now a reusable toolkit in my engineering library: 7 recipes, 7 parameterised templates, and a learning log so each fix is made only once.</li>
+                </ul>
+
+                <h2>Tech Stack</h2>
+                <div class="project-tech" style="margin-bottom: 32px;">
+                    <span class="tech-badge">Markdown</span>
+                    <span class="tech-badge">Pandoc</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">python-docx</span>
+                    <span class="tech-badge">openpyxl</span>
+                    <span class="tech-badge">draw.io CLI</span>
+                    <span class="tech-badge">Self-hosted wiki</span>
+                    <span class="tech-badge">Claude</span>
+                </div>
+
+                <p style="font-size: 0.9rem; color: #6b7280; font-style: italic;">Client material is confidential. This page describes the documentation method only; the client, its systems and the design content are not shown. A walkthrough of the method with a sample project is available on request.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 AI Portfolio. Built with passion for AI systems.</p>
+        </div>
+    </footer>
+</body>
+</html>

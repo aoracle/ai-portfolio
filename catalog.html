@@ -87,9 +87,49 @@
                 <td class="cat-summary">450+ real legal documents (1940–2026) extracted into a provenance-tagged knowledge graph: 375 entities, 455 relationships, 74 communities, Neo4j export, token-budgeted GraphRAG retrieval.<br><span class="cat-takeaway"><strong>Takeaway:</strong> In legal work an invented connection is worse than a missing one — every edge carries EXTRACTED/INFERRED provenance and a confidence score.</span></td>
             </tr>
             <tr>
+                <td class="cat-name"><a href="projects/pharma-architecture-docs.html">Architecture Documentation System</a></td>
+                <td class="cat-category">Enterprise Data & AI</td>
+                <td class="cat-date">Jul 2026 — Present</td>
+                <td class="cat-status">Client Engagement</td>
+                <td class="cat-tech-cell"><span class="cat-tech">Markdown</span> · <span class="cat-tech">Pandoc</span> · <span class="cat-tech">Python</span> · <span class="cat-tech">openpyxl</span> · <span class="cat-tech">draw.io</span> · <span class="cat-tech">Claude</span></td>
+                <td class="cat-summary">Docs-as-code design document for a large pharmaceutical client's warehouse-to-lakehouse migration: one markdown master → 12-page decision brief, ~250-page full edition, Excel workbooks, wiki page and 12-chapter field guide; ~50 meetings in, 26 versioned builds out.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Edit the master, run the build, never touch a generated file — documents that share one source cannot drift.</span></td>
+            </tr>
+            <tr>
+                <td class="cat-name"><a href="projects/engineering-library.html">Engineering Library</a></td>
+                <td class="cat-category">Personal AI Infrastructure</td>
+                <td class="cat-date">Jun 2026 — Present</td>
+                <td class="cat-status">In Daily Use</td>
+                <td class="cat-tech-cell"><span class="cat-tech">Claude Code</span> · <span class="cat-tech">Agent Skills</span> · <span class="cat-tech">MCP</span> · <span class="cat-tech">Python</span></td>
+                <td class="cat-summary">236 reusable agent capabilities (62 Skills, 5 Tuls, 1 Job, 168 commands) with 219 dated learning-log entries; searchable, sortable, CSV-exportable Skill Explorer.<br><span class="cat-takeaway"><strong>Takeaway:</strong> A skill without a learning log is a document; with one, it compounds.</span></td>
+            </tr>
+            <tr>
+                <td class="cat-name"><a href="projects/alexa-agent-bridge.html">Alexa Agent Bridge</a></td>
+                <td class="cat-category">Personal AI Infrastructure</td>
+                <td class="cat-date">Dec 2026 — Ongoing</td>
+                <td class="cat-status">Prototype</td>
+                <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">FastAPI</span> · <span class="cat-tech">Alexa Skills Kit</span> · <span class="cat-tech">vLLM</span> · <span class="cat-tech">DeepSeek</span></td>
+                <td class="cat-summary">Echo Dot as a voice front-end for a self-hosted LLM: passthrough Alexa skill + FastAPI bridge, 5s answer deadline with a background "continue" rescue, 2.82s median answer, full Alexa request verification.<br><span class="cat-takeaway"><strong>Takeaway:</strong> For voice, latency is the product — a missed deadline should be a pause, not an error.</span></td>
+            </tr>
+            <tr>
+                <td class="cat-name"><a href="projects/economist.html">Economist Archive Agent</a></td>
+                <td class="cat-category">Personal AI Infrastructure</td>
+                <td class="cat-date">Sep 2026 — Ongoing</td>
+                <td class="cat-status">In Progress</td>
+                <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">EPUB/NCX</span> · <span class="cat-tech">vLLM</span> · <span class="cat-tech">DuckDB</span> · <span class="cat-tech">Knowledge Graph</span></td>
+                <td class="cat-summary">9,528 articles (7.6M words) extracted from 119 issues of a privately held archive; a 5W1H classification frame with normalised tags; local-LLM classifier, DuckDB warehouse and knowledge graph next.<br><span class="cat-takeaway"><strong>Takeaway:</strong> The taxonomy is the product — prove the frame is exhaustive before you classify into it.</span></td>
+            </tr>
+            <tr>
+                <td class="cat-name"><a href="projects/knowledge-base.html">Fact-Checked Knowledge Base</a></td>
+                <td class="cat-category">Personal AI Infrastructure</td>
+                <td class="cat-date">Dec 2026 — Present</td>
+                <td class="cat-status">New</td>
+                <td class="cat-tech-cell"><span class="cat-tech">Claude Code</span> · <span class="cat-tech">yt-dlp</span> · <span class="cat-tech">ffmpeg</span> · <span class="cat-tech">whisper.cpp</span> · <span class="cat-tech">Python</span></td>
+                <td class="cat-summary">Agent skill: video/article/PDF → claims ledger (FACT / OPINION / ANECDOTE / ADVICE) → each fact verified against a primary source → cited entry + topic synthesis by life domain.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Summarising is easy; verification is the product.</span></td>
+            </tr>
+            <tr>
                 <td class="cat-name"><a href="projects/bampfa.html">BAMPFA CMS</a></td>
                 <td class="cat-category">Enterprise Data & AI</td>
-                <td class="cat-date">Aug 2025 — May 2026</td>
+                <td class="cat-date">Aug 2025 — Present</td>
                 <td class="cat-status">Phase 4 Live</td>
                 <td class="cat-tech-cell"><span class="cat-tech">PostgreSQL</span> · <span class="cat-tech">Python</span> · <span class="cat-tech">Flask</span> · <span class="cat-tech">Nginx</span> · <span class="cat-tech">Digital Ocean</span></td>
                 <td class="cat-summary">Database modernization unifying 3 legacy systems (FileMaker, CollectionSpace, Tessitura) for Berkeley Art Museum.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Museum data is relational, not document — Drupal→Postgres migration via a 53-table schema.</span></td>
@@ -145,7 +185,7 @@
             <tr>
                 <td class="cat-name"><a href="projects/claude-infra.html">Custom Claude Infrastructure</a></td>
                 <td class="cat-category">Personal AI Infrastructure</td>
-                <td class="cat-date">Mar 2026 — Apr 2026</td>
+                <td class="cat-date">Mar 2026 — Present</td>
                 <td class="cat-status">Production</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Markdown</span> · <span class="cat-tech">Bash</span> · <span class="cat-tech">Claude CLI</span></td>
                 <td class="cat-summary">Persistent file-based memory + custom CLI tools + tutorial templates.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Markdown files with frontmatter make a portable, queryable memory layer.</span></td>

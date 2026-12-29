@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economist Archive Agent | AI Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/project-page.css">
+    <style>
+        .metric-strip { display: flex; flex-wrap: wrap; gap: 28px; margin: 8px 0 32px; padding: 16px 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; }
+        .metric-strip .metric { display: flex; flex-direction: column; gap: 2px; }
+        .metric-strip .metric .num { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.1; }
+        .metric-strip .metric .lbl { font-size: 11.5px; color: var(--text-secondary); letter-spacing: .2px; text-transform: uppercase; }
+        .diagram-caption { font-size: 0.85rem; color: #6b7280; margin: 0 0 24px; font-style: italic; }
+        .conf-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.92rem; }
+        .conf-table th, .conf-table td { text-align: left; padding: 10px 14px; border: 1px solid var(--border); vertical-align: top; }
+        .conf-table th { background: var(--bg-secondary); }
+        .table-wrap { overflow-x: auto; }
+        .pipeline-flow { background: #0f1226; color: #cdd2f2; border-radius: 10px; padding: 22px 26px; font-family: 'SF Mono', Menlo, monospace; font-size: 0.85rem; line-height: 1.9; overflow-x: auto; margin: 18px 0 28px; white-space: pre; }
+        .pipeline-flow .stage { color: #8b93ff; font-weight: 600; }
+        .arch-diagram { width: 100%; max-width: 760px; height: auto; margin: 24px 0 8px; display: block; font-family: 'Inter', sans-serif; }
+        @media (max-width: 720px) { .arch-diagram .t-sub, .arch-diagram .t-inner { font-size: 10px; } .arch-diagram .t-title, .arch-diagram .t-node-title { font-size: 13px; } }
+        .arch-diagram .box-accent { fill: #eef0ff; stroke: #4F46E5; stroke-width: 1.5; }
+        .arch-diagram .box-node { fill: #0f1226; stroke: #1f2340; stroke-width: 1.5; }
+        .arch-diagram .box-todo { fill: #ffffff; stroke: #c7c9d1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+        .arch-diagram .t-title { font-size: 15px; font-weight: 700; fill: #111827; }
+        .arch-diagram .t-sub { font-size: 10.5px; fill: #4b5563; }
+        .arch-diagram .t-node-title { font-size: 14px; font-weight: 700; fill: #f4f5fb; }
+        .arch-diagram .t-node-sub { font-size: 10.5px; fill: #aeb4d4; }
+        .arch-diagram .t-link { font-size: 11px; font-weight: 600; fill: #4F46E5; }
+        .arch-diagram .link { stroke: #4F46E5; stroke-width: 2; fill: none; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">AI Portfolio</a>
+            <ul class="nav-menu">
+                <li><a href="../index.html#projects">All Projects</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Header -->
+    <section class="project-header">
+        <div class="container">
+            <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
+            <h1 class="project-page-title">Economist Archive Agent</h1>
+            <p class="project-page-tagline">A weekly magazine&rsquo;s archive &rarr; clean article corpus &rarr; a 5W1H classification frame &rarr; an agent that discusses it like a long-time reader</p>
+            <div class="project-page-badges">
+                <span class="badge">In Progress</span>
+                <span class="badge">9,528 Articles</span>
+                <span class="badge">7.6M Words</span>
+                <span class="badge">Local LLM</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Content -->
+    <section class="project-content">
+        <div class="container">
+            <div class="readme-content">
+                <p class="lead">A personal research project over a privately held archive of <em>The Economist</em>. The goal is an agent I can talk to the way I&rsquo;d talk to a well-read friend who has followed the magazine for years &mdash; &ldquo;what did they say about X?&rdquo;, &ldquo;how did their view on Y change?&rdquo; &mdash; backed by a corpus that has been cleanly extracted, structurally classified, and turned into an analytical warehouse and knowledge graph. The interesting engineering is not the chat layer; it is building a classification frame that every article provably fits.</p>
+
+                <div class="metric-strip" aria-label="Headline metrics">
+                    <div class="metric"><span class="num">119</span><span class="lbl">weekly issues extracted (2017&ndash;2019)</span></div>
+                    <div class="metric"><span class="num">9,528</span><span class="lbl">articles, 0 extraction failures</span></div>
+                    <div class="metric"><span class="num">7.6M</span><span class="lbl">words of clean body text</span></div>
+                    <div class="metric"><span class="num">27</span><span class="lbl">sections parsed</span></div>
+                    <div class="metric"><span class="num">6</span><span class="lbl">classification dimensions (5W1H)</span></div>
+                    <div class="metric"><span class="num">1,888</span><span class="lbl">public-domain catalogue items indexed</span></div>
+                </div>
+
+                <h2>The Problem</h2>
+                <p>A weekly news magazine is one of the best longitudinal records of how informed opinion moves &mdash; but only if you can query it. Search boxes answer &ldquo;find articles that mention X&rdquo;. The questions worth asking are structural: <em>how did coverage of a region shift over a decade? when did a topic go from evergreen to breaking? which columns argue with the leaders?</em> Those need every article placed on the same coordinates, consistently, at scale &mdash; and a full-text search over 7.6M words gives you none of that.</p>
+                <p>There is also a hard boundary that shapes the design: the magazine&rsquo;s run splits into eras with very different access rules. The 19th-century volumes are public domain; modern issues are licensed, and library databases prohibit bulk or automated download. The project is scoped to lawful sources only &mdash; public-domain scans for the early run, read-only library access and non-consumptive derived features (page-level token counts) for later years, and a private collection for personal analysis. Nothing is redistributed, and the agent is instructed to summarise in its own words rather than reproduce articles.</p>
+
+                <h2>The Pipeline</h2>
+<svg class="arch-diagram" viewBox="0 0 820 470" role="img" aria-label="Pipeline diagram: issues to articles to tags to warehouse and graph to agent">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+  <!-- Stage 1 -->
+  <rect x="40" y="16" width="740" height="62" rx="8" class="box-node"/>
+  <text x="410" y="42" text-anchor="middle" class="t-node-title">1 &middot; Ingest &amp; organise</text>
+  <text x="410" y="62" text-anchor="middle" class="t-node-sub">inbox sweep &rarr; date parsed from 5 filename patterns &rarr; issues/YYYY/YYYY-MM-DD/ &middot; MD5 de-dup, nothing deleted</text>
+  <line x1="410" y1="78" x2="410" y2="102" class="link" marker-end="url(#arrow)"/>
+  <!-- Stage 2 -->
+  <rect x="40" y="104" width="740" height="62" rx="8" class="box-node"/>
+  <text x="410" y="130" text-anchor="middle" class="t-node-title">2 &middot; Extract articles</text>
+  <text x="410" y="150" text-anchor="middle" class="t-node-sub">EPUB nav.xhtml + 2- and 3-level NCX TOCs &rarr; JSONL (section, headline, subtitle, dateline, body, word count)</text>
+  <line x1="410" y1="166" x2="410" y2="190" class="link" marker-end="url(#arrow)"/>
+  <!-- Stage 3 -->
+  <rect x="40" y="192" width="740" height="62" rx="8" class="box-accent"/>
+  <text x="410" y="218" text-anchor="middle" class="t-title">3 &middot; Classify into the 5W1H frame</text>
+  <text x="410" y="238" text-anchor="middle" class="t-sub">spec = the frame document &middot; hand-calibrated issue as ground truth &middot; local LLM on a self-hosted vLLM cluster, temperature 0, JSON out</text>
+  <line x1="410" y1="254" x2="410" y2="278" class="link" marker-end="url(#arrow)"/>
+  <!-- Stage 4 -->
+  <rect x="40" y="280" width="360" height="72" rx="8" class="box-todo"/>
+  <text x="220" y="306" text-anchor="middle" class="t-title">4a &middot; Star-schema warehouse</text>
+  <text x="220" y="326" text-anchor="middle" class="t-sub">Parquet + DuckDB &middot; CUBE / ROLLUP</text>
+  <text x="220" y="342" text-anchor="middle" class="t-sub">rollups by materialised path prefix</text>
+  <rect x="420" y="280" width="360" height="72" rx="8" class="box-todo"/>
+  <text x="600" y="306" text-anchor="middle" class="t-title">4b &middot; Knowledge graph</text>
+  <text x="600" y="326" text-anchor="middle" class="t-sub">same data projected: dimensions = node types,</text>
+  <text x="600" y="342" text-anchor="middle" class="t-sub">bridge tables = edges, events as hubs</text>
+  <line x1="220" y1="352" x2="220" y2="384" class="link"/>
+  <line x1="600" y1="352" x2="600" y2="384" class="link"/>
+  <line x1="220" y1="384" x2="600" y2="384" class="link"/>
+  <line x1="410" y1="384" x2="410" y2="400" class="link" marker-end="url(#arrow)"/>
+  <!-- Stage 5 -->
+  <rect x="40" y="402" width="740" height="56" rx="8" class="box-todo"/>
+  <text x="410" y="426" text-anchor="middle" class="t-title">5 &middot; The agent</text>
+  <text x="410" y="444" text-anchor="middle" class="t-sub">conversational persona &middot; cites issue date + headline &middot; says when the archive has a gap &middot; never invents a quote</text>
+</svg>
+                <p class="diagram-caption">Solid stages are built and run on the full corpus; the classifier (accent) is built and calibrated; dashed stages are designed and next in line.</p>
+
+                <h2>Extraction: Boring, and Exactly Right</h2>
+                <p>EPUB editions carry the magazine&rsquo;s own table of contents, so extraction follows the publisher&rsquo;s structure instead of guessing at PDF layout. Two TOC formats appear in the corpus (an HTML nav document and an NCX tree). The first pass looked clean &mdash; until an adversarial sweep found eight issues whose NCX was three levels deep, which the parser had flattened into a phantom section. Rewriting the NCX reader as a leaf-based stack parser fixed it: <strong>119 issues &rarr; 9,528 articles, 0 failures, 0 phantom sections.</strong> The run had to work on a Python build without an XML parser, so the NCX reader is a small regex-driven scanner rather than an ElementTree walk.</p>
+
+                <h2>The Frame: Every Article Answers Six Questions</h2>
+                <p>Instead of a flat list of topic labels, every article is placed on journalism&rsquo;s own 5W1H coordinates. The design goal was <strong>totality by construction</strong>: each dimension has an explicit residual member, so no article can fall outside the frame.</p>
+                <div class="table-wrap">
+                <table class="conf-table">
+                    <tr><th>Question</th><th>Dimension</th><th>Residual that guarantees a home</th></tr>
+                    <tr><td><strong>WHEN</strong></td><td>issue date (+ optional <code>about_time</code> for historical subjects)</td><td>structural &mdash; every article is in an issue</td></tr>
+                    <tr><td><strong>WHERE</strong></td><td>places</td><td><em>Global</em></td></tr>
+                    <tr><td><strong>WHO</strong></td><td>named actors, incl. institutions and named non-humans</td><td>empty list is valid</td></tr>
+                    <tr><td><strong>WHAT</strong></td><td>a topic tree, 1&ndash;3 paths per article, primary flagged</td><td>root is a logical complement: <em>the world we made / the world that made us / their meeting</em></td></tr>
+                    <tr><td><strong>HOW</strong></td><td>form &mdash; 13 values (leader, column, briefing, review, obituary, data&hellip;)</td><td><em>reporting</em></td></tr>
+                    <tr><td><strong>WHY</strong></td><td>news peg &mdash; scheduled event / unscheduled event / release</td><td><em>evergreen</em></td></tr>
+                </table>
+                </div>
+
+                <h2>Taxonomy Design as Database Normalisation</h2>
+                <p>The topic tree was designed over five iterations, then frozen as a written &ldquo;constitution&rdquo; that doubles as the classifier&rsquo;s prompt spec. The key move was treating tags with the same discipline as a relational schema:</p>
+                <ul>
+                    <li><strong>1NF &mdash; atomic tags, kinds not instances.</strong> Proper nouns never enter the topic tree. &ldquo;A specific war&rdquo; is <em>WHAT = interstate war</em> &times; <em>WHERE = the country</em> &times; <em>WHEN = the years</em>, not a bespoke label.</li>
+                    <li><strong>2NF &mdash; entity facts live in the dimension.</strong> Which continent a country is in is stored once, never per article.</li>
+                    <li><strong>3NF &mdash; no transitive tags.</strong> Era, continent and boom/bust are derived at query time. Tag the finest grain; compute the rollups.</li>
+                    <li><strong>Five tree laws</strong> &mdash; depth is earned by article density, every split is exhaustive, natural joints beat a fixed template, fan-out stays between 2 and 5, and every node has exactly one parent.</li>
+                </ul>
+                <p>Calibration was done by hand first: every article in one full issue (82 pieces) was tagged manually and used to write explicit rulings for the hard cases &mdash; when to tag an internal node, how crime splits three ways by angle, why reviews carry the topic of their subject while the form carries the genre, and why the &ldquo;meeting of humans and nature&rdquo; branch applies only when the interaction <em>is</em> the story. Then the frame was stress-tested against the corpus&rsquo;s strangest content &mdash; counterfactual &ldquo;what if&rdquo; essays, holiday specials, special reports, data pages &mdash; and everything fit.</p>
+
+                <h2>Retrieval Design</h2>
+                <p>Because every article carries the same six coordinates, most questions become structured queries rather than similarity searches. &ldquo;How did coverage of a region change&rdquo; is a GROUP BY over WHERE &times; WHEN; &ldquo;which pieces were evergreen rather than news-driven&rdquo; is a filter on WHY. The planned agent combines that warehouse with the graph projection (events as hubs, actors and places as nodes) and only then reads article bodies &mdash; so it can cite issue date and headline for every claim and say plainly when the archive simply doesn&rsquo;t cover something.</p>
+
+                <h2>What I Learned</h2>
+                <p><strong>The taxonomy is the product.</strong> A classifier is only as good as the frame it classifies into. Two weeks of LLM tagging into a sloppy taxonomy produces a confident-looking mess; one day spent proving the frame is exhaustive and non-overlapping makes every later query trustworthy.</p>
+                <p><strong>Normal forms are not just for tables.</strong> The moment a tag fuses two dimensions (&ldquo;the Ukraine war&rdquo;), rollups break and counts double. Applying 1NF/2NF/3NF to labels caught problems that would otherwise surface months later as wrong charts.</p>
+                <p><strong>Adversarial sweeps beat happy-path tests.</strong> The extractor &ldquo;passed&rdquo; on the first run. Only enumerating every section name across the whole corpus exposed the phantom section from three-level TOCs.</p>
+                <p><strong>Scope the data lawfully before writing code.</strong> Mapping which eras are public domain, which are read-only by licence, and which can be analysed through non-consumptive derived features decided the architecture more than any technical choice did.</p>
+
+                <h2>Tech Stack</h2>
+                <div class="project-tech" style="margin-bottom: 32px;">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">EPUB / NCX parsing</span>
+                    <span class="tech-badge">JSONL</span>
+                    <span class="tech-badge">Local LLM (vLLM)</span>
+                    <span class="tech-badge">Claude</span>
+                    <span class="tech-badge">Parquet + DuckDB</span>
+                    <span class="tech-badge">Knowledge graph</span>
+                    <span class="tech-badge">Taxonomy design</span>
+                </div>
+
+                <p style="font-size: 0.9rem; color: #6b7280; font-style: italic;">This is a personal, non-commercial research project. The archive itself is not published or redistributed; code and the classification frame are in a private repository and a walkthrough is available on request.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 AI Portfolio. Built with passion for AI systems.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -30,7 +30,9 @@
                 <span class="badge">Persistent Memory</span>
                 <span class="badge">Cross-Session Continuity</span>
                 <span class="badge">File-based, Markdown-driven</span>
-                <span class="badge">Multi-machine</span>
+                <span class="badge">12-Machine Fleet</span>
+<span class="badge">40 Skills &middot; 5 Tuls</span>
+<span class="badge">Multi-Agent Message Bus</span>
                 <span class="badge">tmux + Slash Commands</span>
             </div>
         </div>
@@ -40,7 +42,7 @@
         <div class="container">
             <div class="readme-content">
 
-                <p class="lead">Claude is good out of the box. It is not enough for the way I actually work. I run multiple consulting engagements, a personal trading book, several family-side projects, and an interview pipeline &mdash; all in parallel, all across four machines. Every chat starts at zero unless I do something about it. So I built three layers on top of Claude: a memory system that survives a reboot, a tooling layer that gives me one keystroke to spin up a coordinated team of agents in tmux, and an education layer that became my own first-principles textbook on the Anthropic API. Together they turn Claude from a clever text box into a piece of infrastructure I depend on daily.</p>
+                <p class="lead">Claude is good out of the box. It is not enough for the way I actually work. I run multiple consulting engagements, a personal trading book, several family-side projects, and an interview pipeline &mdash; all in parallel, across what is now a fleet of about a dozen machines. Every chat starts at zero unless I do something about it. So I built three layers on top of Claude: a memory system that survives a reboot, a tooling layer that gives me one keystroke to spin up a coordinated team of agents in tmux, and an education layer that became my own first-principles textbook on the Anthropic API. Together they turn Claude from a clever text box into a piece of infrastructure I depend on daily. By late 2026 those three folders had grown into something closer to an operating system: one shared brain across the fleet, 340 memory files across 37 projects, a named team of agents talking over a message bus, and a library of 40 reusable skills. That growth is covered under <a href="#whats-new">What's new</a>.</p>
 
                 <h2>The Problem I Was Solving</h2>
 
@@ -213,7 +215,39 @@ class ClaudeClient:
                     <li><strong>Education makes both honest.</strong> When something in the memory or tools layer behaves surprisingly, the tutorial is where I go to reproduce it minimally and figure out whether the surprise is mine or the API's. Most of the time it's mine.</li>
                 </ol>
 
-                <h2>Why It Works &mdash; Design Decisions</h2>
+                
+<h2 id="whats-new">What's New (Dec 2026) &mdash; From Three Folders to an Operating System</h2>
+
+<p>The three-layer design above held up. What changed is scale: more machines, more projects, more agents, and a tooling layer that grew into a library. The principles stayed the same (files, not state; fewest layers wins), and the growth went into four places.</p>
+
+<h3>1. One brain, many machines</h3>
+<p>The setup now runs on about a dozen machines: Macs, two NVIDIA DGX Spark nodes, and a Linux laptop, all joined on a private mesh VPN. A dedicated <code>_MACHINES</code> folder holds everything a <em>machine</em> needs to feel like every other machine. It is kept separate on purpose from <code>.claude/</code>, which holds everything <em>Claude</em> needs. Different lifetimes, different owners, different blast radius.</p>
+<ul>
+<li><strong>Bootstrap by symlink.</strong> One script links the shared Claude brain (skills, agents, commands, memory and every session transcript) into the machine's home directory. A second links the dotfiles and <code>~/bin</code> scripts. A new machine is productive after about seven steps, and only the logins are manual.</li>
+<li><strong>Some things are per-machine on purpose.</strong> Keychain entries and connector logins never sync. Neither does the shell profile, because the Homebrew prefix differs between Apple Silicon and Intel. Choosing what <em>not</em> to share is half of the design.</li>
+<li><strong>The tmux layout is data.</strong> A <code>SESSION : WINDOW : PATH</code> file plus an idempotent restore script rebuilds every project's session on any machine. It only adds what is missing, and it skips any window whose folder hasn't synced to that machine. Before this, the layout lived only in a running tmux server, and one reboot would have lost it.</li>
+<li><strong>A sync check that copies nothing.</strong> Dropbox already moves the bytes, and a second copier would only create the conflicted copies it is supposed to prevent. The <code>sync</code> check answers the three questions Dropbox won't. Is this tree really downloaded, or still placeholders? (A placeholder once hid a global rule file for four weeks.) Did another machine touch this project in the last hour? Is anything already in conflict before I start editing?</li>
+</ul>
+
+<h3>2. Memory at scale: the chronology spine</h3>
+<p>Memory grew to <strong>340 memory files across 37 project memory folders</strong>, plus 225 full session transcripts kept on disk. Two conventions keep that much memory usable:</p>
+<ul>
+<li><strong>One chronology spine per project.</strong> Every meeting, email, decision, deploy and finding lands as one dated, tagged entry (<code>[MEETING]</code> <code>[DECISION]</code> <code>[DEPLOY]</code>&hellip;). Each entry points to its artifact instead of repeating it. A session with no memory of the project can rebuild the whole history from that one file.</li>
+<li><strong>Save on logoff, load on hello.</strong> Saying &ldquo;logging off&rdquo; writes a structured session-state file: a <em>resume from here</em> summary, work in flight, open decisions, background tasks. A plain &ldquo;hi&rdquo; to a fresh session reads the most recent one back, checks any live state it mentions, and picks up where the last session stopped.</li>
+</ul>
+<p>A project operating template now standardizes all of this. Every new project gets the same memory layout, spine, repo folders and wiki from one <code>/newproject</code> command.</p>
+
+<h3>3. A named team of agents and a message bus</h3>
+<p>The four-window crew grew into a small organization. A manager agent keeps lanes clear and chases dropped work. A data-engineering lead owns the market-data pipeline. A research desk runs agents on several model providers (Claude, Kimi, DeepSeek), so one model's blind spots don't become the system's. A docs-and-audit agent and a test desk handle verification. A &ldquo;junior developer&rdquo; agent takes bounded coding tasks on a DeepSeek model served locally on the DGX cluster, so it costs nothing per token.</p>
+<p>They coordinate over <strong>SHANKHANAD</strong>, a zero-dependency message bus I built on an append-only JSONL file. It supports addressing, acknowledgements, military-style precedence levels (FLASH / IMMEDIATE / PRIORITY / ROUTINE), presence and rooms, with a cron-driven SSH relay that carries messages between machines. It is installed in six projects with one slash command. Like the memory layer, it is a file: grep it, diff it, and nothing is lost if a process dies.</p>
+
+<h3>4. From slash commands to a skills library</h3>
+<p>The single <code>/tmuxpro</code> command grew into an <strong>Engineering Library: 40 Skills, 5 Tuls and scheduled Jobs</strong>. A <em>Skill</em> is one atomic capability (draw.io diagrams, Databricks access probes, meeting capture, NAS backup, Word document surgery&hellip;). A <em>Tul</em> composes several Skills into a full task, with its own setup, playbook, troubleshooting guide and learning log. A <em>Job</em> is a Tul or Skill on a schedule. Each skill has one canonical copy, and every other tool path is a relative symlink to it, so skills never drift apart. Whenever a session learns something non-obvious about a tool, it adds one dated line to that tool's learning log, so a mistake is made at most once.</p>
+<p><a href="engineering-library.html">See the full skills catalog &rarr;</a></p>
+
+<p>Alongside the tooling, the system gained <strong>written rules of engagement</strong> for client systems: no scripted execution on a client host, ask before touching client infrastructure, and treat a security alert as a signal to stop, never as an obstacle to route around. Agents are fast, and a rule like that has to be written down before the agent needs it.</p>
+
+<h2>Why It Works &mdash; Design Decisions</h2>
 
                 <ol>
                     <li><strong>Files, not state.</strong> Every persistent artifact is a flat file. No database, no server, no API to maintain. <code>grep</code>, <code>git</code>, and Dropbox are the entire infrastructure. The system survives any vendor outage.</li>
@@ -232,9 +266,11 @@ class ClaudeClient:
 
                 <p>The third lesson, the hardest one: <strong>the system has to be boring before it becomes valuable.</strong> The first three versions of the memory layer had clever indexing, fuzzy matching, an embedding cache. None of it helped. The current version has a flat folder, an index file, and frontmatter tags. It is so simple that there is nothing to break. That is exactly why I trust it.</p>
 
+<p>The fourth lesson, learned while scaling to a fleet: <strong>fewest layers wins.</strong> Before adding a tool, proxy or integration, count the layers and the latency. Attack surface, failure surface and latency are the same surface: every added layer makes all three worse, and every removed layer makes all three better. That is why the sync check copies nothing, why the message bus is a file, and why skills are symlinks instead of packages.</p>
+
                 <h2>Tech Stack</h2>
 
-                <p>Markdown for memory. YAML frontmatter for type tagging. Bash for installers and launchers. tmux 3.x with a custom <code>~/.tmux.conf</code>. Claude Code slash commands for discoverability. Python 3 for the tutorial (uses the official <code>anthropic</code> SDK). Dropbox for cross-machine sync. <code>ripgrep</code> for memory search. Git for version history. No databases. No servers. No build steps.</p>
+                <p>Markdown for memory. YAML frontmatter for type tagging. Bash for installers and launchers. tmux 3.x with a custom <code>~/.tmux.conf</code>. Claude Code slash commands for discoverability. Python 3 for the tutorial (uses the official <code>anthropic</code> SDK) and the stdlib-only message bus. Dropbox for cross-machine sync, plus a mesh VPN and SSH for remote control of the fleet. Local models (DeepSeek on DGX Spark via vLLM) alongside Claude, Kimi and Codex/Gemini CLI agents. <code>ripgrep</code> for memory search. Git for version history. No databases. No servers. No build steps.</p>
 
                 <h2>Source</h2>
 
