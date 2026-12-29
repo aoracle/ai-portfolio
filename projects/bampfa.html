@@ -25,10 +25,13 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">BAMPFA &mdash; Custom CMS for UC Berkeley's Art Museum</h1>
-            <p class="project-page-tagline">A 12-month engagement replacing a working museum's FileMaker + Drupal 7 tangle with a single Flask + PostgreSQL content system &mdash; live in production today, modeling 15 entity relationships and the full film-booking workflow that runs the institution's programming.</p>
+            <p class="project-page-tagline">An engagement now in its second year, replacing a working museum's FileMaker + Drupal 7 tangle with a single Flask + PostgreSQL content system &mdash; live in production with the full migrated catalog, a box office module carrying 24 years of sales history, and a webhook feed into the museum's new public website.</p>
             <div class="project-page-badges">
                 <span class="badge">Live in Production</span>
-                <span class="badge">71 Tables &middot; 15 Entity Relations</span>
+                <span class="badge">70+ Tables &middot; 15 Entity Relations</span>
+                <span class="badge">23.5k Films Migrated</span>
+                <span class="badge">Box Office Live</span>
+                <span class="badge">Webhook Sync to Public Site</span>
                 <span class="badge">PostgreSQL 16</span>
                 <span class="badge">Flask + Gunicorn</span>
                 <span class="badge">Iterative CMS Build</span>
@@ -40,7 +43,7 @@
         <div class="container">
             <div class="readme-content">
 
-                <p class="lead">BAMPFA &mdash; the Berkeley Art Museum and Pacific Film Archive &mdash; is a working museum and film archive whose programming data lived for years in disconnected FileMaker databases and a Drupal 7 website that didn't talk to each other. I was brought in as the data architect to replace that with one system. Twelve months later it is a custom Flask + PostgreSQL CMS running live on a Digital Ocean VPS: the FileMaker replacement, 71 tables modeling 15 entity relationships, and the full booking/payment workflow the film team now operates against. The codebase has been delivered to the client's own repository, and the film team begins testing with real data in mid-2026. This is that system &mdash; how it's built, what changed mid-build, and what I learned doing it.</p>
+                <p class="lead">BAMPFA &mdash; the Berkeley Art Museum and Pacific Film Archive &mdash; is a working museum and film archive whose programming data lived for years in disconnected FileMaker databases and a Drupal 7 website that didn't talk to each other. I was brought in as the data architect to replace that with one system. Twelve months later it is a custom Flask + PostgreSQL CMS running live on a Digital Ocean VPS: the FileMaker replacement, 71 tables modeling 15 entity relationships, and the full booking/payment workflow the film team now operates against. The codebase lives in the client's own repository. Since mid-2026 production has held the full migrated catalog (23,500+ films, 36,700+ events, 41,700+ people, 24,000+ bookings), the CMS feeds the museum's new public website through a webhook pipeline, and a box office module now carries 24 years of historical ticket sales. This is that system &mdash; how it's built, what changed mid-build, and what I learned doing it.</p>
 
                 <h2>The Problem I Was Solving</h2>
 
@@ -54,7 +57,7 @@
 
                 <img src="../images/projects/bampfa-erd.png" alt="BAMPFA database entity-relationship diagram (hub-and-spoke)" style="width: 100%; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
 
-                <p>The numbers, as of the last accounting: 71 tables, 32+ database views exposing them to the UI, 61 performance indexes, 121 API routes, roughly 2,700 lines of Python. Six entity forms, each with full create / edit / search. The booking module is the heart of the system and the part that actually replaces FileMaker &mdash; a booking has a type (exhibition vs. permission), linked pairs (bidirectional), distributor contact notes with snapshots preserved at booking time, condition reports, shipping records, and multiple payment blocks each tied to specific screening dates.</p>
+                <p>The numbers at the mid-2026 accounting: 71 tables, 32+ database views exposing them to the UI, 61 performance indexes, 121 API routes, roughly 2,700 lines of Python. The integration and box office work since then has added the webhook tables, read-contract views, and pricing tables covered below. Six entity forms, each with full create / edit / search. The booking module is the heart of the system and the part that actually replaces FileMaker &mdash; a booking has a type (exhibition vs. permission), linked pairs (bidirectional), distributor contact notes with snapshots preserved at booking time, condition reports, shipping records, and multiple payment blocks each tied to specific screening dates.</p>
 
                 <h2>The Hard Part &mdash; Entity Linking</h2>
 
@@ -70,22 +73,26 @@
 
                 <h2>The Build Cycle (honest version)</h2>
 
-                <p>CMS work is iterative and I treated that as the method, not as scope creep. Round one: after the initial build, the testing lead produced a 66-item feedback document &mdash; 22 quick fixes, 12 medium features, 8 complex features (inline "Create New" modal, a Manage Lookups admin page, payment blocks, linked bookings). All 62 actionable items shipped; the rest were deferred on real decisions, not on effort. Round two: another testing pass, another set of fixes. Round three (mid-2026): the payment redesign above, plus three sent-back items &mdash; condition-report edit/delete failing in Safari, collapsible sections that would open but not close, distributor contact notes stuck on "Loading." All fixed and deployed. The codebase was delivered clean to the client's own Berkeley repository (no internal files, no secrets, single signed commit), and the film team is queued up to test with real data.</p>
+                <p>CMS work is iterative and I treated that as the method, not as scope creep. Round one: after the initial build, the testing lead produced a 66-item feedback document &mdash; 22 quick fixes, 12 medium features, 8 complex features (inline "Create New" modal, a Manage Lookups admin page, payment blocks, linked bookings). All 62 actionable items shipped; the rest were deferred on real decisions, not on effort. Round two: another testing pass, another set of fixes. Round three (mid-2026): the payment redesign above, plus three sent-back items &mdash; condition-report edit/delete failing in Safari, collapsible sections that would open but not close, distributor contact notes stuck on "Loading." All fixed and deployed. The codebase was delivered clean to the client's own Berkeley repository (no internal files, no secrets, single signed commit), and the film team moved on to testing with real data. Later rounds are covered under <em>What's new</em> below.</p>
 
                 <div class="mode-table">
                     <table>
                         <thead>
-                            <tr><th>What's in production</th><th>Count</th></tr>
+                            <tr><th>What's in production (Dec 2026)</th><th>Count</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>Database tables</td><td>71</td></tr>
+                            <tr><td>Database tables</td><td>70+</td></tr>
                             <tr><td>Database views (UI access layer)</td><td>32+</td></tr>
                             <tr><td>Performance indexes</td><td>61</td></tr>
-                            <tr><td>API routes</td><td>121</td></tr>
+                            <tr><td>API routes</td><td>120+</td></tr>
                             <tr><td>Entity forms (full CRUD + search)</td><td>6</td></tr>
                             <tr><td>Junction relationships (entity linking)</td><td>15</td></tr>
                             <tr><td>Stakeholder feedback items addressed</td><td>62 of 66 (rest deferred on decisions)</td></tr>
-                            <tr><td>Rounds of testing feedback incorporated</td><td>3</td></tr>
+                            <tr><td>Rounds of testing feedback incorporated</td><td>4, including the pre-launch High + Medium list (all 15 items closed)</td></tr>
+                            <tr><td>Catalog records migrated (films / events / people / bookings)</td><td>23.5k / 36.8k / 41.7k / 24.1k</td></tr>
+                            <tr><td>Historical box office sales rows migrated (2002&ndash;2026)</td><td>71,000+ (0 orphans after audit)</td></tr>
+                            <tr><td>Tables watched by change-capture triggers for the website feed</td><td>15</td></tr>
+                            <tr><td>Automated tests in the regression suite</td><td>382 passing</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -93,6 +100,31 @@
                 <img src="../images/projects/bampfa-films.png" alt="BAMPFA CMS — films management view" style="width: 100%; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
 
                 <img src="../images/projects/bampfa-events.png" alt="BAMPFA CMS — events management view" style="width: 100%; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+
+
+                <h2>What's New (Dec 2026) &mdash; Integration, Box Office, Handover</h2>
+
+                <p>The second half of 2026 turned the CMS from a system the film team tests into the system the museum runs on. Four pieces of work did that.</p>
+
+                <h3>1. The real catalog moved in</h3>
+                <p>Production now holds the full migrated legacy catalog: 23,500+ films, 36,700+ events, 41,700+ people, 3,800 series, 24,000+ bookings. Staff QA the migration through a review queue instead of retyping anything. Moving real data in found problems that test data never would. Birth and death dates had to accept values like &ldquo;c. 1920&rdquo;, because historical records are approximate. The database collation was rebuilt so that names beginning with punctuation sort the way a person expects. Each fix was small, and each one only appeared once the real data was there.</p>
+
+                <h3>2. Feeding the new public website</h3>
+                <p>The museum's new website (built by an outside web agency on WordPress) reads its film and event content from this database. After a design call I set the contract down as a short list of decisions, and they held:</p>
+                <ul>
+                    <li><strong>A webhook, not a cron.</strong> On every insert, update or delete across 15 tracked tables, a trigger writes to a durable <code>change_outbox</code> queue. A small dispatcher sends a minimal payload (<code>{entity, id, action, timestamp}</code>), and the website then re-reads the record. Changes to a junction table notify the parent record, and a change to a film notifies every event that shows it.</li>
+                    <li><strong>Signed and resilient.</strong> Each delivery is HMAC-SHA256 signed and retried with exponential backoff. Rows that keep failing are set aside instead of blocking the queue. Workers claim rows with <code>FOR UPDATE SKIP LOCKED</code>. One control row holds two switches: <em>record changes</em> and <em>pause delivery</em>, so delivery can stop while the queue keeps filling.</li>
+                    <li><strong>Bulk-load suppression.</strong> A session setting stops the triggers during migration loads. Without it, loading about 40,000 records would have sent about 40,000 webhooks.</li>
+                    <li><strong>Read-contract views and least privilege.</strong> The website reads one JSON-aggregated view per entity through a read-only role, never the raw tables. Financial tables (payments, accounts payable) were revoked from that role and the revocation was verified.</li>
+                    <li><strong>&ldquo;Anything not in Postgres is marketing.&rdquo;</strong> The synced description is locked, and editors add their own blocks only above or below it. A re-sync can never overwrite editorial work, and copy-paste drift between the two systems can no longer happen.</li>
+                </ul>
+                <p>The museum's own engineer built most of the webhook subsystem. I reviewed it against the agreed contract and supported the deployment. The review ran the migration, a 33-check SQL verification suite and the UI regression tests. It caught one deploy-blocking missing grant before the code reached production.</p>
+
+                <h3>3. Box office</h3>
+                <p>The last big piece of FileMaker that still had no replacement was ticket sales. The box office module covers pricing structures with ordered ticket tiers, manual ticket entry per event, revenue calculation, and reports per event and per series. The distributor's report is a print stylesheet that matches the museum's original FileMaker report. There is no PDF library to install on the server: staff print the page and save it as a PDF. <strong>24 years of historical box office sales (71,000+ rows, 2002&ndash;2026, about 400 pricing structures) were migrated in</strong> and audited: no orphan rows, no negative values, and every row linked to a tier. In 140 historical rows the recorded revenue doesn't equal tickets &times; price. Those figures were kept exactly as recorded, because staff asked to preserve the original figure even when the arithmetic was wrong.</p>
+
+                <h3>4. Handing over the keys</h3>
+                <p>By late 2026 the museum's in-house engineer owned merge and deploy, and my role moved from owner to supporter. I open pull requests, never push to production directly, and offer tooling the team can take or leave. The deploy-verification script I offered was adopted and then improved by their engineer. The pre-launch High + Medium list was closed: ten items built as reviewed pull requests, the rest confirmed already done. Each PR was checked against the baseline regression suite (382 tests) before review. The testing lead signed off on the box office and the remaining items. Separately, the engagement was extended into 2027 for the next phase.</p>
 
                 <h2>Why It Works &mdash; Design Decisions</h2>
 
@@ -113,9 +145,11 @@
 
                 <p>The third lesson, the one I care about most: <strong>build for the decade, not the demo.</strong> The decisions made during the build &mdash; naming, relationship patterns, audit trails, snapshot preservation &mdash; set the ceiling for everything that follows. A sloppy foundation is invisible in the demo and expensive for years. The boring integrity work (audit tables, foreign-key constraints, snapshot copies, alias search) is precisely what makes this a system the museum can run on, rather than a prototype that impresses once.</p>
 
+                <p>The fourth lesson came in the second year: <strong>success means you can be replaced.</strong> A system the client cannot run without you is a liability, however good the code is. Writing small reviewable pull requests, keeping the main branch an exact mirror of production, writing runbooks, and moving from owner to reviewer when their engineer was ready did more for the museum than any single feature. When their engineer caught a real bug I had introduced (filtering retired pricing structures silently hid data on historical events), the review process caught it before staff were affected. That is the process working, not failing.</p>
+
                 <h2>Tech Stack</h2>
 
-                <p>Flask (Python) served by Gunicorn behind Nginx on a Digital Ocean VPS running Ubuntu 24.04. PostgreSQL 16 holds a single normalized schema of 71 tables, 32+ views, and 61 indexes. The frontend is vanilla JavaScript plus HTML templates &mdash; no framework, because the forms are the product and a framework would have added build steps without adding capability. Daily automated backups. The system is live, and the client owns the code in their own Berkeley repository.</p>
+                <p>Flask (Python) served by Gunicorn behind Nginx on a Digital Ocean VPS running Ubuntu 24.04. PostgreSQL 16 holds a single normalized schema of 71 tables, 32+ views, and 61 indexes. The frontend is vanilla JavaScript plus HTML templates &mdash; no framework, because the forms are the product and a framework would have added build steps without adding capability. Daily automated backups. The website feed is a trigger-based change outbox with a standard-library Python dispatcher (HMAC-signed, retried, pausable). Tests run in pytest, a SQL verification suite, and Node + jsdom for front-end behavior. The system is live, and the client owns the code in their own Berkeley repository.</p>
 
                 <div class="tech-badges">
                     <span class="tech-badge">PostgreSQL 16</span>
@@ -124,6 +158,9 @@
                     <span class="tech-badge">Nginx</span>
                     <span class="tech-badge">Digital Ocean (Ubuntu 24.04)</span>
                     <span class="tech-badge">Vanilla JS + Jinja Templates</span>
+                    <span class="tech-badge">Webhooks (HMAC, change outbox)</span>
+                    <span class="tech-badge">WordPress integration</span>
+                    <span class="tech-badge">pytest + jsdom</span>
                 </div>
 
                 <h2>Source</h2>

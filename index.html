@@ -109,9 +109,9 @@
             <div class="filter-bar-wrapper" style="margin-bottom: 32px;">
                 <p style="color: #666; font-size: 0.85rem; margin-bottom: 10px; font-weight: 500;">FILTER BY TECH OR CATEGORY:</p>
                 <div class="chip-row">
-                    <span class="filter-chip active" data-filter="all">All (15)</span>
-                    <span class="filter-chip" data-filter="enterprise">Enterprise (5)</span>
-                    <span class="filter-chip" data-filter="personal">Personal AI (5)</span>
+                    <span class="filter-chip active" data-filter="all">All (19)</span>
+                    <span class="filter-chip" data-filter="enterprise">Enterprise (6)</span>
+                    <span class="filter-chip" data-filter="personal">Personal AI (8)</span>
                     <span class="filter-chip" data-filter="browser">Browser (1)</span>
                     <span class="filter-chip" data-filter="trading">Trading (1)</span>
                     <span class="filter-chip" data-filter="media">Media (3)</span>
@@ -182,13 +182,47 @@
                     <a href="projects/knowledge-graph.html" class="btn-details-dark">View Details &rarr;</a>
                     </div>
                 </div>
+<!-- Project: Architecture Documentation System (large pharmaceutical client) -->
+                <div class="project-card">
+                    <div class="project-badge">Client Engagement</div>
+                    <h3 class="project-title has-tooltip"><a href="projects/pharma-architecture-docs.html" class="project-link">Architecture Documentation System</a>
+                        <div class="tooltip">
+                            <strong>Design Document as Code &mdash; Large Pharmaceutical Client</strong>
+                            <p>The high-level design for a warehouse-to-lakehouse migration, built as one markdown master that generates every document the engagement needs.</p>
+                            <ul>
+                                <li><strong>Two Tracks:</strong> 12-page decision brief + ~250-page full edition from one corpus</li>
+                                <li><strong>Generated Renders:</strong> Word, Excel workbooks, wiki page, 12-chapter field guide</li>
+                                <li><strong>Meeting Pipeline:</strong> ~50 meetings &rarr; rulings &rarr; versioned edits; 15 rulings absorbed in one evening</li>
+                                <li><strong>Review In Place:</strong> 45 reviewer comments answered under their own anchors</li>
+                                <li><strong>Release Log:</strong> 26 versioned builds, every slice recorded</li>
+                            </ul>
+                            <span class="tooltip-tech">Markdown &bull; Pandoc &bull; Python &bull; openpyxl &bull; draw.io &bull; Claude</span>
+                        </div>
+                    </h3>
+                    <p class="project-tagline">One Source, Many Renders &mdash; Documents That Cannot Drift</p>
+                    <p class="project-description">Migration design for a large pharmaceutical client, run as docs-as-code: one evidence-cited markdown master builds the decision brief, the full design document, Excel workbooks, a wiki page and an onboarding field guide at one shared version.</p>
+                    <div class="project-metrics">
+                        <span class="metric"><strong>~53K</strong> Words</span>
+                        <span class="metric"><strong>26</strong> Builds</span>
+                        <span class="metric"><strong>14</strong> Generated Figures</span>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">Markdown</span>
+                        <span class="tech-badge">Pandoc</span>
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">openpyxl</span>
+                        <span class="tech-badge">Claude</span>
+                    </div>
+                    <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Jul 2026 &mdash; Present</div><div style="margin-top: 4px;"><em>Edit the master, run the build, never touch a generated file.</em></div></div>
+                    <a href="projects/pharma-architecture-docs.html" class="btn-details">View Details &rarr;</a>
+                </div>
 <!-- Project 9: BAMPFA CMS -->
                 <div class="project-card-showcase">
                     <div class="showcase-preview">
                         <img src="images/projects/bampfa-preview.png" alt="BAMPFA CMS - Berkeley Art Museum Database Modernization" class="showcase-image clickable-image" onclick="openLightbox(this.src)">
                     </div>
                     <div class="showcase-content">
-                        <div class="project-badge">Live CMS</div>
+                        <div class="project-badge">Live in Production</div>
                         <h3 class="project-title has-tooltip">
                             <a href="projects/bampfa.html" class="project-link-dark">BAMPFA CMS</a>
                             <div class="tooltip">
@@ -205,11 +239,11 @@
                             </div>
                         </h3>
                         <p class="project-tagline-dark">Database Modernization for Berkeley Art Museum</p>
-                        <p class="project-description">Comprehensive CMS and database architecture unifying 3 legacy systems (FileMaker, CollectionSpace, Tessitura) into scalable PostgreSQL platform. Complete content workflows, audit trails, and role-based access.</p>
+                        <p class="project-description">Custom Flask + PostgreSQL CMS replacing FileMaker for a working museum and film archive. Now holds the full migrated catalog (23.5k films, 36.8k events), feeds the new public website through signed webhooks, and runs box office with 24 years of migrated sales history.</p>
                         <div class="project-metrics">
-                            <span class="metric"><strong>53</strong> Tables</span>
-                            <span class="metric"><strong>3</strong> Systems Unified</span>
-                            <span class="metric"><strong>Phase 4</strong> Complete</span>
+                            <span class="metric"><strong>70+</strong> Tables</span>
+                            <span class="metric"><strong>23.5k</strong> Films Migrated</span>
+                            <span class="metric"><strong>71k</strong> Box Office Rows</span>
                         </div>
                         <div class="project-tech">
                             <span class="tech-badge">PostgreSQL 16</span>
@@ -218,7 +252,7 @@
                             <span class="tech-badge">Nginx</span>
                             <span class="tech-badge">Digital Ocean</span>
                         </div>
-                        <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Aug 2025 — May 2026</div><div style="margin-top: 4px;"><em>Museum data is relational, not document — Drupal→Postgres migration via a 53-table schema.</em></div></div>
+                        <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Aug 2025 — Present</div><div style="margin-top: 4px;"><em>Museum data is relational, not document — one schema now runs the catalog, the box office, and the public website feed.</em></div></div>
                     <a href="projects/bampfa.html" class="btn-details-dark">View Details →</a>
                     </div>
                 </div>
@@ -445,16 +479,16 @@
                                 <li><strong>Persistent Memory:</strong> Markdown files with frontmatter for cross-session continuity</li>
                                 <li><strong>Custom Tools:</strong> CLI wrappers extending Claude's reach</li>
                                 <li><strong>Tutorial Layer:</strong> Reusable templates and reference patterns</li>
-                                <li><strong>Multi-machine:</strong> Synced via Dropbox across 4 devices</li>
+                                <li><strong>Multi-machine:</strong> One shared brain across a 12-machine fleet</li>
                             </ul>
                             <span class="tooltip-tech">Markdown &middot; Frontmatter &middot; Bash &middot; Claude CLI</span>
                         </div>
                     </h3>
-                    <p class="project-description">Persistent file-based memory, custom CLI tooling, and an education layer built on top of Claude &mdash; so it remembers, integrates, and scales across my work.</p>
+                    <p class="project-description">Persistent file-based memory, a 12-machine shared brain, a named agent team on a file-based message bus, and a 40-skill library built on top of Claude &mdash; so it remembers, coordinates, and scales across my work.</p>
                     <div class="project-metrics">
-                        <span class="metric"><strong>Persistent</strong> Memory</span>
-                        <span class="metric"><strong>Cross-Session</strong> Continuity</span>
-                        <span class="metric"><strong>Multi-Machine</strong> Sync</span>
+                        <span class="metric"><strong>340</strong> Memory Files</span>
+                        <span class="metric"><strong>40</strong> Skills</span>
+                        <span class="metric"><strong>12</strong> Machines</span>
                     </div>
                     <div class="project-tech">
                         <span class="tech-badge">Markdown</span>
@@ -462,8 +496,107 @@
                         <span class="tech-badge">Claude CLI</span>
                         <span class="tech-badge">File-based</span>
                     </div>
-                    <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Mar 2026 — Apr 2026</div><div style="margin-top: 4px;"><em>Markdown files with frontmatter make a portable, queryable memory layer.</em></div></div>
+                    <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Mar 2026 — Present</div><div style="margin-top: 4px;"><em>Markdown files with frontmatter make a portable, queryable memory layer.</em></div></div>
                     <a href="projects/claude-infra.html" class="btn-details">View Details →</a>
+                </div>
+<!-- Project: Alexa Agent Bridge -->
+                <div class="project-card">
+                    <div class="project-badge">Prototype</div>
+                    <h3 class="project-title has-tooltip"><a href="projects/alexa-agent-bridge.html" class="project-link">Alexa Agent Bridge</a>
+                        <div class="tooltip">
+                            <strong>Echo Dot &rarr; My Own Self-Hosted LLM</strong>
+                            <p>Passthrough Alexa skill: Amazon transcribes, my endpoint answers from a model on my own GPU node, Alexa speaks it back &mdash; all inside Alexa&rsquo;s ~8-second budget.</p>
+                            <ul>
+                                <li><strong>Deadline Rescue:</strong> replies within 5s; slow answers keep running and are collected with &ldquo;continue&rdquo;</li>
+                                <li><strong>Latency:</strong> reasoning pass off &rarr; 2.82s median, 0/7 missed deadline</li>
+                                <li><strong>Security:</strong> RSA signature, cert-chain, replay-window and skill-ID checks on every request</li>
+                                <li><strong>Provider-Neutral:</strong> any OpenAI-compatible server is a config change</li>
+                            </ul>
+                            <span class="tooltip-tech">Python &bull; FastAPI &bull; asyncio &bull; Alexa Skills Kit &bull; vLLM &bull; DeepSeek</span>
+                        </div>
+                    </h3>
+                    <p class="project-tagline">Voice Conversations with a Self-Hosted Model</p>
+                    <p class="project-description">Say the wake word once, then just talk: a FastAPI bridge turns an Echo Dot into a voice front-end for a local LLM, engineered around Alexa&rsquo;s hard response ceiling with a background &ldquo;continue&rdquo; rescue and full request verification.</p>
+                    <div class="project-metrics">
+                        <span class="metric"><strong>2.8s</strong> Median Answer</span>
+                        <span class="metric"><strong>0/7</strong> Missed Deadline</span>
+                        <span class="metric"><strong>5s</strong> Deadline</span>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">FastAPI</span>
+                        <span class="tech-badge">Alexa Skills Kit</span>
+                        <span class="tech-badge">vLLM</span>
+                        <span class="tech-badge">DeepSeek</span>
+                    </div>
+                    <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Dec 2026 &mdash; Ongoing</div><div style="margin-top: 4px;"><em>For voice, latency is the product &mdash; a missed deadline should be a pause, not an error.</em></div></div>
+                    <a href="projects/alexa-agent-bridge.html" class="btn-details">View Details &rarr;</a>
+                </div>
+<!-- Project: Economist Archive Agent -->
+                <div class="project-card">
+                    <div class="project-badge">In Progress</div>
+                    <h3 class="project-title has-tooltip"><a href="projects/economist.html" class="project-link">Economist Archive Agent</a>
+                        <div class="tooltip">
+                            <strong>Weekly Magazine Archive &rarr; 5W1H-Classified Corpus &rarr; Conversational Agent</strong>
+                            <p>Personal research over a privately held archive: clean article extraction, a provably exhaustive classification frame, and an agent that discusses the archive like a long-time reader.</p>
+                            <ul>
+                                <li><strong>Extraction:</strong> 119 issues &rarr; 9,528 articles, 7.6M words, 0 failures</li>
+                                <li><strong>Frame:</strong> WHEN/WHERE/WHO/WHAT/HOW/WHY, each with a residual member, so every article has a home</li>
+                                <li><strong>Normalised tags:</strong> 1NF/2NF/3NF applied to taxonomy, with rollups computed rather than tagged</li>
+                                <li><strong>Calibration:</strong> a full issue hand-tagged, plus 8 written rulings for hard cases</li>
+                                <li><strong>Next:</strong> local-LLM batch tagging &rarr; DuckDB star schema &rarr; knowledge graph</li>
+                            </ul>
+                            <span class="tooltip-tech">Python &bull; EPUB/NCX &bull; vLLM &bull; DuckDB &bull; Knowledge Graph</span>
+                        </div>
+                    </h3>
+                    <p class="project-tagline">Taxonomy Design as Database Normalisation</p>
+                    <p class="project-description">An agent over a privately held Economist archive. 9,528 articles extracted cleanly and placed on journalism's 5W1H coordinates, so questions like "how did coverage shift" become structured queries with cited sources.</p>
+                    <div class="project-metrics">
+                        <span class="metric"><strong>9,528</strong> Articles</span>
+                        <span class="metric"><strong>7.6M</strong> Words</span>
+                        <span class="metric"><strong>6</strong> Dimensions</span>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Local LLM</span>
+                        <span class="tech-badge">DuckDB</span>
+                        <span class="tech-badge">Knowledge Graph</span>
+                    </div>
+                    <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Sep 2026 &mdash; Ongoing</div><div style="margin-top: 4px;"><em>The taxonomy is the product &mdash; prove the frame before you classify into it.</em></div></div>
+                    <a href="projects/economist.html" class="btn-details">View Details &rarr;</a>
+                </div>
+<!-- Project: Fact-Checked Knowledge Base -->
+                <div class="project-card">
+                    <div class="project-badge">New</div>
+                    <h3 class="project-title has-tooltip"><a href="projects/knowledge-base.html" class="project-link">Fact-Checked Knowledge Base</a>
+                        <div class="tooltip">
+                            <strong>&ldquo;Add this to kb &lt;url&gt;&rdquo; &rarr; Verified Facts Only</strong>
+                            <p>Agent skill that turns a video, article or PDF into a fact-checked entry, filed by life domain, with topic pages that compound across sources.</p>
+                            <ul>
+                                <li><strong>Capture:</strong> captions or local whisper transcript + ffmpeg scene-change slide frames</li>
+                                <li><strong>Claims ledger:</strong> every claim classed FACT / OPINION / ANECDOTE / ADVICE</li>
+                                <li><strong>Verify:</strong> each fact checked against a primary source in-session, cited with evidence strength</li>
+                                <li><strong>Three layers:</strong> entry &middot; topic synthesis &middot; application kept outside the KB</li>
+                                <li><strong>Agent-neutral:</strong> same playbook for Claude, Codex and Gemini</li>
+                            </ul>
+                            <span class="tooltip-tech">Claude Code &bull; yt-dlp &bull; ffmpeg &bull; whisper.cpp &bull; Python</span>
+                        </div>
+                    </h3>
+                    <p class="project-tagline">Separate Fact from Opinion, Keep Only What Survives</p>
+                    <p class="project-description">One sentence in any agent session captures a source, extracts every claim, verifies each fact against a primary source and stores only what passes. The first entry found the video&rsquo;s main thesis contradicted by a 2025 RCT it never mentioned.</p>
+                    <div class="project-metrics">
+                        <span class="metric"><strong>20</strong> Claims Checked</span>
+                        <span class="metric"><strong>14</strong> Facts Kept</span>
+                        <span class="metric"><strong>8</strong> Domains</span>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">Claude</span>
+                        <span class="tech-badge">ffmpeg</span>
+                        <span class="tech-badge">whisper.cpp</span>
+                        <span class="tech-badge">Python</span>
+                    </div>
+                    <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Dec 2026 &mdash; Present</div><div style="margin-top: 4px;"><em>Summarising is easy; verification is the product.</em></div></div>
+                    <a href="projects/knowledge-base.html" class="btn-details">View Details &rarr;</a>
                 </div>
 <!-- Project 2: IceOder.ai -->
                 <div class="project-card-showcase">
@@ -867,6 +1000,10 @@
                 'youtube': ['media', 'gpt-4', 'python'],
                 'small-ai-tools': ['media', 'gpt-4', 'claude', 'python'],
                 'dgx-spark': ['personal', 'local-llm'],
+                'pharma-architecture-docs': ['enterprise', 'claude', 'python'],
+                'alexa-agent-bridge': ['personal', 'python', 'local-llm'],
+                'economist': ['personal', 'claude', 'python', 'local-llm'],
+                'knowledge-base': ['personal', 'claude', 'python'],
             };
             const chips = document.querySelectorAll('.filter-chip');
             const projectCards = document.querySelectorAll('.project-card, .project-card-showcase');
