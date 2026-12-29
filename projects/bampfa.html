@@ -9,6 +9,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/project-page.css">
+    <style>
+        .metric-strip { display: flex; flex-wrap: wrap; gap: 28px; margin: 8px 0 32px; padding: 16px 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; }
+        .metric-strip .metric { display: flex; flex-direction: column; gap: 2px; }
+        .metric-strip .metric .num { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.1; }
+        .metric-strip .metric .lbl { font-size: 11.5px; color: var(--text-secondary); letter-spacing: .2px; text-transform: uppercase; }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -25,16 +31,13 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">BAMPFA &mdash; Custom CMS for UC Berkeley's Art Museum</h1>
-            <p class="project-page-tagline">An engagement now in its second year, replacing a working museum's FileMaker + Drupal 7 tangle with a single Flask + PostgreSQL content system &mdash; live in production with the full migrated catalog, a box office module carrying 24 years of sales history, and a webhook feed into the museum's new public website.</p>
+            <p class="project-page-tagline">Data architect on a two-year client engagement: replaced a working museum's FileMaker + Drupal 7 systems with one Flask + PostgreSQL CMS &mdash; live in production with the full migrated catalog, 24 years of box office history, and a signed webhook feed to the museum's new public website.</p>
             <div class="project-page-badges">
                 <span class="badge">Live in Production</span>
+                <span class="badge">Client Engagement</span>
                 <span class="badge">70+ Tables &middot; 15 Entity Relations</span>
                 <span class="badge">23.5k Films Migrated</span>
-                <span class="badge">Box Office Live</span>
-                <span class="badge">Webhook Sync to Public Site</span>
-                <span class="badge">PostgreSQL 16</span>
-                <span class="badge">Flask + Gunicorn</span>
-                <span class="badge">Iterative CMS Build</span>
+                <span class="badge">71k Box Office Rows</span>
             </div>
         </div>
     </section>
@@ -43,13 +46,22 @@
         <div class="container">
             <div class="readme-content">
 
-                <p class="lead">BAMPFA &mdash; the Berkeley Art Museum and Pacific Film Archive &mdash; is a working museum and film archive whose programming data lived for years in disconnected FileMaker databases and a Drupal 7 website that didn't talk to each other. I was brought in as the data architect to replace that with one system. Twelve months later it is a custom Flask + PostgreSQL CMS running live on a Digital Ocean VPS: the FileMaker replacement, 71 tables modeling 15 entity relationships, and the full booking/payment workflow the film team now operates against. The codebase lives in the client's own repository. Since mid-2026 production has held the full migrated catalog (23,500+ films, 36,700+ events, 41,700+ people, 24,000+ bookings), the CMS feeds the museum's new public website through a webhook pipeline, and a box office module now carries 24 years of historical ticket sales. This is that system &mdash; how it's built, what changed mid-build, and what I learned doing it.</p>
+                <p class="lead">BAMPFA &mdash; the Berkeley Art Museum and Pacific Film Archive &mdash; is a working museum and film archive whose programming data lived in disconnected FileMaker databases and a Drupal 7 website that did not talk to each other. I was brought in as the data architect to replace them with one system. The result is a custom Flask + PostgreSQL CMS running in production: 71 tables modeling 15 entity relationships, the full booking and payment workflow the film team operates against, the complete migrated catalog, a box office module with 24 years of ticket history, and a webhook feed into the museum's new public website. The code lives in the client's own repository and their in-house engineer now owns deploys. This page covers how it is built, what changed mid-build, and what I learned.</p>
 
-                <h2>The Problem I Was Solving</h2>
+                <div class="metric-strip" aria-label="Headline metrics">
+                    <div class="metric"><span class="num">71</span><span class="lbl">tables &middot; 15 junction relationships</span></div>
+                    <div class="metric"><span class="num">23.5k / 36.8k / 41.7k</span><span class="lbl">films / events / people migrated</span></div>
+                    <div class="metric"><span class="num">71,000+</span><span class="lbl">box office rows, 2002&ndash;2026</span></div>
+                    <div class="metric"><span class="num">120+</span><span class="lbl">API routes</span></div>
+                    <div class="metric"><span class="num">382</span><span class="lbl">regression tests</span></div>
+                    <div class="metric"><span class="num">4</span><span class="lbl">rounds of stakeholder feedback shipped</span></div>
+                </div>
+
+                <h2>The Problem</h2>
 
                 <p>Three systems, none of them talking. FileMaker held the internal booking logistics &mdash; which films are booked, what's owed to distributors, shipping, condition reports. Drupal 7 held the public website. CollectionSpace/CineFiles held the film-archive metadata, and Tessitura handled ticketing. Staff duplicated data across systems by hand, reporting was a spreadsheet exercise, and none of it was auditable. The museum needed one source of truth.</p>
 
-                <p>The harder problem was that <em>no one could fully spec it on paper.</em> A museum's data model is deeply interconnected: a single screening event touches a film (with title variations, credits, countries, languages), a series, a venue, guest persons (with bios and roles), and a booking record (with payments, shipping, condition reports). Until the team could click through real forms, no one knew that countries needed to be multiselect tags instead of a dropdown, or that payment blocks needed to be tied to specific screening dates. CMS requirements emerge when real users touch real software &mdash; I planned the project around that fact from day one, in feedback rounds, instead of pretending the spec could be frozen upfront.</p>
+                <p>The harder problem was that <em>no one could fully spec it on paper.</em> A museum's data model is deeply interconnected: a single screening event touches a film (with title variations, credits, countries, languages), a series, a venue, guest persons (with bios and roles), and a booking record (with payments, shipping, condition reports). Until the team could click through real forms, no one knew that countries needed to be multiselect tags instead of a dropdown, or that payment blocks needed to be tied to specific screening dates. CMS requirements emerge when real users touch real software, so I planned the project in feedback rounds from day one instead of pretending the spec could be frozen upfront.</p>
 
                 <h2>System Architecture</h2>
 
@@ -69,11 +81,11 @@
 
                 <p>Six months in, the museum's testing lead flagged that payment data was scattered across three flat cards and Accounts Payable rows hung off the booking with no structure. This became structural priority #1. The redesign collapsed it into one Payment Information area: overall terms at the top, then multiple payment blocks each tied to a screening, with AP rows &mdash; date, amount, currency, invoice, note &mdash; nested inside each block with inline add / edit / delete. A migration added a nullable foreign key with <code>ON DELETE CASCADE</code>, so deleting a block cleans up its AP rows automatically. Shipped, tested, deployed to production.</p>
 
-                <p>This is the canonical example of the thing I planned for: a change you cannot spec on paper, because it only surfaces when a tester uses the real form and feels the friction. It is also the kind of change that, done right, makes the system permanently more honest &mdash; payment data now models how the museum actually thinks about money, not how FileMaker happened to store it.</p>
+                <p>This is the canonical example of the change you cannot spec on paper: it only surfaces when a tester uses the real form and feels the friction. Done right, it also makes the system permanently more accurate &mdash; payment data now models how the museum thinks about money, not how FileMaker happened to store it.</p>
 
-                <h2>The Build Cycle (honest version)</h2>
+                <h2>The Build Cycle</h2>
 
-                <p>CMS work is iterative and I treated that as the method, not as scope creep. Round one: after the initial build, the testing lead produced a 66-item feedback document &mdash; 22 quick fixes, 12 medium features, 8 complex features (inline "Create New" modal, a Manage Lookups admin page, payment blocks, linked bookings). All 62 actionable items shipped; the rest were deferred on real decisions, not on effort. Round two: another testing pass, another set of fixes. Round three (mid-2026): the payment redesign above, plus three sent-back items &mdash; condition-report edit/delete failing in Safari, collapsible sections that would open but not close, distributor contact notes stuck on "Loading." All fixed and deployed. The codebase was delivered clean to the client's own Berkeley repository (no internal files, no secrets, single signed commit), and the film team moved on to testing with real data. Later rounds are covered under <em>What's new</em> below.</p>
+                <p>CMS work is iterative, and I treated that as the method rather than as scope creep. Round one: after the initial build, the testing lead produced a 66-item feedback document &mdash; 22 quick fixes, 12 medium features, 8 complex features (inline "Create New" modal, a Manage Lookups admin page, payment blocks, linked bookings). All 62 actionable items shipped; the rest were deferred on real decisions, not on effort. Round two: another testing pass, another set of fixes. Round three (mid-2026): the payment redesign above, plus three sent-back items &mdash; condition-report edit/delete failing in Safari, collapsible sections that would open but not close, distributor contact notes stuck on "Loading." All fixed and deployed. The codebase was delivered clean to the client's own Berkeley repository (no internal files, no secrets, single signed commit), and the film team moved on to testing with real data. Later rounds are covered under <em>What's new</em> below.</p>
 
                 <div class="mode-table">
                     <table>
@@ -139,11 +151,11 @@
 
                 <h2>What I Learned</h2>
 
-                <p>The headline lesson: <strong>you cannot fully spec a CMS on paper.</strong> You can put the best architect in the room and it will not matter &mdash; until a tester clicks through a real form, neither they nor you know that payment blocks need to be tied to screening dates, or that countries need to be multiselect tags instead of a dropdown. These are not missed requirements; they are discoveries that only surface in contact with running software. I planned the project in feedback rounds, and every round produced 15&ndash;25 hours of valuable refinement. Treating that as scope creep instead of as the core method would have produced a worse system, faster.</p>
+                <p>The headline lesson: <strong>you cannot fully spec a CMS on paper.</strong> You can put the best architect in the room and it will not matter &mdash; until a tester clicks through a real form, neither they nor you know that payment blocks need to be tied to screening dates, or that countries need to be multiselect tags instead of a dropdown. These are not missed requirements; they are discoveries that only surface in contact with running software. I planned the project in feedback rounds, and every round produced 15&ndash;25 hours of refinement that no upfront spec would have captured. Treating that as scope creep instead of as the core method would have produced a worse system, faster.</p>
 
                 <p>The second lesson: <strong>in a deeply interconnected data model, every UI change has a blast radius.</strong> A single screening touches film, series, venue, persons, and bookings. Changing how one entity's form behaves often forces changes across three others. I learned to map the relationship blast radius <em>before</em> touching a form, not after &mdash; the diagram is the cheapest debugging tool on a project like this.</p>
 
-                <p>The third lesson, the one I care about most: <strong>build for the decade, not the demo.</strong> The decisions made during the build &mdash; naming, relationship patterns, audit trails, snapshot preservation &mdash; set the ceiling for everything that follows. A sloppy foundation is invisible in the demo and expensive for years. The boring integrity work (audit tables, foreign-key constraints, snapshot copies, alias search) is precisely what makes this a system the museum can run on, rather than a prototype that impresses once.</p>
+                <p>The third lesson: <strong>build for the decade, not the demo.</strong> The decisions made during the build &mdash; naming, relationship patterns, audit trails, snapshot preservation &mdash; set the ceiling for everything that follows. A sloppy foundation is invisible in the demo and expensive for years. The unglamorous integrity work (audit tables, foreign-key constraints, snapshot copies, alias search) is what makes this a system the museum can run on rather than a prototype that impresses once.</p>
 
                 <p>The fourth lesson came in the second year: <strong>success means you can be replaced.</strong> A system the client cannot run without you is a liability, however good the code is. Writing small reviewable pull requests, keeping the main branch an exact mirror of production, writing runbooks, and moving from owner to reviewer when their engineer was ready did more for the museum than any single feature. When their engineer caught a real bug I had introduced (filtering retired pricing structures silently hid data on historical events), the review process caught it before staff were affected. That is the process working, not failing.</p>
 

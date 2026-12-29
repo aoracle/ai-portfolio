@@ -54,10 +54,11 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">Architecture Documentation System</h1>
-            <p class="project-page-tagline">One markdown master &rarr; brief, full design document, workbooks, wiki and field guide that cannot drift apart</p>
+            <p class="project-page-tagline">Owned the high-level design for a warehouse-to-lakehouse migration at a large pharmaceutical client &mdash; built as one markdown master that generates the brief, the full design document, workbooks, wiki and field guide, so they cannot drift apart</p>
             <div class="project-page-badges">
                 <span class="badge">Client Engagement</span>
                 <span class="badge">Large Pharmaceutical Client</span>
+                <span class="badge">Lead Architect for the Design</span>
                 <span class="badge">Docs-as-Code</span>
                 <span class="badge">AI-Assisted</span>
             </div>
@@ -68,7 +69,7 @@
     <section class="project-content">
         <div class="container">
             <div class="readme-content">
-                <p class="lead">The high-level design for a data-warehouse-to-lakehouse migration at a large pharmaceutical client, built as a <em>system</em> rather than a Word file. One markdown master holds every fact and decision with its evidence. A build step generates every document the engagement needs: a 15-minute decision brief, a full design document, Excel workbooks, a wiki page and an onboarding field guide. Meetings feed rulings in; a release log records exactly what went out, to whom and when.</p>
+                <p class="lead">As the architect responsible for the high-level design of a data-warehouse-to-lakehouse migration at a large pharmaceutical client, I built the design document as a <em>system</em> rather than a Word file. One markdown master holds every fact and decision with its evidence. A build step generates every document the engagement needs: a 15-minute decision brief, a ~250-page full design document, Excel workbooks, a wiki page and an onboarding field guide, all at one version number. Around 50 meetings fed rulings in; a release log records exactly what went out, to whom and when; and 45 reviewer comments were answered in place without creating a second source of truth.</p>
 
                 <div class="metric-strip" aria-label="Headline metrics">
                     <div class="metric"><span class="num">~53K</span><span class="lbl">words in the full edition</span></div>
@@ -198,7 +199,7 @@
                     <li><strong>Drift is the real enemy of long documents.</strong> Once a hand-edited Word copy held content the master lacked. The fix was a round-trip extractor that pulls the master back out of the document, verified paragraph by paragraph, and then one rule: edit the master, run the build, never touch a generated file.</li>
                     <li><strong>Length must be evidence, never padding.</strong> A 250-page document survives review only when every section traces to a meeting, an extract or an analysis.</li>
                     <li><strong>Mark the status of every claim.</strong> <em>Proposed</em> versus <em>decided</em>, and where each count came from, saved more arguments than any diagram.</li>
-                    <li><strong>Make the method reusable.</strong> The system is now a reusable toolkit in my engineering library: 7 recipes, 7 parameterised templates, and a learning log so each fix is made only once.</li>
+                    <li><strong>Make the method reusable.</strong> The system is now a toolkit in my engineering library &mdash; 7 recipes, 7 parameterised templates and a learning log &mdash; so the next engagement starts from a working pipeline, and each fix is made only once.</li>
                 </ul>
 
                 <h2>Tech Stack</h2>
@@ -221,7 +222,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 AI Portfolio. Built with passion for AI systems.</p>
+            <p>&copy; Anand Mahajan &middot; <a href="../index.html">Back to portfolio</a></p>
         </div>
     </footer>
 </body>

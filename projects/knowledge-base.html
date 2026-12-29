@@ -56,9 +56,9 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">Fact-Checked Knowledge Base</h1>
-            <p class="project-page-tagline">&ldquo;Add this to kb &lt;url&gt;&rdquo; &rarr; an agent pipeline that captures a video, article or PDF, separates fact from opinion, verifies every fact against a primary source, and files only what survives</p>
+            <p class="project-page-tagline">&ldquo;Add this to kb &lt;url&gt;&rdquo; &rarr; an agent pipeline that captures a video, article or PDF, separates fact from opinion, verifies each fact against a primary source, and files only what survives</p>
             <div class="project-page-badges">
-                <span class="badge">New &middot; Dec 2026</span>
+                <span class="badge">New</span>
                 <span class="badge">Verified Facts Only</span>
                 <span class="badge">Claude &middot; Codex &middot; Gemini</span>
                 <span class="badge">Local Transcription</span>
@@ -70,7 +70,7 @@
     <section class="project-content">
         <div class="container">
             <div class="readme-content">
-                <p class="lead">A personal knowledge base that works across every part of life &mdash; health, finance, career, tech, relationships, parenting &mdash; built as an agent skill rather than an app. One sentence in any agent session (&ldquo;add this to kb&rdquo; plus a link) runs a pipeline that captures the raw source, extracts every claim, checks each factual claim against a primary source <em>in that session</em>, and stores only the facts that pass &mdash; each with its citation and its evidence strength. Opinions, anecdotes and &ldquo;experts say&rdquo; are recorded once as rejected, and never become knowledge.</p>
+                <p class="lead">A personal knowledge base across eight life domains &mdash; health, finance, career, tech and more &mdash; built as an agent skill rather than an app. One sentence in any agent session (&ldquo;add this to kb&rdquo; plus a link) runs a pipeline that captures the raw source, extracts every claim, checks each factual claim against a primary source <em>in that session</em>, and stores only the facts that pass, each with its citation and evidence strength. Opinions, anecdotes and &ldquo;experts say&rdquo; are recorded once as rejected and never become knowledge. The design decision that matters: mechanical capture is ~120 lines of script; judgment is a written playbook any agent follows. Built December 2026; one reference entry so far.</p>
 
                 <div class="metric-strip" aria-label="Headline metrics from the reference entry">
                     <div class="metric"><span class="num">20</span><span class="lbl">claims extracted (reference entry)</span></div>
@@ -218,9 +218,9 @@ status: verified
 
                 <h2>What I Learned</h2>
                 <p>The headline lesson: <strong>summarising is the easy, low-value part; verification is the product.</strong> Any model can summarise a video. The output worth keeping came from forcing a separate step where every factual claim must be matched to a primary source found <em>now</em> &mdash; that is where the contradicting trial surfaced.</p>
-                <p>Second: <strong>split mechanical from judgment, and write both down.</strong> The capture half is ~120 lines of shell and Python that never needs a model. The judgment half is a numbered playbook. That split is what lets any agent &mdash; or a human &mdash; produce an entry to the same standard, and it is why the first entry is kept as the reference every later entry is measured against.</p>
+                <p>Second: <strong>split mechanical from judgment, and write both down.</strong> The capture half is ~120 lines of shell and Python that never needs a model. The judgment half is a numbered playbook. That split is what lets any agent &mdash; or a human &mdash; produce an entry to the same standard.</p>
                 <p>Third: <strong>slides carry numbers the speaker never says.</strong> Scene-change frames and contact sheets turned out to be a required input, not a nice-to-have.</p>
-                <p style="font-size: 0.92rem; color: #6b7280;">Honest status: the system was built in December 2026 and the reference entry is its first. The pipeline, rules, scripts and templates are complete; the corpus is just starting.</p>
+                <p>Fourth: <strong>a reference entry is worth more than a spec.</strong> The first entry was kept deliberately as the standard every later entry is measured against &mdash; the same role a golden dataset plays in a data pipeline. A rule that has never been applied to a real source is a rule nobody can follow consistently.</p>
 
                 <h2>Tech Stack</h2>
                 <div class="project-tech" style="margin-bottom: 32px;">
@@ -235,7 +235,7 @@ status: verified
                     <span class="tech-badge">Markdown</span>
                 </div>
 
-                <p style="font-size: 0.9rem; color: #6b7280; font-style: italic;">The knowledge base itself is private; the skill, scripts and templates can be walked through on request.</p>
+                <p style="font-size: 0.9rem; color: #6b7280; font-style: italic;">Status: pipeline, rules, scripts and templates complete; the corpus starts with its December 2026 reference entry. The knowledge base itself is private; the skill, scripts and templates can be walked through on request.</p>
             </div>
         </div>
     </section>
@@ -243,7 +243,7 @@ status: verified
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 AI Portfolio. Built with passion for AI systems.</p>
+            <p>&copy; Anand Mahajan &middot; <a href="../index.html">Back to portfolio</a></p>
         </div>
     </footer>
 </body>

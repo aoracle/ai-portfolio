@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Catalog | AI Portfolio</title>
+    <title>Project Catalog &mdash; Anand Mahajan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -52,18 +52,16 @@
         <div class="stats">
             <div class="stat-card"><span class="stat-num">13</span><span class="stat-lab">Projects</span></div>
             <div class="stat-card"><span class="stat-num">5</span><span class="stat-lab">Categories</span></div>
-            <div class="stat-card"><span class="stat-num">850K+</span><span class="stat-lab">Lines of Code</span></div>
+            <div class="stat-card"><span class="stat-num">10</span><span class="stat-lab">In Production / Daily Use</span></div>
             <div class="stat-card"><span class="stat-num">2024 — 2026</span><span class="stat-lab">Date Range</span></div>
         </div>
 
         <div class="filter-bar">
             <span class="filter-label">FILTER BY CATEGORY:</span>
-            <span class="filter-chip active" data-cat="all">All (14)</span>
-            <span class="filter-chip" data-cat="Enterprise Data &amp; AI">Enterprise Data &amp; AI (5)</span>
-            <span class="filter-chip" data-cat="Personal AI Infrastructure">Personal AI Infrastructure (4)</span>
-            <span class="filter-chip" data-cat="Browser &amp; Web Automation">Browser &amp; Web Automation (1)</span>
-            <span class="filter-chip" data-cat="Trading AI">Trading AI (1)</span>
-            <span class="filter-chip" data-cat="Media &amp; Content AI">Media &amp; Content AI (3)</span>
+            <span class="filter-chip active" data-cat="all">All (20)</span>
+            <span class="filter-chip" data-cat="Enterprise Data &amp; AI">Enterprise Data &amp; AI (6)</span>
+            <span class="filter-chip" data-cat="Personal AI Infrastructure">Personal AI Infrastructure (9)</span>
+            <span class="filter-chip" data-cat="Applied AI &amp; Automation">Applied AI &amp; Automation (5)</span>
         </div>
 
         <table id="catalog">
@@ -105,7 +103,7 @@
             <tr>
                 <td class="cat-name"><a href="projects/alexa-agent-bridge.html">Alexa Agent Bridge</a></td>
                 <td class="cat-category">Personal AI Infrastructure</td>
-                <td class="cat-date">Dec 2026 — Ongoing</td>
+                <td class="cat-date">Dec 2026 — Present</td>
                 <td class="cat-status">Prototype</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">FastAPI</span> · <span class="cat-tech">Alexa Skills Kit</span> · <span class="cat-tech">vLLM</span> · <span class="cat-tech">DeepSeek</span></td>
                 <td class="cat-summary">Echo Dot as a voice front-end for a self-hosted LLM: passthrough Alexa skill + FastAPI bridge, 5s answer deadline with a background "continue" rescue, 2.82s median answer, full Alexa request verification.<br><span class="cat-takeaway"><strong>Takeaway:</strong> For voice, latency is the product — a missed deadline should be a pause, not an error.</span></td>
@@ -113,7 +111,7 @@
             <tr>
                 <td class="cat-name"><a href="projects/economist.html">Economist Archive Agent</a></td>
                 <td class="cat-category">Personal AI Infrastructure</td>
-                <td class="cat-date">Sep 2026 — Ongoing</td>
+                <td class="cat-date">Sep 2026 — Present</td>
                 <td class="cat-status">In Progress</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">EPUB/NCX</span> · <span class="cat-tech">vLLM</span> · <span class="cat-tech">DuckDB</span> · <span class="cat-tech">Knowledge Graph</span></td>
                 <td class="cat-summary">9,528 articles (7.6M words) extracted from 119 issues of a privately held archive; a 5W1H classification frame with normalised tags; local-LLM classifier, DuckDB warehouse and knowledge graph next.<br><span class="cat-takeaway"><strong>Takeaway:</strong> The taxonomy is the product — prove the frame is exhaustive before you classify into it.</span></td>
@@ -130,7 +128,7 @@
                 <td class="cat-name"><a href="projects/bampfa.html">BAMPFA CMS</a></td>
                 <td class="cat-category">Enterprise Data & AI</td>
                 <td class="cat-date">Aug 2025 — Present</td>
-                <td class="cat-status">Phase 4 Live</td>
+                <td class="cat-status">Production</td>
                 <td class="cat-tech-cell"><span class="cat-tech">PostgreSQL</span> · <span class="cat-tech">Python</span> · <span class="cat-tech">Flask</span> · <span class="cat-tech">Nginx</span> · <span class="cat-tech">Digital Ocean</span></td>
                 <td class="cat-summary">Database modernization unifying 3 legacy systems (FileMaker, CollectionSpace, Tessitura) for Berkeley Art Museum.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Museum data is relational, not document — Drupal→Postgres migration via a 53-table schema.</span></td>
             </tr>
@@ -143,10 +141,10 @@
                 <td class="cat-summary">Multi-platform DB validation with 4 matching modes (Exact, Selective, DQ Rules, Adaptive).<br><span class="cat-takeaway"><strong>Takeaway:</strong> Migration confidence comes from MD5-hash row-level proofs, not sample checks.</span></td>
             </tr>
             <tr>
-                <td class="cat-name"><a href="projects/dbsql-agent.html">Databricks SQL Agent</a></td>
+                <td class="cat-name"><a href="projects/dbsql-agent.html">Schema-Aware SQL Agent</a></td>
                 <td class="cat-category">Enterprise Data & AI</td>
                 <td class="cat-date">Sep 2025 — Feb 2026</td>
-                <td class="cat-status">Beta</td>
+                <td class="cat-status">Prototype</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">Databricks SQL</span> · <span class="cat-tech">Unity Catalog</span> · <span class="cat-tech">MCP</span></td>
                 <td class="cat-summary">Natural-language SQL agent for Databricks workspaces via MCP.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Schema metadata in the prompt prevents hallucinated SQL on enterprise warehouses.</span></td>
             </tr>
@@ -154,14 +152,14 @@
                 <td class="cat-name"><a href="projects/cars180.html">cars180.com</a></td>
                 <td class="cat-category">Enterprise Data & AI</td>
                 <td class="cat-date">Jun 2025 — Apr 2026</td>
-                <td class="cat-status">Live · 8,840+ listings</td>
+                <td class="cat-status">Production</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">PostgreSQL</span> · <span class="cat-tech">FastAPI</span> · <span class="cat-tech">React</span> · <span class="cat-tech">OpenAI</span></td>
                 <td class="cat-summary">India used-car marketplace aggregating 7+ platforms with AI buyer agent.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Multi-source scraping + unified schema beats any single source for breadth.</span></td>
             </tr>
             <tr>
                 <td class="cat-name"><a href="projects/gajadata.html">Gajadata Life-OS</a></td>
                 <td class="cat-category">Personal AI Infrastructure</td>
-                <td class="cat-date">Feb 2026 — Ongoing</td>
+                <td class="cat-date">Feb 2026 — Present</td>
                 <td class="cat-status">Production</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Nginx</span> · <span class="cat-tech">Bash</span> · <span class="cat-tech">PHP</span> · <span class="cat-tech">Claude CLI</span> · <span class="cat-tech">Tailscale</span> · <span class="cat-tech">PWA</span></td>
                 <td class="cat-summary">Personal life-OS — mobile voice notes routed by Claude into project folders, synced across 4 machines.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Static HTML + cron + a markdown queue is enough infrastructure for a personal OS.</span></td>
@@ -169,8 +167,8 @@
             <tr>
                 <td class="cat-name"><a href="projects/dgx-spark.html">Self-Hosted LLM Cluster (2&times; DGX Spark)</a></td>
                 <td class="cat-category">Personal AI Infrastructure</td>
-                <td class="cat-date">Jun 2026 &mdash; Ongoing</td>
-                <td class="cat-status">Active &middot; On-prem</td>
+                <td class="cat-date">Jun 2026 &mdash; Present</td>
+                <td class="cat-status">In Daily Use</td>
                 <td class="cat-tech-cell"><span class="cat-tech">DGX Spark (GB10)</span> · <span class="cat-tech">vLLM</span> · <span class="cat-tech">Ray</span> · <span class="cat-tech">NVFP4</span> · <span class="cat-tech">Docker</span> · <span class="cat-tech">ConnectX-7</span></td>
                 <td class="cat-summary">Two-node GB10 cluster on 200&nbsp;Gb/s fabric running distributed vLLM + Ray inference (TP=2) &mdash; capable models + agent tool-use, fully on-prem.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Distributed inference is 10% model, 90% plumbing &mdash; NCCL/fabric, quant format, and the tool-call parser are the real work.</span></td>
             </tr>
@@ -194,29 +192,29 @@
                 <td class="cat-name"><a href="projects/iceoderai.html">IceOder.ai</a></td>
                 <td class="cat-category">Personal AI Infrastructure</td>
                 <td class="cat-date">Jul 2025 — Feb 2026</td>
-                <td class="cat-status">Desktop App</td>
+                <td class="cat-status">Complete</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Electron</span> · <span class="cat-tech">TypeScript</span> · <span class="cat-tech">React</span> · <span class="cat-tech">OpenAI</span> · <span class="cat-tech">Google APIs</span></td>
-                <td class="cat-summary">AI-powered productivity desktop suite — screenshot analysis, transcription, interview coaching.<br><span class="cat-takeaway"><strong>Takeaway:</strong> GPT-4 Vision + screenshot is the fastest path to an 'agent that sees your screen'.</span></td>
+                <td class="cat-summary">AI-powered productivity desktop suite — screenshot analysis, live transcription, meeting coaching.<br><span class="cat-takeaway"><strong>Takeaway:</strong> GPT-4 Vision + screenshot is the fastest path to an 'agent that sees your screen'.</span></td>
             </tr>
             <tr>
                 <td class="cat-name"><a href="projects/browser-automation.html">Browser Automation Toolkit</a></td>
-                <td class="cat-category">Browser & Web Automation</td>
+                <td class="cat-category">Applied AI &amp; Automation</td>
                 <td class="cat-date">Jul 2025 — Feb 2026</td>
-                <td class="cat-status">Optimized Fork</td>
+                <td class="cat-status">Production</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">Playwright</span> · <span class="cat-tech">TypeScript</span> · <span class="cat-tech">LLM-driven</span></td>
                 <td class="cat-summary">Optimized fork of browser-use + custom devtools for inspecting LLM-driven sessions.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Token cost of browser automation drops sharply when you cache DOM state.</span></td>
             </tr>
             <tr>
                 <td class="cat-name"><a href="projects/spx.html">SPX Trading System</a></td>
-                <td class="cat-category">Trading AI</td>
+                <td class="cat-category">Applied AI &amp; Automation</td>
                 <td class="cat-date">Jun 2025 — Feb 2026</td>
-                <td class="cat-status">90% Accuracy</td>
+                <td class="cat-status">Personal Research</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">ML</span> · <span class="cat-tech">ThetaData</span> · <span class="cat-tech">OpenAI</span> · <span class="cat-tech">Ollama</span></td>
                 <td class="cat-summary">Real-time S&P 500 prediction with triple-barrier ML labeling.<br><span class="cat-takeaway"><strong>Takeaway:</strong> Lookahead bias is the silent killer of trading models; triple-barrier solves it.</span></td>
             </tr>
             <tr>
                 <td class="cat-name"><a href="projects/voice-clone.html">Voice Clone System</a></td>
-                <td class="cat-category">Media & Content AI</td>
+                <td class="cat-category">Applied AI &amp; Automation</td>
                 <td class="cat-date">Nov 2024 — Feb 2026</td>
                 <td class="cat-status">Complete</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">Audio Processing</span> · <span class="cat-tech">Speaker ID</span></td>
@@ -224,7 +222,7 @@
             </tr>
             <tr>
                 <td class="cat-name"><a href="projects/youtube.html">YouTube AI Suite</a></td>
-                <td class="cat-category">Media & Content AI</td>
+                <td class="cat-category">Applied AI &amp; Automation</td>
                 <td class="cat-date">Jun 2025 — Feb 2026</td>
                 <td class="cat-status">Production</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">Flask</span> · <span class="cat-tech">GPT-4</span> · <span class="cat-tech">YouTube API</span></td>
@@ -232,9 +230,9 @@
             </tr>
             <tr>
                 <td class="cat-name"><a href="projects/small-ai-tools.html">Small AI Tools</a></td>
-                <td class="cat-category">Media & Content AI</td>
+                <td class="cat-category">Applied AI &amp; Automation</td>
                 <td class="cat-date">Jan 2026 — Feb 2026</td>
-                <td class="cat-status">6 Utilities</td>
+                <td class="cat-status">In Daily Use</td>
                 <td class="cat-tech-cell"><span class="cat-tech">Python</span> · <span class="cat-tech">GPT-4</span> · <span class="cat-tech">Claude</span> · <span class="cat-tech">Flask</span></td>
                 <td class="cat-summary">Six small AI utilities sharing one pattern (LLM + targeted I/O + minimal infra).<br><span class="cat-takeaway"><strong>Takeaway:</strong> Small focused tools that scratch one itch beat a single mega-tool.</span></td>
             </tr>

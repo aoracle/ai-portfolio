@@ -58,7 +58,7 @@
             <h1 class="project-page-title">Alexa Agent Bridge</h1>
             <p class="project-page-tagline">Talk to your own self-hosted LLM through an Echo Dot &mdash; inside Alexa&rsquo;s eight-second budget</p>
             <div class="project-page-badges">
-                <span class="badge">Working Prototype</span>
+                <span class="badge">Prototype</span>
                 <span class="badge">2.8s Median Answer</span>
                 <span class="badge">Self-Hosted LLM</span>
                 <span class="badge">Voice</span>
@@ -70,7 +70,7 @@
     <section class="project-content">
         <div class="container">
             <div class="readme-content">
-                <p class="lead">Alexa does not let you replace its brain &mdash; the wake word and the microphone belong to Amazon. This bridge does the next best thing: a <strong>passthrough Alexa skill</strong>. Amazon transcribes the speech and hands the raw text to my endpoint; the endpoint asks my own model, running on my own hardware, and Alexa speaks back whatever it returns. Inside one open session it feels close to talking to your agent directly &mdash; say the wake word once, then just keep talking.</p>
+                <p class="lead">Alexa does not let you replace its brain &mdash; the wake word and the microphone belong to Amazon. This bridge does the next best thing: a <strong>passthrough Alexa skill</strong>. Amazon transcribes the speech and hands the raw text to my endpoint; the endpoint asks my own model, running on my own GPU hardware, and Alexa speaks back whatever it returns. Say the wake word once, then keep talking. The whole design is shaped by one platform constraint &mdash; Alexa abandons a response at about eight seconds &mdash; and the bridge meets it with a measured 2.8s median answer and a rescue path for the rest.</p>
 
                 <div class="metric-strip" aria-label="Headline metrics">
                     <div class="metric"><span class="num">~8s</span><span class="lbl">Alexa response ceiling</span></div>
@@ -78,12 +78,13 @@
                     <div class="metric"><span class="num">2.82s</span><span class="lbl">median answer, reasoning off</span></div>
                     <div class="metric"><span class="num">0 / 7</span><span class="lbl">benchmark answers missed deadline</span></div>
                     <div class="metric"><span class="num">160</span><span class="lbl">max tokens per spoken reply</span></div>
+                    <div class="metric"><span class="num">4</span><span class="lbl">checks before any request is trusted</span></div>
                     <div class="metric"><span class="num">~630</span><span class="lbl">lines of Python (app)</span></div>
                 </div>
 
                 <h2>The Problem</h2>
                 <p>I run my own LLM inference on a local GPU cluster. I wanted to reach it from the kitchen, by voice, without a laptop &mdash; and the cheapest always-on microphone in the house is an Echo Dot. The catch is that Alexa is not a general voice pipe. It is a platform with hard rules: <strong>a skill response is abandoned at roughly eight seconds</strong>, and that budget includes Amazon&rsquo;s own speech-to-text and network legs. Realistically the model gets about five. On top of that, the endpoint must be public HTTPS with a CA-signed certificate, and every request must be cryptographically proven to come from Amazon before it is trusted.</p>
-                <p>Every design decision in this project falls out of that one number.</p>
+                <p>Every design decision in this project falls out of that one number: the deadline, the token cap, the prompt length, where the bridge runs, and how a slow answer is recovered.</p>
 
                 <h2>Architecture</h2>
 <svg class="arch-diagram" viewBox="0 0 820 330" role="img" aria-label="Architecture diagram: Echo Dot to Amazon speech-to-text to a public HTTPS tunnel to the bridge to a self-hosted model, with the spoken reply returning">
@@ -138,7 +139,7 @@
                 <p class="diagram-caption">One round trip per turn. The bridge runs on the same box that serves the model, so the model call is a loopback hop with no name resolution in the request path.</p>
 
                 <div class="pipeline-flow">
-<span class="stage">&ldquo;Alexa, open jarvis&rdquo;</span> <span class="arrow">&rarr;</span> Ready. What do you need?<br>
+<span class="stage">&ldquo;Alexa, open &lt;skill&gt;&rdquo;</span> <span class="arrow">&rarr;</span> Ready. What do you need?<br>
 <span class="stage">QUESTION</span> <span class="arrow">&rarr;</span> answer within 5s? <span class="arrow">&rarr;</span> speak it, keep session open<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;missed it? <span class="arrow">&rarr;</span> &ldquo;Say continue when you want it&rdquo; &mdash; model keeps working in the background<br>
 <span class="stage">&ldquo;continue&rdquo;</span> <span class="arrow">&rarr;</span> collect the held answer (up to a 30s hard ceiling)<br>
@@ -160,7 +161,7 @@
                     <tr><td>On (model default)</td><td>2.85s</td><td>5.00s</td><td>5.00s</td><td>5 / 7</td></tr>
                 </table>
                 </div>
-                <p><strong>Turning off the reasoning pass is what makes this viable.</strong> A reasoning model spends its first seconds thinking silently &mdash; about 60&ndash;90 reasoning tokens per answer here &mdash; and a voice budget cannot afford them. Disabled, answers land around 2.8s, leaving comfortable headroom once Alexa&rsquo;s own 1&ndash;2s of speech-to-text and network are added. At three-sentence length, answer quality was unaffected.</p>
+                <p><strong>Turning off the reasoning pass is what makes this viable.</strong> A reasoning model spends its first seconds thinking silently &mdash; about 60&ndash;90 reasoning tokens per answer here &mdash; and a voice budget cannot afford them. Disabled, answers land around 2.8s, leaving headroom once Alexa&rsquo;s own 1&ndash;2s of speech-to-text and network are added. At three-sentence length, answer quality was unaffected. The one overrun in the DNS-name row was load on the GPU box, not name resolution (~3ms); when the box is busy, expect roughly one answer in seven to fall through to &ldquo;continue&rdquo;.</p>
 
                 <h2>Security: A Public Endpoint to Your Own Agent</h2>
                 <p>The endpoint is a public HTTPS URL anyone can POST to. Without verification, a stranger who finds the hostname can drive your agent. Every request is checked before it is acted on:</p>
@@ -198,7 +199,7 @@
                     <span class="tech-badge">systemd</span>
                 </div>
 
-                <p style="font-size: 0.9rem; color: #6b7280; font-style: italic;">The code is in a private repository (it points at private home infrastructure) &mdash; a live walkthrough is available on request.</p>
+                <p style="font-size: 0.9rem; color: #6b7280; font-style: italic;">Status: working prototype, deployed as an always-on service at home. The code is in a private repository because it points at private infrastructure &mdash; a live walkthrough is available on request.</p>
             </div>
         </div>
     </section>
@@ -206,7 +207,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 AI Portfolio. Built with passion for AI systems.</p>
+            <p>&copy; Anand Mahajan &middot; <a href="../index.html">Back to portfolio</a></p>
         </div>
     </footer>
 </body>

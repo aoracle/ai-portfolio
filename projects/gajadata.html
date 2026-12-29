@@ -49,8 +49,9 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">Gajadata Life-OS</h1>
-            <p class="project-page-tagline">A personal operating system &mdash; a static dashboard PWA installed on my iPhone home screen, a markdown queue on a $6/mo VPS, a 15-minute AI cron on a private Mac, and a mesh-VPN sync layer tying four machines into one system that routes voice notes into project folders without me touching a keyboard.</p>
+            <p class="project-page-tagline">A personal operating system in three planes &mdash; a static PWA and markdown queue on a $6/mo VPS, a 15-minute Claude cron on a private Mac with no open ports, and a sync layer tying four machines together &mdash; that routes notes into the right project folders with no keyboard involved.</p>
             <div class="project-page-badges">
+                <span class="badge">In Daily Use</span>
                 <span class="badge">HTTPS PWA</span>
                 <span class="badge">iPhone Home Screen</span>
                 <span class="badge">3-Plane Architecture</span>
@@ -64,26 +65,24 @@
         <div class="container">
             <div class="readme-content">
 
-                <p class="lead">This is the wrapper around everything else I build. A meeting note, a recruiter email, a project task, a family reminder &mdash; they all enter the same input surface (the Quick Notes card on a PWA I have pinned to my phone), get pulled by a 15-minute cron running Claude on a private Mac, and land as routed markdown files in the correct project folders. Four machines stay in sync. The dashboard, the queue, and the iPhone app all run on a $6/month VPS. The whole system is three static HTML files, two Python scripts, one shell script, one markdown queue, and a service worker. No database, no message bus, no framework. It is the most useful thing I have built and also the dumbest, and that is the point.</p>
+                <p class="lead">This is the wrapper around everything else I build. A meeting note, a project task, a family reminder &mdash; all enter the same input surface (a Quick Notes card on a PWA pinned to my phone), get pulled by a 15-minute cron running Claude on a private Mac, and land as routed markdown files in the correct project folders, synced to four machines. The whole system is a few static files, one PHP endpoint, two Python scripts, one shell script and a markdown queue. No database, no message bus, no framework. I built it as a deliberate test of a rule I apply to client architectures: <em>count the layers, and remove every one that does not solve a problem you actually have.</em></p>
 
                 <div class="metric-strip" aria-label="Headline metrics">
-                    <div class="metric"><span class="num">$6 / mo</span><span class="lbl">VPS cost &mdash; fixed</span></div>
-                    <div class="metric"><span class="num">4 machines</span><span class="lbl">synced across two countries</span></div>
+                    <div class="metric"><span class="num">$6 / mo</span><span class="lbl">total infrastructure cost</span></div>
+                    <div class="metric"><span class="num">4 machines</span><span class="lbl">kept in sync</span></div>
                     <div class="metric"><span class="num">15 min</span><span class="lbl">worst-case routing latency</span></div>
-                    <div class="metric"><span class="num">3 files</span><span class="lbl">HTML + PHP + markdown queue</span></div>
+                    <div class="metric"><span class="num">0</span><span class="lbl">open ports on the private side</span></div>
                 </div>
 
                 <h2>The Problem I Was Solving</h2>
 
-                <p>Personal infrastructure has a Goldilocks problem. On one side are SaaS apps (Otter, Notion, Todoist, TickTick, Apple Notes) &mdash; each is a polished island, none of them talk to each other, and the corpus lives behind an account I don't control. On the other side is &ldquo;build a full-stack app&rdquo; &mdash; React, Postgres, Auth0, a worker queue, deploys &mdash; which is grotesque overkill for one user and his own notes. Neither end of the spectrum fit.</p>
+                <p>Personal infrastructure has a Goldilocks problem. On one side are SaaS apps (Otter, Notion, Todoist, Apple Notes) &mdash; each a polished island, none talking to the others, the corpus behind an account I do not control. On the other side is &ldquo;build a full-stack app&rdquo; &mdash; React, Postgres, auth, a worker queue, deploys &mdash; overkill for one user and his own notes.</p>
 
-                <p>I wanted three things at once: <strong>(1) one input surface</strong> from my phone, ideally one tap from the lock screen; <strong>(2) smart routing</strong> that knew the difference between a client work note, a family item, a job-search thread, and a side-project todo, and filed each in the right place without me picking a folder; and <strong>(3) ownership</strong> &mdash; the corpus as plain markdown on disk, synced across my machines, in folders I control. Plus a constraint: it had to be cheap enough to forget about. Six dollars a month, not sixty.</p>
-
-                <p>The VPS serves the dashboard and holds a markdown queue. The private Mac runs Claude on a cron and pulls from that queue. The iPhone submits via a PWA. Dropbox plus a mesh VPN keep four machines in sync. No service in the path costs more than the VPS itself.</p>
+                <p>I wanted three things: <strong>(1) one input surface</strong> from my phone, one tap from the lock screen; <strong>(2) smart routing</strong> that could tell a client work note from a family item or a side-project todo and file each without me picking a folder; and <strong>(3) ownership</strong> &mdash; the corpus as plain markdown on disk, synced across my machines. Plus a constraint: cheap enough to forget about. Six dollars a month, not sixty.</p>
 
                 <h2>System Architecture</h2>
 
-                <p>Three planes, each with a clear job. The <strong>public plane</strong> is the VPS &mdash; hardened nginx serving static HTML and one PHP endpoint that accepts new notes. The <strong>private plane</strong> is a Mac on a mesh VPN &mdash; it pulls the queue, runs Claude with a routing prompt, and writes routed files into the project tree. The <strong>sync plane</strong> is Dropbox plus a small daily rsync job &mdash; it propagates those files to every other machine and backs them up externally. Two cron jobs on the Mac (a 2&nbsp;AM backup and a 2:30&nbsp;AM Claude-conversation export) round out the daily cycle.</p>
+                <p>Three planes, each with one job. The <strong>public plane</strong> is the VPS: hardened nginx serving static HTML and one PHP endpoint that accepts new notes. The <strong>private plane</strong> is a Mac on a mesh VPN: it pulls the queue, runs Claude with a routing prompt, and writes routed files into the project tree. The <strong>sync plane</strong> is Dropbox plus a daily rsync job: it propagates those files to every other machine and backs them up externally. Two further crons on the Mac (a 2&nbsp;AM backup and a 2:30&nbsp;AM conversation export) complete the daily cycle.</p>
 
 <svg class="arch-diagram" viewBox="0 0 820 650" role="img" aria-label="Architecture diagram of the Gajadata Life-OS three-plane system">
   <!-- iPhone (top-left entry point) -->
@@ -158,7 +157,7 @@
   <!-- Project folders bar -->
   <rect x="40" y="576" width="740" height="56" rx="8" class="box"/>
   <text x="60" y="600" class="t-title" style="font-size:13px;">Project folders (the payoff)</text>
-  <text x="60" y="620" class="t-sub">INN/notes &middot; TTT/notes &middot; BAMPFA/notes &middot; cars180/notes &middot; ANAND/notes/voice &middot; ANAND/family</text>
+  <text x="60" y="620" class="t-sub">CLIENT-A/notes &middot; CLIENT-B/notes &middot; BAMPFA/notes &middot; cars180/notes &middot; PERSONAL/notes/voice &middot; PERSONAL/family</text>
 
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
@@ -170,65 +169,63 @@
 
                 <h2>Component 1 &mdash; The Public VPS (input surface + dashboard)</h2>
 
-                <p>A $6/month cloud droplet running nginx over Let&rsquo;s Encrypt TLS, fronted by HTTP basic auth. It serves two things. First, the dashboard itself: static HTML, a <code>manifest.json</code> for the PWA install, an icon set, a service worker. Second, one PHP endpoint (<code>/api/notes.php</code>) that accepts a POST from the Quick Notes card and <em>appends one line</em> to <code>/queue/notes.md</code> on disk. That's it. There is no database, no auth system beyond the basic-auth password, no framework, no JavaScript runtime. The queue is a text file.</p>
+                <p>A $6/month cloud droplet running nginx over Let&rsquo;s Encrypt TLS, fronted by HTTP basic auth. It serves two things. First, the dashboard: static HTML, a <code>manifest.json</code> for the PWA install, an icon set, a service worker. Second, one PHP endpoint (<code>/api/notes.php</code>) that accepts a POST from the Quick Notes card and <em>appends one line</em> to <code>/queue/notes.md</code> on disk. No database, no auth beyond basic auth, no framework, no JavaScript runtime. The queue is a text file.</p>
 
-                <p>The choice of PHP is deliberate and a little heretical in 2026. The endpoint does one thing (append a sanitized line to a file). PHP is already installed on every blank Ubuntu droplet's nginx; there is nothing to deploy, nothing to supervise, nothing to restart on crash. A Node or Flask app would have meant a process manager, a port, a reverse-proxy stanza, and a memory footprint &mdash; for one string-concat. PHP wins on first-principls here.</p>
+                <p>The choice of PHP is deliberate. The endpoint does one thing: append a sanitized line to a file. PHP is already available behind nginx on a blank Ubuntu droplet; there is nothing to deploy, supervise or restart. A Node or Flask app would have meant a process manager, a port, a reverse-proxy stanza and a memory footprint &mdash; for one string append. Fewest layers wins.</p>
 
                 <h2>Component 2 &mdash; The Private Mac (the routing brain)</h2>
 
-                <p>An always-on Mac on the same mesh VPN as nothing else public. It has no open inbound ports. The 15-minute cron reaches <em>out</em> to the VPS, pulls <code>queue/notes.md</code> to a local copy, bails if it's empty (don't burn tokens), and otherwise hands the queue to <code>claude -p</code> with a routing prompt. On success it clears the remote queue. Pull, never push.</p>
+                <p>An always-on Mac reachable only inside the mesh VPN, with no open inbound ports. The 15-minute cron reaches <em>out</em> to the VPS, pulls <code>queue/notes.md</code> to a local copy, exits if it is empty (no tokens burned), and otherwise hands the queue to <code>claude -p</code> with a routing prompt. On success it clears the remote queue. Pull, never push.</p>
 
-                <p>The prompt is a markdown file (<code>PROMPT.md</code>) I can edit in 30 seconds without redeploying anything. It encodes the noise filter (Plaud records continuously; 70% of any transcript is café chatter), the project classifier (a keyword table interpreted by Claude so &ldquo;Cap Group&rdquo; routes the same place as &ldquo;Capital Group&rdquo;), and the name dictionary that fixes recurring transcription errors. The output lands in two places for every note: the project folder that matched, and a central chronological voice log under <code>ANAND/notes/voice/</code>. The double-write means I can grep the central log for everything chronologically while still finding project-relevant items under each project.</p>
+                <p>The prompt is a markdown file (<code>PROMPT.md</code>) I can edit in 30 seconds without redeploying anything. It encodes the noise filter (the recorder runs continuously, so much of any transcript is background chatter), the project classifier (a keyword table interpreted by Claude, so a client's nickname routes to the same place as its full name), and a name dictionary that fixes recurring transcription errors. Every note lands in two places: the project folder that matched, and a central chronological voice log. The double-write means I can grep the central log for everything chronologically while still finding project-relevant items under each project.</p>
 
-                <p>The full depth of the routing brain &mdash; dual-path sync from the recorder, the Plaud API fallback, the offline transcriber bench &mdash; is its own case study in <a href="voice-to-action.html">Voice-to-Action Pipeline</a>. This page is about the wrapper that pulls it all together.</p>
+                <p>The full depth of the routing brain &mdash; dual-path sync from the recorder, the REST fallback, the offline transcriber &mdash; is its own case study in <a href="voice-to-action.html">Voice-to-Action Pipeline</a>. This page is about the wrapper that holds it together.</p>
 
                 <h2>Component 3 &mdash; PWA on iPhone (one-tap capture)</h2>
 
-                <p>The dashboard is a Progressive Web App. Add to Home Screen once, and it gets its own icon, its own splash screen, opens without the Safari chrome, and remembers the basic-auth credentials. From the lock screen, capture is two taps: home-screen icon &rarr; Quick Notes card &rarr; type &rarr; submit. That friction budget is what makes the system actually used.</p>
+                <p>The dashboard is a Progressive Web App. Add to Home Screen once and it gets its own icon and splash screen, opens without the Safari chrome, and remembers the basic-auth credentials. From the lock screen, capture is two taps: icon &rarr; Quick Notes &rarr; type &rarr; submit. That friction budget is what makes the system actually used.</p>
 
-                <p>The one PWA gotcha worth flagging: the service worker caches aggressively by default, and an update to the dashboard on the server would silently keep rendering the old version on the phone. The fix is a versioned cache name in the service worker (<code>dashboard-vN</code>) plus <code>self.skipWaiting()</code> on install and <code>clients.claim()</code> on activate &mdash; bump the version on every deploy, force the new SW to take over immediately, and the next open shows fresh content.</p>
+                <p>The one PWA gotcha worth flagging: the service worker caches aggressively by default, so an update on the server would silently keep rendering the old version on the phone. The fix is a versioned cache name (<code>dashboard-vN</code>) plus <code>self.skipWaiting()</code> on install and <code>clients.claim()</code> on activate &mdash; bump the version on every deploy, and the next open shows fresh content.</p>
 
                 <h2>Component 4 &mdash; Sync Layer + Daily Cycle (backup and knowledge-base export)</h2>
 
-                <p>Dropbox is the cross-machine persistence layer. The whole project tree lives in Dropbox; every routed note written on the Mac propagates to the MacBook Pro, the MacBook Air, and the Mac mini within seconds. Because notes are append-only markdown and project folders don't have multiple writers, there's no conflict logic to maintain.</p>
+                <p>Dropbox is the cross-machine persistence layer. The whole project tree lives in it; every routed note written on the Mac propagates to the other three machines within seconds. Because notes are append-only markdown and each project folder has one writer, there is no conflict logic to maintain.</p>
 
                 <p>Two daily crons on the Mac close the loop:</p>
                 <ul>
-                    <li><strong>2:00 AM &mdash; rsync backup.</strong> Mirror the Dropbox codebase tree to a 1&nbsp;TB external drive. Incremental, ~17&nbsp;GB working set, deletes removed files (mirror semantics). The backup log goes to <code>~/backup_dropbox.log</code>; if the volume isn't mounted, that's the first thing I check in the morning.</li>
-                    <li><strong>2:30 AM &mdash; Claude conversation knowledge-base export.</strong> Copy every <code>.jsonl</code> conversation from <code>~/.claude/projects/</code> into a per-machine folder under <code>codebase/claude_knowledge_base/</code>. One-way export, never syncs back. Incremental by file mtime + size, so a normal day adds ~1&ndash;5&nbsp;MB. The intent is a personal corpus I can grep, RAG against, or fine-tune on later.</li>
+                    <li><strong>2:00 AM &mdash; rsync backup.</strong> Mirror the project tree to a 1&nbsp;TB external drive. Incremental, ~17&nbsp;GB working set, mirror semantics. The log is the first thing I check if the volume was not mounted overnight.</li>
+                    <li><strong>2:30 AM &mdash; conversation knowledge-base export.</strong> Copy every Claude session transcript into a per-machine folder in the project tree. One-way, never syncs back, incremental by mtime and size (~1&ndash;5&nbsp;MB on a normal day). The intent is a personal corpus I can grep, RAG against, or fine-tune on later.</li>
                 </ul>
 
-                <p>Both jobs are intentionally one-way mirror operations, not bi-directional sync. The principle: backups should not be able to corrupt the source.</p>
+                <p>Both jobs are one-way mirrors, not bi-directional sync. The principle: a backup must not be able to corrupt its source.</p>
 
                 <h2>Why It Works &mdash; Design Decisions Worth Defending</h2>
 
-                <p><strong>Why a $6/mo VPS instead of a free static-host (GitHub Pages, Netlify)? </strong> Because the queue needs a writable surface. The PHP endpoint that appends to <code>queue/notes.md</code> requires a real filesystem behind nginx. A static host can serve the dashboard but can't accept the POST. Six dollars a month is the cheapest writable HTTPS endpoint I could find that I also control end-to-end.</p>
+                <p><strong>Why a $6/mo VPS instead of a free static host?</strong> Because the queue needs a writable surface. The PHP endpoint that appends to <code>queue/notes.md</code> needs a real filesystem behind nginx; a static host can serve the dashboard but cannot accept the POST. Six dollars a month is the cheapest writable HTTPS endpoint I control end-to-end.</p>
 
-                <p><strong>Why pull instead of push (cron instead of webhook)? </strong> A webhook would mean a public listener on the Mac &mdash; a tunnel, an open port, a new attack surface, a daemon to supervise. A 15-minute cron pulling a static file off a hardened nginx box has zero open ports on the private side, has no daemon, and its worst-case latency (15 minutes) is well inside my tolerance for &ldquo;did the note land?&rdquo; Pull beats push for personal infrastructure.</p>
+                <p><strong>Why pull instead of push, and a file instead of a broker?</strong> A webhook would mean a public listener on the Mac &mdash; a tunnel, an open port, a daemon to supervise. A cron pulling a static file off a hardened nginx box has zero open ports on the private side, and 15 minutes of worst-case latency is well inside my tolerance. A queue with one producer and one consumer does not need broker semantics: <code>curl</code>, <code>cat</code> and <code>&gt; file</code> are the only operations, and a failed run leaves the queue full for the next one. Nothing is lost, nothing deadlocks.</p>
 
-                <p><strong>Why a markdown file as the queue? </strong> First-principles: a queue with one producer (the PHP endpoint) and one consumer (the cron) does not need broker semantics. <code>curl</code>, <code>cat</code>, and <code>&gt; file</code> are the only operations. I can read it, edit it, audit it, replay it. If the cron fails the queue just stays full until the next run &mdash; nothing is lost, nothing crashes, no deadlock to debug.</p>
+                <p><strong>Why Claude as the router instead of regex rules?</strong> Regex broke on nicknames and homophones in the first week. Claude is a good-enough fuzzy classifier with built-in error correction, the prompt is editable in 30 seconds, and the cost per run is fractions of a cent. The routing prompt is dissected in <a href="voice-to-action.html">Voice-to-Action Pipeline</a>.</p>
 
-                <p><strong>Why Claude as the router instead of regex rules? </strong> I started with regex. It broke the first time someone said &ldquo;Cap Group&rdquo; instead of &ldquo;Capital Group,&rdquo; and harder when a transcript said &ldquo;Brian&rdquo; but meant &ldquo;Ryan&rdquo; (a homophone Plaud produces reliably). Claude is a good-enough fuzzy classifier with built-in error correction, and the prompt is editable in 30 seconds. The cost per run is fractions of a cent. The total cost of running this for a year is less than one Otter.ai monthly subscription.</p>
-
-                <p><strong>Why Dropbox at all &mdash; isn't the mesh VPN enough? </strong> The mesh connects my machines but doesn't deal with offline edits or file history. Dropbox gives me version retention (recovery from accidental delete) and a transparent conflict resolver for the rare moments two machines touch the same file. The mesh gives me a private control plane (SSH, the cron's pull path). They solve different problems.</p>
+                <p><strong>Why Dropbox at all &mdash; is the mesh VPN not enough?</strong> The mesh connects my machines but does nothing for offline edits or file history. Dropbox gives version retention and a transparent conflict resolver for the rare moments two machines touch the same file. The mesh gives a private control plane (SSH, the cron's pull path). They solve different problems.</p>
 
                 <h2>What I Learned</h2>
 
-                <p>The headline lesson, and the one I keep coming back to: <strong>static HTML + cron + a markdown queue is enough infrastructure for a personal OS.</strong> The temptation, when you can build anything, is to build everything &mdash; a real database, a real API, a real worker queue. For one user, those choices actively hurt: more moving parts, more upgrade pain, more failure modes. Three static files and one PHP endpoint have run for over a year with a single restart.</p>
+                <p><strong>Static HTML + cron + a markdown queue is enough infrastructure for a personal OS.</strong> The temptation, when you can build anything, is to build everything &mdash; a real database, a real API, a real worker queue. For one user those choices actively hurt: more moving parts, more upgrade pain, more failure modes. The system has run with almost no maintenance since it went live.</p>
 
-                <p>Second: <strong>pull beats push when you control both ends.</strong> Every time I've been tempted to add a webhook to this system, I've regretted the design. A scheduled pull from a static file is easier to reason about, easier to debug, and easier to firewall than any push alternative. The 15-minute latency is below my psychological threshold for &ldquo;did the thing happen,&rdquo; and the operational simplicity is worth far more than the seconds saved by going push.</p>
+                <p><strong>Pull beats push when you control both ends.</strong> A scheduled pull from a static file is easier to reason about, debug and firewall than any push alternative. The operational simplicity is worth far more than the seconds saved by going push &mdash; a trade-off I now make explicitly when a client asks for &ldquo;real-time&rdquo; and means &ldquo;within the hour&rdquo;.</p>
 
-                <p>Third: <strong>the cheap writable HTTPS endpoint is a keystone.</strong> Once you have a $6/mo box that can append to a file, a surprising number of personal-tool ideas become trivially buildable. The dashboard, the notes queue, the Quick Notes PWA, the daily backup reporter &mdash; they all exist because the VPS exists. It's the single piece of &ldquo;real infrastructure&rdquo; in the system, and it pays for itself ten times over.</p>
+                <p><strong>A cheap writable HTTPS endpoint is a keystone.</strong> Once a $6/mo box can append to a file, a surprising number of tool ideas become trivial. The dashboard, the notes queue, the PWA and the backup reporter all exist because the VPS exists; it is the single piece of real infrastructure in the system.</p>
 
-                <p>Fourth, and the one I'd underscore for anyone copy-pasting this design: <strong>own the corpus.</strong> Every routed note, every transcript, every daily export is sitting in my Dropbox tree as plain markdown. I can grep it, version it, feed it into a personal RAG, ship it to a fine-tune later. None of that is available to a Notion or Otter user. The corpus is the moat &mdash; the pipeline just feeds it.</p>
+                <p><strong>Own the corpus.</strong> Every routed note, transcript and daily export sits in my own tree as plain markdown. I can grep it, version it, feed it into a personal RAG or a fine-tune later. None of that is available to a Notion or Otter user. The corpus is the asset; the pipeline just feeds it.</p>
 
                 <h2>Tech Stack</h2>
 
-                <p>Public plane: $6/month cloud droplet, Ubuntu, nginx, Let&rsquo;s Encrypt TLS, HTTP basic auth, one PHP endpoint, static HTML dashboard, <code>manifest.json</code> + service worker + icon set as a PWA. Private plane: always-on Mac mini behind a mesh VPN (Tailscale), bash + cron (15-min routing, 2:00 AM backup, 2:30 AM KB export), Claude CLI as the routing brain, markdown files as queue + prompt + output. Sync plane: Dropbox (4-machine propagation + version history), rsync to a 1&nbsp;TB external drive (mirror backup), one-way JSONL export to a per-machine knowledge-base folder. Inputs: iPhone PWA Quick Notes card, Plaud transcripts (see <a href="voice-to-action.html">Voice-to-Action Pipeline</a>), Google Calendar pull.</p>
+                <p>Public plane: $6/month cloud droplet, Ubuntu, nginx, Let&rsquo;s Encrypt TLS, HTTP basic auth, one PHP endpoint, static HTML dashboard, <code>manifest.json</code> + service worker + icon set as a PWA. Private plane: always-on Mac mini behind a mesh VPN, bash + cron (15-min routing, 2:00 AM backup, 2:30 AM KB export), Claude CLI as the routing brain, markdown files as queue, prompt and output. Sync plane: Dropbox (4-machine propagation + version history), rsync to a 1&nbsp;TB external drive, one-way JSONL export to a per-machine knowledge-base folder. Inputs: iPhone PWA Quick Notes card, voice-recorder transcripts (see <a href="voice-to-action.html">Voice-to-Action Pipeline</a>), Google Calendar pull.</p>
 
                 <h2>Source</h2>
 
-                <p>The system runs on personal infrastructure and routes private content (client work, family notes, legal discussions), so the production scripts, hostnames, and credentials stay off the public site. The architecture, three-plane separation, prompt-design pattern, PWA cache strategy, and cron schedule above represent the production system end-to-end. Reach out via the portfolio contact page if you'd like a deeper walk-through of the routing prompt design, the PWA setup, or the pull-based architecture.</p>
+                <p>The system runs on personal infrastructure and routes private content, so the production scripts, hostnames and credentials stay off the public site; project names in the diagram are placeholders. The architecture, three-plane separation, prompt-design pattern, PWA cache strategy and cron schedule above represent the production system end-to-end. Reach out for a deeper walk-through of the routing prompt, the PWA setup, or the pull-based architecture.</p>
 
             </div>
         </div>
