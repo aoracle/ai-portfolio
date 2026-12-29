@@ -25,6 +25,7 @@
         .arch-diagram .t-link { font-size: 11px; font-weight: 600; fill: #4F46E5; }
         .arch-diagram .link { stroke: #4F46E5; stroke-width: 2; fill: none; }
         .diagram-caption { font-size: 0.85rem; color: #6b7280; margin: 0 0 24px; font-style: italic; }
+        .kg-screenshot { width: 100%; border-radius: 10px; border: 1px solid #2a2f55; margin: 20px 0 6px; display: block; }
         .metric-strip { display: flex; flex-wrap: wrap; gap: 28px; margin: 8px 0 32px; padding: 16px 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; }
         .metric-strip .metric { display: flex; flex-direction: column; gap: 2px; }
         .metric-strip .metric .num { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.1; }
@@ -48,11 +49,13 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">DB Validator</h1>
-            <p class="project-page-tagline">Multi-Platform Database Validation Tool</p>
+            <p class="project-page-tagline">One YAML config, eight checks, four modes &mdash; proves a data migration landed, table by table, across Oracle, Databricks, PostgreSQL and SQLite</p>
             <div class="project-page-badges">
                 <span class="badge">Production</span>
+                <span class="badge">Personal Project</span>
                 <span class="badge">122 Tests</span>
-                <span class="badge">4 Modes</span>
+                <span class="badge">4 Modes &middot; 8 Validation Points</span>
+                <span class="badge">4 Connectors</span>
             </div>
         </div>
     </section>
@@ -61,16 +64,16 @@
     <section class="project-content">
         <div class="container">
             <div class="readme-content">
-                <p class="lead">A lightweight Python CLI tool I built to validate and compare datasets across heterogeneous databases &mdash; Oracle, Snowflake, Databricks, PostgreSQL, SQLite, MySQL &mdash; with one YAML config and four validation modes covering everything from exact-row replication to ETL aggregations. It started as the thing I wished I'd had on every data-migration engagement: a repeatable, version-controlled way to answer &ldquo;did the data land?&rdquo; without writing a fresh notebook every time.</p>
+                <p class="lead">A Python CLI tool I built to validate and compare datasets across heterogeneous databases &mdash; Oracle, Databricks, PostgreSQL and SQLite today, with Snowflake and MySQL reachable through the same connector contract. One YAML config drives four validation modes, from exact-row replication to ETL aggregations where the target is <em>supposed</em> to differ. It is the tool I wanted on every data-migration engagement: a repeatable, version-controlled way to answer &ldquo;did the data land?&rdquo; without writing a fresh notebook each time.</p>
 
                 <div class="metric-strip" aria-label="Headline metrics">
                     <div class="metric"><span class="num">122 tests</span><span class="lbl">90 unit + 32 integration</span></div>
                     <div class="metric"><span class="num">4 modes</span><span class="lbl">Exact &middot; Selective &middot; DQ &middot; Adaptive</span></div>
                     <div class="metric"><span class="num">8 points</span><span class="lbl">validations per table pair</span></div>
-                    <div class="metric"><span class="num">5 DBs</span><span class="lbl">Postgres &middot; Oracle &middot; Databricks &middot; SQLite &middot; Snowflake</span></div>
+                    <div class="metric"><span class="num">4 connectors</span><span class="lbl">Postgres &middot; Oracle &middot; Databricks &middot; SQLite</span></div>
                 </div>
 
-                <h2>The Problem I Was Solving</h2>
+                <h2>The Problem</h2>
 
                 <p>Every data-migration project I've been on has the same last-mile problem. The pipelines get built, the cutover date is booked, and then somebody has to prove &mdash; table by table, column by column &mdash; that the data in the target matches the data in the source. That somebody usually ends up writing a fresh set of SQL diff scripts in a notebook, forgetting to save them, and re-doing the whole exercise three sprints later when the upstream team asks &ldquo;can you re-run that comparison?&rdquo; The scripts rarely survive the engagement that produced them.</p>
 
@@ -179,25 +182,6 @@
 </svg>
                 <p class="diagram-caption">One YAML config drives the whole run. The two dark nodes are the source and target connectors behind a shared <code>BaseConnector</code> abstraction; the eight inner tiles are independent validator modules whose strictness is dialed by the chosen mode. Adding a database platform = one new connector class.</p>
 
-                <h2>Overview</h2>
-                <p>DB Validator is a comprehensive validation framework designed to validate data migrations and ETL processes across different database platforms. It provides 8 validation points with detailed reporting and supports both single-table and batch validation modes.</p>
-
-                <h2>Why DB Validator?</h2>
-                <ul>
-                    <li><strong>YAML Configuration:</strong> Single config file for all validations - repeatable, version-controlled, production-ready</li>
-                    <li><strong>4 Validation Modes:</strong> Exact Match, Selective, DQ Rules, and Adaptive (for ETL/transformations)</li>
-                    <li><strong>Multi-Platform:</strong> Works with Oracle, Databricks, Snowflake, PostgreSQL, MySQL, and more</li>
-                    <li><strong>CSV-Based:</strong> Phase 1 supports CSV validation (no database connections required)</li>
-                    <li><strong>Database-Native:</strong> Phase 2 supports direct database validation (PostgreSQL, SQLite, Oracle, Databricks)</li>
-                    <li><strong>Python-Native Metadata Extractor:</strong> No Java/JDBC dependencies - pure Python</li>
-                    <li><strong>Comprehensive:</strong> 8 validation points covering schema, counts, dimensions, KPIs, dates, patterns, and sampling</li>
-                    <li><strong>Batch Processing:</strong> Validate all tables in one command</li>
-                    <li><strong>Test Infrastructure:</strong> 122 tests (90 unit + 32 integration) with pytest</li>
-                    <li><strong>Detailed Output:</strong> Console and JSON reports with specific failure details</li>
-                    <li><strong>Cloud-Ready:</strong> Works with AWS RDS, Azure Database, GCP Cloud SQL</li>
-                    <li><strong>Modern:</strong> Python 3, CLI-first, ready for UI integration</li>
-                </ul>
-
                 <h2>Quick Start</h2>
                 <h3>Installation</h3>
                 <pre><code>git clone &lt;repository-url&gt;
@@ -276,7 +260,7 @@ python3 code/python/main.py run --config config/my_validation.yaml</code></pre>
                     </table>
                 </div>
 
-                <p><strong>Status:</strong> All 4 modes are fully implemented and production-ready!</p>
+                <p>All four modes are implemented and covered by the test suite.</p>
 
                 <h2>Eight Points of Validation</h2>
                 <p>Used by all 4 validation modes above:</p>
@@ -292,12 +276,11 @@ python3 code/python/main.py run --config config/my_validation.yaml</code></pre>
                 </ol>
 
                 <h2>Python-Native Metadata Extractor</h2>
-                <p>Extract table lists and metadata from databases - no Java/JDBC required!</p>
+                <p>Extracts table lists and metadata directly from the database using native Python drivers &mdash; no Java or JDBC layer.</p>
                 <ul>
                     <li><strong>Pure Python</strong> - Uses native database drivers (psycopg2, sqlite3)</li>
                     <li><strong>No Java dependencies</strong> - No JVM, no JAR files</li>
-                    <li><strong>Faster & simpler</strong> - Direct database connections</li>
-                    <li><strong>Cloud-ready</strong> - Works with AWS RDS, Azure, GCP out of the box</li>
+                                        <li><strong>Cloud-portable</strong> - Standard drivers, so managed Postgres on AWS, Azure or GCP works unchanged</li>
                     <li><strong>Pattern filtering</strong> - Inclusion/exclusion wildcards (SALES_*, *_TEMP)</li>
                     <li><strong>5 CLI commands</strong> - list-schemas, list-tables, extract, compare, columns</li>
                 </ul>
@@ -342,7 +325,7 @@ python3 code/python/main.py run --config config/my_validation.yaml</code></pre>
                     <li>Demo data generator with 8 tables and ~209K rows</li>
                 </ul>
 
-                <h3>Phase 2: Database Connectivity (In Progress)</h3>
+                <h3>Phase 2: Database Connectivity (Current)</h3>
                 <ul>
                     <li>Python-native metadata extractor</li>
                     <li>YAML configuration system</li>
@@ -371,20 +354,20 @@ python3 code/python/main.py run --config config/my_validation.yaml</code></pre>
 
                 <p>The first-principles takeaway: <strong>&ldquo;the data matches&rdquo; is not a single boolean; it's eight booleans scoped to a row-count tolerance.</strong> Most validation scripts I'd seen before this answered the question once &mdash; &ldquo;counts are the same, we're done&rdquo; &mdash; and missed every interesting failure (a column silently uppercased, a date truncated to day, a KPI drifting 2% inside the same row count). Splitting the question into eight independent checks, each with its own pass/fail, is what made the report actually useful to a migration lead.</p>
 
-                <p>Second lesson: <strong>mode selection is the user's real intent, not a settings detail.</strong> The four modes (exact, selective, DQ, adaptive) map directly to the four real scenarios I kept encountering on engagements. Once the mode was explicit in the YAML, the engine could relax the right checks for the right scenario &mdash; adaptive mode <em>expects</em> row-count drift because the ETL aggregates; trying to validate that with exact-match logic is what produces the false-positive noise that makes people stop trusting the tool.</p>
+                <p>Second: <strong>mode selection is the user's real intent, not a settings detail.</strong> The four modes (exact, selective, DQ, adaptive) map directly to the four real scenarios I kept encountering on engagements. Once the mode was explicit in the YAML, the engine could relax the right checks for the right scenario &mdash; adaptive mode <em>expects</em> row-count drift because the ETL aggregates; trying to validate that with exact-match logic is what produces the false-positive noise that makes people stop trusting the tool.</p>
 
                 <p>Third: <strong>the connector abstraction is where multi-platform actually lives.</strong> A new database platform is one <code>BaseConnector</code> subclass with four methods, not a refactor. That's the difference between a tool that claims to be multi-platform and one where adding Oracle next to Postgres is genuinely an afternoon.</p>
 
-                <p>Fourth, the least glamorous and the one I'd push on most: <strong>122 tests is the feature, not the changelog.</strong> Validation tooling is the kind of code where a silent regression &mdash; the distinct-count check no longer fires on nullable columns &mdash; is catastrophic, because the user trusts the green check. The 90 unit + 32 integration tests are the only reason I can ship a new mode without flinching.</p>
+                <p>Fourth: <strong>122 tests is the feature, not the changelog.</strong> Validation tooling is the kind of code where a silent regression &mdash; the distinct-count check no longer fires on nullable columns &mdash; is catastrophic, because the user trusts the green check. The 90 unit + 32 integration tests are the only reason I can ship a new mode without flinching.</p>
 
                 <h2>Tech Stack</h2>
-                <p>Python 3, CLI-first (<code>click</code>). Connectors are pure-Python native drivers (<code>psycopg2</code>, <code>sqlite3</code>, <code>oracledb</code>, <code>databricks-sql-connector</code>) &mdash; no Java/JDBC dependency, no JVM, no JAR files. YAML for configuration. <code>pandas</code> for the comparison frame. <code>pytest</code> for the 122-test suite (90 unit + 32 integration). Cloud-portable across AWS RDS, Azure Database, and GCP Cloud SQL by virtue of using standard drivers. Snowflake and MySQL on the roadmap via the same connector contract.</p>
+                <p>Python 3, CLI-first (<code>click</code>). Connectors are pure-Python native drivers (<code>psycopg2</code>, <code>sqlite3</code>, <code>oracledb</code>, <code>databricks-sql-connector</code>) &mdash; no Java/JDBC dependency, no JVM, no JAR files. YAML for configuration. <code>pandas</code> for the comparison frame. <code>pytest</code> for the 122-test suite (90 unit + 32 integration). Cloud-portable across AWS RDS, Azure Database, and GCP Cloud SQL because it uses standard drivers. Snowflake and MySQL are on the roadmap via the same connector contract.</p>
                 <div class="tech-badges">
                     <span class="tech-badge">Python</span>
                     <span class="tech-badge">Oracle</span>
                     <span class="tech-badge">Databricks</span>
-                    <span class="tech-badge">Snowflake</span>
                     <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">SQLite</span>
                     <span class="tech-badge">YAML</span>
                     <span class="tech-badge">pytest</span>
                 </div>
@@ -400,7 +383,7 @@ python3 code/python/main.py run --config config/my_validation.yaml</code></pre>
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025. Built with first principles.</p>
+            <p>&copy; Anand Mahajan &middot; <a href="../index.html">Back to portfolio</a></p>
         </div>
     </footer>
 </body>

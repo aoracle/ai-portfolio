@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Databricks SQL Agent | AI Portfolio</title>
+    <title>Schema-Aware SQL Agent | AI Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -25,6 +25,7 @@
         .arch-diagram .t-link { font-size: 11px; font-weight: 600; fill: #4F46E5; }
         .arch-diagram .link { stroke: #4F46E5; stroke-width: 2; fill: none; }
         .diagram-caption { font-size: 0.85rem; color: #6b7280; margin: 0 0 24px; font-style: italic; }
+        .kg-screenshot { width: 100%; border-radius: 10px; border: 1px solid #2a2f55; margin: 20px 0 6px; display: block; }
         .metric-strip { display: flex; flex-wrap: wrap; gap: 28px; margin: 8px 0 32px; padding: 16px 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; }
         .metric-strip .metric { display: flex; flex-direction: column; gap: 2px; }
         .metric-strip .metric .num { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.1; }
@@ -45,14 +46,14 @@
     <section class="project-header">
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
-            <h1 class="project-page-title">Databricks SQL Agent</h1>
-            <p class="project-page-tagline">A schema-aware natural-language SQL agent that turns plain-English questions into safe, optimized queries against a relational warehouse &mdash; with structured LLM output, hard safety guardrails, and an introspection layer that ingests the live schema instead of pretending it knows it.</p>
+            <h1 class="project-page-title">Schema-Aware SQL Agent</h1>
+            <p class="project-page-tagline">A schema-aware natural-language SQL agent: plain-English questions become validated, read-only queries against the live warehouse schema &mdash; structured LLM output, a deterministic safety gate, and introspection that reads the catalog instead of guessing it</p>
             <div class="project-page-badges">
+                <span class="badge">Prototype</span>
+                <span class="badge">Personal Project</span>
                 <span class="badge">Schema-Aware Prompting</span>
                 <span class="badge">Read-Only Guardrails</span>
                 <span class="badge">Structured JSON Output</span>
-                <span class="badge">Conversational Memory</span>
-                <span class="badge">Pluggable Warehouse</span>
             </div>
         </div>
     </section>
@@ -61,18 +62,18 @@
         <div class="container">
             <div class="readme-content">
 
-                <p class="lead">Every "ChatGPT for your database" demo I've watched falls apart the same way: the LLM hallucinates a column, the user runs the query, the warehouse charges them for a full table scan, and somebody's dashboard quietly turns into a lie. I built this agent to be the opposite of that demo. It pulls the schema from <code>information_schema</code> at startup, hands the LLM a structured map of every table, column, foreign key, and view, forces a JSON-shaped response so I can validate before execution, and refuses anything that isn't a <code>SELECT</code> or <code>WITH</code>. The reference implementation runs against a PostgreSQL warehouse holding a real-world museum/gallery schema (53 tables, foreign-key-rich). The same architecture drops onto a Databricks SQL warehouse with no change to the agent loop.</p>
+                <p class="lead">Most &ldquo;chat with your database&rdquo; demos fail the same way: the LLM hallucinates a column, the user runs the query, the warehouse bills a full table scan, and a dashboard quietly turns into a lie. I built this agent to be the opposite of that demo. It reads the schema from <code>information_schema</code> at startup, hands the LLM a structured map of every table, column, foreign key and view, demands a JSON-shaped response so my code can validate before execution, and refuses anything that is not a <code>SELECT</code> or <code>WITH</code>. The reference implementation runs against a PostgreSQL warehouse holding a real museum/gallery schema (53 tables, foreign-key-rich). The agent loop is warehouse-agnostic: Databricks SQL with Unity Catalog needs a different connection string and introspection dialect, not a different agent.</p>
 
                 <div class="metric-strip" aria-label="Headline metrics">
                     <div class="metric"><span class="num">53 tables</span><span class="lbl">FK-rich reference schema</span></div>
-                    <div class="metric"><span class="num">99%</span><span class="lbl">parse rate after JSON contract</span></div>
-                    <div class="metric"><span class="num">0</span><span class="lbl">unsafe queries executed</span></div>
-                    <div class="metric"><span class="num">3 warehouses</span><span class="lbl">Postgres &middot; Databricks &middot; Snowflake</span></div>
+                    <div class="metric"><span class="num">SELECT / WITH</span><span class="lbl">only statements allowed through</span></div>
+                    <div class="metric"><span class="num">4 turns</span><span class="lbl">conversational memory</span></div>
+                    <div class="metric"><span class="num">100 rows</span><span class="lbl">default result cap</span></div>
                 </div>
 
-                <h2>The Problem I Was Solving</h2>
+                <h2>The Problem</h2>
 
-                <p>On the BAMPFA project I had a curator who could describe what she wanted &mdash; "show me every film by Kurosawa we've screened in the last three years, grouped by venue" &mdash; but no SQL. Her alternatives were waiting on a developer, navigating a Tableau cube someone built two years ago, or living without the answer. I wanted a fourth option: she types the question, the agent writes the SQL against the real schema, executes it read-only, and shows her the result with a plain-English explanation of what just happened.</p>
+                <p>On the BAMPFA project a curator could describe what she wanted &mdash; "show me every film by Kurosawa we've screened in the last three years, grouped by venue" &mdash; but no SQL. Her alternatives were waiting on a developer, navigating a Tableau cube someone built two years ago, or living without the answer. I wanted a fourth option: she types the question, the agent writes the SQL against the real schema, executes it read-only, and shows her the result with a plain-English explanation of what just happened.</p>
 
                 <p>The hard parts aren't the LLM. The hard parts are the things people skip in demos: (1) the model needs the <em>actual</em> schema, not a hand-written summary that drifts out of sync; (2) the model will absolutely write a <code>DELETE</code> if you don't physically stop it; (3) the response has to be parseable so my code can act on it &mdash; not a free-text essay; (4) when the LLM hallucinates a column name (and it will), the failure has to surface as a clean error message, not silent wrong data.</p>
 
@@ -180,7 +181,7 @@ Foreign Keys:
   - event_id → events.id
   - person_id → persons.id</code></pre>
 
-                <p>The same approach works against Databricks SQL: Unity Catalog exposes the equivalent metadata via <code>system.information_schema.tables</code>, <code>columns</code>, and <code>constraint_column_usage</code>. Swap the connection string and the SQL dialect of the introspection queries; the agent loop doesn't change.</p>
+                <p>The same approach ports to Databricks SQL: Unity Catalog exposes the equivalent metadata via <code>system.information_schema.tables</code>, <code>columns</code>, and <code>constraint_column_usage</code>. Swapping the connection string and the dialect of the introspection queries is the port; the agent loop does not change.</p>
 
                 <h2>Component 2 &mdash; Structured LLM Output</h2>
 
@@ -299,9 +300,11 @@ if len(self._conversation_history) > 10:
 
                 <p>The first-principles lesson: <strong>the LLM is the cheapest, least reliable part of the system.</strong> Everything that makes this agent trustworthy &mdash; the schema introspection, the JSON validation, the safety gate, the connection pooling, the row caps &mdash; is plain engineering. The LLM is a translator. Treat it like a translator, not an oracle, and the system becomes predictable.</p>
 
-                <p>The second lesson: <strong>structured output is the difference between a demo and a product.</strong> The first version of this agent returned free text and I parsed it with regex. It worked 85% of the time. Switching to a strict JSON contract pushed it to 99%, because now the failure mode is "JSON parse error" &mdash; loud, logged, easy to debug &mdash; instead of "we silently dropped the WHERE clause."</p>
+                <p>The second lesson: <strong>structured output is the difference between a demo and a product.</strong> The first version returned free text and I parsed it with regex; it broke often and quietly. A strict JSON contract changed the failure mode to &ldquo;JSON parse error&rdquo; &mdash; loud, logged, easy to debug &mdash; instead of &ldquo;we silently dropped the WHERE clause.&rdquo;</p>
 
-                <p>The third lesson: <strong>schema-aware prompting generalizes.</strong> The exact same architecture &mdash; introspect the catalog, render foreign keys, force JSON, gate the output &mdash; runs against Postgres, against Databricks SQL with Unity Catalog, against Snowflake. The warehouse swap is a SQLAlchemy URL change. The agent's intelligence is in the prompt construction, not the database driver.</p>
+                <p>The third lesson: <strong>schema-aware prompting generalizes.</strong> The architecture &mdash; introspect the catalog, render foreign keys, force JSON, gate the output &mdash; is not Postgres-specific. Porting to Databricks SQL with Unity Catalog is a SQLAlchemy URL and an introspection dialect. The agent's intelligence lives in prompt construction, not in the database driver.</p>
+
+                <p>The fourth lesson: <strong>put the gate before the driver.</strong> A rejected statement that never reaches the warehouse costs nothing &mdash; no transaction, no compute, no audit-log noise. Validation that runs after execution is just reporting.</p>
 
                 <h2>Tech Stack</h2>
 
@@ -309,7 +312,7 @@ if len(self._conversation_history) > 10:
 
                 <h2>Source</h2>
 
-                <p>The reference implementation runs against a real museum/gallery schema with attribution constraints &mdash; the database and sample data stay private. The architecture, prompt design, safety pattern, and component snippets above represent the production system end-to-end. Reach out via the portfolio contact page if you want a walk-through against your own warehouse.</p>
+                <p>The reference implementation runs against a real museum/gallery schema with attribution constraints &mdash; the database and sample data stay private. The architecture, prompt design, safety pattern, and component snippets above represent the production system end-to-end. Reach out via the portfolio contact page for a walk-through against your own warehouse.</p>
 
             </div>
         </div>

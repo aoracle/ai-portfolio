@@ -25,7 +25,7 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">Small AI Tools</h1>
-            <p class="project-page-tagline">Six small AI utilities that solve one problem each &mdash; TubeBrain, Moltbot, PDF Form Filler, Defender, WhatsApp Summarizer, and YouTube News Feed.</p>
+            <p class="project-page-tagline">Six single-purpose AI utilities, one shared shape: fetch &rarr; summarize &rarr; route</p>
             <div class="project-page-badges">
                 <span class="badge">6 Utilities</span>
                 <span class="badge">GPT-4 + Claude</span>
@@ -42,7 +42,7 @@
 
                 <p class="lead">Most of my AI builds aren't unicorns. They're small tools that scratch a specific itch &mdash; a 200-line script, a single prompt, one source and one sink. Six of them, grouped here, share a pattern: read this, summarize that, route the output somewhere useful. None of them try to be a platform. Each one replaced a manual task I was doing three or four times a week, paid for itself in saved time within a month, and then quietly kept running.</p>
 
-                <p>I'm grouping them on one page because the pattern matters more than any individual tool. The pattern is what's portable. Once you internalize "fetch &rarr; summarize &rarr; route," you stop reaching for SaaS subscriptions and start writing a 200-line script that does exactly what you need and nothing else. That's the throughline below.</p>
+                <p>They share one page because the pattern matters more than any individual tool. Once "fetch &rarr; summarize &rarr; route" is internalized, a 200-line script replaces a SaaS subscription. That is the throughline below.</p>
 
                 <h2>1. TubeBrain &mdash; YouTube Video to AI Summary + Word Cloud</h2>
 
@@ -72,7 +72,7 @@ def summarize(transcript_text):
 
                 <h2>2. Moltbot &mdash; Personal Multi-Channel AI Assistant</h2>
 
-                <p>Moltbot is a personal AI assistant that I run on my own devices and reach over the messaging apps I'm already in &mdash; WhatsApp, Telegram, Slack, Discord, iMessage, Signal, and a WebChat. The gateway is a local Node service. Messages arrive on whatever channel I use, get routed to Claude (with Anthropic OAuth, so it counts against my Pro plan, not a metered API key), and come back on the same channel. From my phone, it feels like texting an assistant. Under the hood it's just a thin control plane around an LLM.</p>
+                <p>Moltbot is a personal AI assistant that I run on my own devices and reach over the messaging apps I'm already in &mdash; WhatsApp, Telegram, Slack, Discord, iMessage, Signal, and a WebChat. The gateway is a local Node service. Messages arrive on whatever channel I use, get routed to Claude, and come back on the same channel. From my phone, it feels like texting an assistant. Under the hood it's just a thin control plane around an LLM.</p>
 
                 <p>I built it because every "AI assistant" SaaS wants to live inside its own app. I want the assistant to live in the apps where my conversations already are. The fork I run is configured for my own workspace, my own skills, and my own subscription &mdash; not a shared SaaS multi-tenant.</p>
 
@@ -88,13 +88,13 @@ moltbot agent --message "Summarize today's pipeline notes" \
 # stays running across reboots without a hosted dependency.
 moltbot onboard --install-daemon</code></pre>
 
-                <p>The design choice: <strong>OAuth-backed model access, not API keys.</strong> Anthropic Pro / Max via OAuth means the assistant uses my existing Claude subscription instead of metering tokens to a separate billing line. For a personal tool I hit dozens of times a day, that flips the unit economics from "watch the meter" to "flat-rate, run it freely."</p>
+                <p>The design choice: <strong>a thin gateway, not a platform.</strong> The channels are adapters, the model is behind one interface, and the daemon runs as a user service with no hosted dependency. For a tool I reach for dozens of times a day, the value is that it lives where my conversations already are and costs nothing to keep running.</p>
 
                 <h2>3. PDF Form Filler &mdash; AcroForm-aware PDF Automation</h2>
 
-                <p>A small Python utility that programmatically fills PDF forms. Reads the AcroForm field dictionary out of the source PDF, accepts a Python dict of field-name to value, and writes a filled output. For scanned PDFs without a real form layer (i.e. an image of a form), it falls back to a text-overlay strategy: detect approximate field positions, draw the text on a transparent layer, merge with the original. The end result &mdash; a filled PDF I can sign and email &mdash; without retyping the same vendor/insurance/W-9 information for the tenth time this year.</p>
+                <p>A small Python utility that programmatically fills PDF forms. Reads the AcroForm field dictionary out of the source PDF, accepts a Python dict of field-name to value, and writes a filled output. For scanned PDFs without a real form layer (i.e. an image of a form), it falls back to a text-overlay strategy: detect approximate field positions, draw the text on a transparent layer, merge with the original. The result is a filled PDF I can sign and send without retyping the same information for the tenth time this year.</p>
 
-                <p>I built it because I run a single-member LLC and the same eight or ten fields (legal name, address, EIN, NAICS code, business description, formation state, contract terms) show up on every vendor-onboarding form. The script keeps one canonical JSON of "company facts" and stamps any incoming PDF.</p>
+                <p>I built it because the same eight or ten facts show up on every vendor-onboarding and tax form I'm sent. The script keeps one canonical JSON of those facts and stamps any incoming PDF.</p>
 
                 <pre><code>def fill_pdf_form(input_pdf_path, output_pdf_path, field_data):
     reader = PdfReader(input_pdf_path)
@@ -225,19 +225,15 @@ def summarize_on_click(video_id):
                     <li><strong>One file or two, no framework.</strong> Flask + a single processor module. A Playwright script + an analyzer module. Twenty cron entries across the whole stack. If a tool stops working, the bug is in one of about three places.</li>
                 </ol>
 
-                <p>The most common failure mode I see in personal AI builds is overshooting the brief. Someone needs a YouTube summarizer and ends up architecting a multi-agent transcript pipeline with a vector DB and a React frontend. Each of these six tools is a deliberate refusal to do that. The constraint that made them work is the same constraint: <em>one problem, one script, one prompt, ship it.</em></p>
-
                 <h2>What I Learned</h2>
 
-                <p>The headline lesson, and the one I'd repeat on any personal AI build: <strong>one problem, one script, one prompt is a discipline, not a limitation.</strong> The most common failure mode I see in personal AI builds is overshooting the brief &mdash; someone needs a YouTube summarizer and ends up architecting a multi-agent transcript pipeline with a vector DB and a React frontend. Each of these six tools is a deliberate refusal to do that. The constraint is what made them ship, and ship is what made them get used.</p>
+                <p><strong>One problem, one script, one prompt is a discipline, not a limitation.</strong> The common failure mode in personal AI builds is overshooting the brief: someone needs a YouTube summarizer and ends up with a multi-agent pipeline, a vector DB and a React frontend. Each of these six tools is a deliberate refusal to do that. The constraint is what made them ship, and shipping is what made them get used.</p>
 
-                <p>Second: <strong>model choice IS cost engineering.</strong> GPT-4o-mini for summaries, GPT-3.5-turbo for digests, GPT-4 Vision only when pixels matter. The cheaper model is the right model more often than not, and the ~5% quality delta from the biggest model almost never justifies the ~20x cost multiplier. Defaulting to GPT-4 for everything is a tell that nobody priced the workflow.</p>
+                <p><strong>Model choice is cost engineering.</strong> GPT-4o-mini for summaries, GPT-3.5-turbo for digests, GPT-4 Vision only when pixels matter. The few percent of quality the largest model adds almost never justifies its roughly 20&times; cost. Defaulting to the biggest model for everything is a tell that nobody priced the workflow.</p>
 
-                <p>Third: <strong>OAuth against an existing subscription beats metered API keys for high-frequency personal tools.</strong> Moltbot running against Claude Pro via OAuth flips the unit economics from "watch the meter" to "flat-rate, run it freely." For a tool I hit dozens of times a day, that's the difference between using it and not. The same shape applies to any assistant a single user reaches for constantly.</p>
+                <p><strong>Vision OCR ages slower than DOM scraping.</strong> WhatsApp's web client is obfuscated and mutates across releases; a screenshot-plus-vision pipeline survives their UI refreshes for free. The brittleness does not disappear, it moves to a place I can tolerate, and one that breaks loudly instead of silently.</p>
 
-                <p>Fourth: <strong>Vision OCR ages slower than DOM scraping.</strong> WhatsApp's web client is heavily obfuscated and mutates aggressively across releases; a screenshot-plus-GPT-4-Vision pipeline ports across their UI refreshes for free. The brittleness doesn't disappear, it moves to a place I can tolerate &mdash; and a place that breaks loudly instead of silently.</p>
-
-                <p>Fifth: <strong>Markdown as the inter-tool protocol, on purpose.</strong> When tools need to talk, they write Markdown into a project folder; the next cron picks it up. No queues, no schemas, no message brokers, no API contracts. The whole stack runs on one Mac with cron and launchd, and when something breaks the bug is in one of about three places. The boring protocol is the reliable one.</p>
+                <p><strong>The boring protocol is the reliable one.</strong> When tools need to talk, they write Markdown into a project folder and the next cron picks it up: no queues, no schemas, no brokers. The whole stack runs on one Mac with cron and launchd, and when something breaks the bug is in one of about three places.</p>
 
                 <h2>Tech Stack</h2>
 

@@ -46,8 +46,9 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">Voice-to-Action Pipeline</h1>
-            <p class="project-page-tagline">From a $200 voice recorder to routed action items in the right project folder, no human in the loop &mdash; a 15-minute cron, two sync paths, and one Claude prompt do the rest.</p>
+            <p class="project-page-tagline">From a $200 voice recorder to routed action items in the right project folder, no human in the loop &mdash; a 15-minute cron, two independent sync paths, and one editable Claude prompt do the rest.</p>
             <div class="project-page-badges">
+                <span class="badge">In Daily Use</span>
                 <span class="badge">15-min Cron</span>
                 <span class="badge">Dual-path Sync</span>
                 <span class="badge">Multi-project Routing</span>
@@ -61,26 +62,26 @@
         <div class="container">
             <div class="readme-content">
 
-                <p class="lead">I record meetings. Then what? For most people, the recording becomes a 90-minute MP4 they will never open again. For me, it becomes a markdown file in the right project folder within 30 minutes &mdash; classified, summarised, and with action items extracted &mdash; without me touching a keyboard between the recording stopping and the file landing. This case study walks through how that pipeline is built: a Plaud voice recorder on one end, three Python scripts and a shell script in the middle, and Claude as the routing brain at the back.</p>
+                <p class="lead">I record meetings. For most people the recording becomes a 90-minute file they never open again. For me it becomes a markdown note in the right project folder within about 30 minutes &mdash; classified, summarised, action items extracted &mdash; with no keyboard between the recording stopping and the file landing. The pipeline is small on purpose: a voice recorder, three Python scripts and a shell script, and Claude as the routing brain. It is also a working example of the design rules I apply to client pipelines &mdash; flat-file handoffs, a redundant ingest path, and the intelligence kept in one editable artifact.</p>
 
                 <div class="metric-strip" aria-label="Headline metrics">
                     <div class="metric"><span class="num">~30 min</span><span class="lbl">recording &rarr; routed file</span></div>
                     <div class="metric"><span class="num">0</span><span class="lbl">manual steps in the loop</span></div>
                     <div class="metric"><span class="num">2 sync paths</span><span class="lbl">Drive primary &middot; REST backup</span></div>
-                    <div class="metric"><span class="num">&lt; $1 / year</span><span class="lbl">marginal cost vs Otter.ai</span></div>
+                    <div class="metric"><span class="num">&cent; / run</span><span class="lbl">marginal LLM cost</span></div>
                 </div>
 
                 <h2>The Problem I Was Solving</h2>
 
-                <p>I run multiple parallel workstreams. Some are consulting engagements with their own jargon and their own ticket numbers. Some are family-side projects with their own document trails. Each one generates voice context every week &mdash; standups, design discussions, phone calls with lawyers, conversations with my parents. A recording-to-text tool is necessary but nowhere near sufficient. The transcript itself is just more raw material. The real question is: <strong>where does the transcript belong, and what does it commit me to do next?</strong></p>
+                <p>I run several parallel workstreams: consulting engagements with their own jargon and ticket numbers, and personal and family projects with their own document trails. Each generates voice context every week &mdash; standups, design discussions, calls. A recording-to-text tool is necessary but nowhere near sufficient; the transcript is more raw material. The real question is: <strong>where does the transcript belong, and what does it commit me to do next?</strong></p>
 
-                <p>I tried Otter.ai first. It transcribes, but it does not route, it does not extract action items into <em>my</em> file system, and it puts my meeting corpus on someone else's servers behind an account I do not own. I did not want a SaaS island. I wanted a pipeline that ended in markdown files inside my Dropbox tree, named the way I name files, organised the way I organise projects, summarised in the categories I care about. The transcript service is a commodity; the routing is the value.</p>
+                <p>I tried Otter.ai first. It transcribes, but it does not route, it does not extract action items into <em>my</em> file system, and it keeps the meeting corpus on someone else's servers. I wanted a pipeline that ended in markdown files inside my own tree, named and organised the way I organise projects. The transcript service is a commodity; the routing is the value.</p>
 
-                <p>The constraint that drove the design: <strong>no manual step between recording and a usable artifact</strong>. If I have to open a web app, copy a transcript, paste it somewhere, pick a project, and click save, I will not do it &mdash; not after the fourth meeting of the day. The whole pipeline has to run on a cron without me.</p>
+                <p>The constraint that drove the design: <strong>no manual step between recording and a usable artifact</strong>. If I have to open a web app, copy a transcript, pick a project, and click save, I will not do it after the fourth meeting of the day. The whole pipeline has to run on a cron without me.</p>
 
                 <h2>System Architecture</h2>
 
-                <p>The pipeline has four stages, each isolated from the next by a flat file or a folder. There is no message bus, no webhook, no worker queue. Every handoff is a directory on disk or a markdown file. The intentional choice at every boundary is to use a flat file instead of a service: the sync state is a JSON file, the queue is a markdown file, the prompt is a markdown file, the destination is a directory. If anything breaks, the failure point is one of three Python scripts or one shell script &mdash; not a vendor outage, not an expired webhook, not a queue that drained without me knowing.</p>
+                <p>Four stages, each isolated from the next by a flat file or a folder. There is no message bus, no webhook, no worker queue. The sync state is a JSON file, the queue is a markdown file, the prompt is a markdown file, the destination is a directory. If anything breaks, the failure point is one of three Python scripts or one shell script &mdash; not a vendor outage, not an expired webhook, not a queue that drained silently.</p>
 
 <svg class="arch-diagram" viewBox="0 0 820 640" role="img" aria-label="Architecture diagram of the voice-to-action pipeline">
   <!-- STAGE 1 — Capture -->
@@ -126,7 +127,7 @@
   <text x="60" y="442" class="t-node-sub">process_notes.sh &middot; pull queue &rarr; bail if empty &rarr; claude -p "$(cat PROMPT.md)" &rarr; clear on success</text>
   <rect x="60" y="454" width="700" height="56" rx="6" class="box-inner"/>
   <text x="410" y="476" text-anchor="middle" class="t-inner">PROMPT.md = decision tree: filter Plaud noise &middot; classify by keyword + context</text>
-  <text x="410" y="496" text-anchor="middle" class="t-inner">fuzzy name correction (&ldquo;Cap Group&rdquo; &rarr; Capital Group) &middot; Claude routes, not regex</text>
+  <text x="410" y="496" text-anchor="middle" class="t-inner">fuzzy name correction (nickname &rarr; the client's full name) &middot; Claude routes, not regex</text>
 
   <line x1="410" y1="520" x2="410" y2="552" class="link" marker-end="url(#arrow)"/>
   <text x="420" y="540" class="t-link">routed markdown</text>
@@ -134,8 +135,8 @@
   <!-- STAGE 4 — Project folders -->
   <rect x="40" y="554" width="740" height="68" rx="8" class="box-accent"/>
   <text x="60" y="578" class="t-title">Stage 4 &mdash; Project folders (the payoff)</text>
-  <text x="60" y="596" class="t-sub">INN/notes &middot; TTT/notes/sap &middot; TTT/notes/data_engineering &middot; BAMPFA/notes &middot; cars180/notes</text>
-  <text x="60" y="614" class="t-sub" style="font-style:italic;">always also: ANAND/notes/voice/YYYY-MM-DD.md &mdash; central chronological voice log</text>
+  <text x="60" y="596" class="t-sub">CLIENT-A/notes &middot; CLIENT-B/notes/sap &middot; CLIENT-B/notes/data_engineering &middot; BAMPFA/notes &middot; cars180/notes</text>
+  <text x="60" y="614" class="t-sub" style="font-style:italic;">always also: PERSONAL/notes/voice/YYYY-MM-DD.md &mdash; central chronological voice log</text>
 
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
@@ -168,7 +169,7 @@ final = json.loads(rec.FinalResult())</code></pre>
 
                 <h2>Component 2 &mdash; Dual-Path Sync (the most important design decision)</h2>
 
-                <p>The transcript has to land in <code>ANAND/inbox/plaud/</code> on my Mac. There are two ways to get it there, and I run both:</p>
+                <p>The transcript has to land in <code>inbox/plaud/</code> on my Mac. There are two ways to get it there, and I run both:</p>
 
                 <p><strong>Primary path &mdash; Google Drive.</strong> Plaud has a setting to mirror new transcripts into a chosen Google Drive folder. I created <em>Plaud Transcripts</em> in my Drive, point Plaud at it, and a Python script (<code>fetch_from_google_drive.py</code>) polls the folder using the same Google OAuth credentials I already use for Calendar sync. No second token to manage. The script keeps a <code>drive_sync_state.json</code> file that maps Drive file IDs to their last-modified timestamps, so it only downloads new or updated transcripts:</p>
 
@@ -217,7 +218,7 @@ for f in files:
 
                 <p>Each transcript lands as <code>YYYY-MM-DD_HH-MM_Meeting_Title.md</code> with a YAML-ish header (date, duration, source, ID), an optional summary block from Plaud's auto-summary, and the full transcript with timestamps and speaker labels:</p>
 
-<pre><code># 2026-05-28 14:02 Capital Group standup
+<pre><code># 2026-05-28 14:02 Client data-engineering standup
 
 **Date:** 2026-05-28 14:02
 **Duration:** 28m 14s
@@ -227,8 +228,8 @@ for f in files:
 
 ## Transcript
 
-[00:02] **Speaker 1**: Let's start with the IPAC silver layer review...
-[00:18] **Speaker 2**: I pushed the DBT changes last night, ticket IPAC-12891...</code></pre>
+[00:02] **Speaker 1**: Let's start with the silver layer review...
+[00:18] **Speaker 2**: I pushed the dbt changes last night, ticket DE-12891...</code></pre>
 
                 <h2>Component 3 &mdash; The Routing Brain</h2>
 
@@ -267,57 +268,55 @@ Plaud records continuously, so transcripts contain background noise. IGNORE:
 - Speaker 2/3/etc if they're clearly not me (background people)
 
 KEEP only:
-- Direct instructions starting with "ok this is personal" or "for TTT"
+- Direct instructions starting with "ok this is personal" or "for &lt;project&gt;"
 - Action items, reminders, ideas
 - Meeting notes, follow-ups
 - Family/personal plans, project-related thoughts</code></pre>
 
-                <p>The classifier is keyword-based but interpreted by Claude, which means it handles fuzzy matches (Capital Group / "Cap Group" / "IPAC" all route to the same project) and resolves obvious transcription errors using a small name dictionary at the bottom of the prompt:</p>
+                <p>The classifier is keyword-based but interpreted by Claude, so it handles fuzzy matches (a client's full name, its nickname and its internal programme code all route to the same project) and resolves recurring transcription errors using a small name dictionary at the bottom of the prompt. Client and family names below are placeholders:</p>
 
 <pre><code># PROMPT.md — Step 3: Project routing
-| Context cue                                | Project    | Save to                          |
-|--------------------------------------------|------------|----------------------------------|
-| "ok this is personal"                      | Personal   | ANAND/notes/voice/YYYY-MM-DD.md  |
-| "for TTT" or "TTT note"                    | TTT        | TTT/notes/YYYY-MM-DD.md          |
-| "INN" / "Capital Group" / "IPAC" / "Ryan"  | INN/CG     | INN/notes/YYYY-MM-DD.md          |
-| "cars180" / "car data"                     | cars180    | cars180/notes/YYYY-MM-DD.md      |
-| "BAMPFA" / "museum" / "exhibition"         | BAMPFA     | BAMPFA/notes/YYYY-MM-DD.md       |
-| (no cue)                                   | Personal   | ANAND/notes/voice/YYYY-MM-DD.md  |
+| Context cue                                      | Project    | Save to                            |
+|--------------------------------------------------|------------|------------------------------------|
+| "ok this is personal"                            | Personal   | PERSONAL/notes/voice/YYYY-MM-DD.md |
+| "for client A" / client A's project code         | CLIENT-A   | CLIENT-A/notes/YYYY-MM-DD.md       |
+| "client B" / its nickname / its lead's name      | CLIENT-B   | CLIENT-B/notes/YYYY-MM-DD.md       |
+| "cars180" / "car data"                           | cars180    | cars180/notes/YYYY-MM-DD.md        |
+| "BAMPFA" / "museum" / "exhibition"               | BAMPFA     | BAMPFA/notes/YYYY-MM-DD.md         |
+| (no cue)                                         | Personal   | PERSONAL/notes/voice/YYYY-MM-DD.md |
 
 # Known transcription errors to fix
-| Transcribed     | Correct          |
-|-----------------|------------------|
-| Sneha           | Snehal (wife)    |
-| Rehan / Ridhan  | Rayaan / Hridhaan|
-| Ryan (in INN)   | Rayaan or Ryan?  | ← ambiguous, ask context</code></pre>
+| Transcribed            | Correct                        |
+|------------------------|--------------------------------|
+| &lt;misheard name&gt;        | &lt;family member&gt;                |
+| &lt;two similar names&gt;    | &lt;the two children&gt;             |
+| &lt;homophone&gt; (client B) | colleague or family? ← ambiguous, use context</code></pre>
 
-                <p>The output is deterministic: every note ends up in two places &mdash; the central voice log at <code>ANAND/notes/voice/YYYY-MM-DD.md</code> (always), plus the project folder if the routing matched something specific. The double-write means I can grep the voice log for everything chronologically while still finding project-relevant items under the project folder.</p>
+                <p>The output is deterministic: every note ends up in two places &mdash; the central voice log at <code>PERSONAL/notes/voice/YYYY-MM-DD.md</code> (always), plus the project folder if the routing matched something specific. The double-write means I can grep the voice log for everything chronologically while still finding project-relevant items under the project folder.</p>
 
                 <p>The queue itself can be populated two ways: (a) Plaud transcripts dropped into <code>inbox/plaud/</code> get summarised and the summary line goes into the queue, or (b) I tap a Quick Note on the dashboard PWA from my phone, which POSTs to a PHP endpoint on my VPS that appends to <code>queue/notes.md</code>. Either way, the same routing brain handles it. The cron does not care where the queue line came from.</p>
 
                 <h2>Why It Works &mdash; Design Decisions Worth Defending</h2>
 
-                <p><strong>Why not Otter.ai?</strong> Otter transcribes well. It does not route into <em>my</em> file system, it does not let me edit the classifier (the classifier is the value), and the corpus lives on their servers behind their account. The transcripts are mine in the loosest sense. With Plaud + Drive + my own routing, I own the artifacts in plain markdown on my disk.</p>
+                <p><strong>Why not Otter.ai?</strong> Otter transcribes well. It does not route into <em>my</em> file system, it does not let me edit the classifier (the classifier is the value), and the corpus lives on their servers. With a recorder, Drive and my own routing, I own the artifacts in plain markdown on my disk.</p>
 
-                <p><strong>Why dual-path sync?</strong> Because vendor lock-in is a tax I refuse to pay on my own infrastructure. Drive is the primary because it requires zero token management (Google OAuth is already set up for Calendar). The REST API is the backup because Plaud could change their Drive export tomorrow and I want to be untroubled when they do. The marginal cost of running both is a second Python script I rarely touch.</p>
+                <p><strong>Why dual-path sync?</strong> Because a single vendor integration is a single point of failure. Drive is the primary because it needs zero token management (Google OAuth is already set up for Calendar). The REST API is the backup because the vendor could change its Drive export tomorrow. The marginal cost of running both is a second Python script I rarely touch.</p>
 
-                <p><strong>Why a 15-minute cron instead of webhooks?</strong> Pull beats push for personal infrastructure. A webhook means a public listener on my Mac, which means a tunnel, an open port, and a new attack surface. A cron pulling a static markdown file off a hardened nginx box is cheaper to reason about, has zero open ports, and the worst-case latency (15 minutes) is below my tolerance for "did that note land?"</p>
+                <p><strong>Why a 15-minute cron and a markdown queue instead of webhooks and a broker?</strong> Pull beats push when you control both ends: no public listener on the Mac, no open port, no daemon to supervise. A one-producer, one-consumer queue does not need broker semantics; <code>curl</code>, <code>cat</code> and <code>&gt; file</code> are the only operations, and a failed run leaves the queue full for the next one. The wrapper system that hosts the queue is covered in <a href="gajadata.html">Gajadata Life-OS</a>.</p>
 
-                <p><strong>Why a markdown file as the queue?</strong> Same first-principles reason a flat file beats Redis for a one-user system. A queue with no consumers and no producers other than me does not need broker semantics. <code>curl</code>, <code>cat</code>, and <code>&gt; file</code> are the only operations. I can read it, edit it, audit it, replay it. If the cron fails, the queue does not disappear &mdash; it just stays full until the next run.</p>
+                <p><strong>Why Claude as the routing brain instead of regex rules?</strong> I started with regex. It broke the first time someone used a client's nickname instead of its name, and harder when a transcript misheard a colleague's name as a common homophone. Claude is a good-enough fuzzy classifier with built-in error correction, and the prompt is editable in 30 seconds. The cost per run is fractions of a cent.</p>
 
-                <p><strong>Why Claude as the routing brain instead of regex rules?</strong> I started with regex. It broke the first time someone said "Cap Group" instead of "Capital Group." It broke harder when a transcript said "Brian" but meant "Ryan" (homophone, common in Plaud transcripts). Claude is a good-enough fuzzy classifier with built-in error correction, and the prompt is editable in 30 seconds. The cost per run is fractions of a cent. The total cost of running this pipeline for a year is less than one Otter.ai monthly subscription.</p>
-
-                <p><strong>Why a separate offline-transcriber folder I do not actively use?</strong> Because the day I need it, I will not have time to build it. Keeping Vosk warm with both small and large models downloaded, scripts that take a file path and return SRT/JSON/text, and a tested venv is cheap insurance.</p>
+                <p><strong>Why keep an offline transcriber I do not actively use?</strong> Because the day I need it, I will not have time to build it. Vosk with both models downloaded and scripts that take a file path and return SRT/JSON/text is cheap insurance against a vendor sunset or a recording that must never touch a third-party server.</p>
 
                 <h2>What I Learned</h2>
 
-                <p>The first principle behind the whole thing: <strong>the transcript is not the product. The routed, classified, action-extracted note in the right project folder is the product.</strong> Most voice-to-text tools optimise the transcription. The transcription is the easy part now &mdash; commodity, accurate, cheap. The hard part is everything downstream: classification, name correction, noise filtering, action extraction, routing, archival. That is where a thoughtful prompt and a 15-minute cron beat a $20/month SaaS hands down.</p>
+                <p><strong>The transcript is not the product; the routed, classified, action-extracted note is.</strong> Transcription is now a commodity. The value is everything downstream &mdash; classification, name correction, noise filtering, action extraction, routing, archival &mdash; and that is where one well-structured prompt and a cron beat a subscription product.</p>
 
-                <p>Second lesson: <strong>flat files are an underrated runtime</strong>. A markdown file as a queue. A JSON file as sync state. A markdown file as the prompt. A directory as the destination. None of these need a database. None of these need a server. They survive a Mac reboot, a Dropbox sync conflict, a Claude CLI upgrade. The simplest persistence layer that meets the requirement is almost always a file.</p>
+                <p><strong>Flat files are an underrated runtime.</strong> A markdown file as a queue, a JSON file as sync state, a markdown file as the prompt, a directory as the destination. They survive a reboot, a sync conflict and a CLI upgrade. The simplest persistence layer that meets the requirement is almost always a file.</p>
 
-                <p>Third lesson: <strong>build the backup path the same day you build the primary</strong>. The marginal cost of writing the second sync script while the first one is fresh in my head was an afternoon. Writing it six months later, after the first one breaks, would cost a weekend and a lost transcript. The discipline is paid up front.</p>
+                <p><strong>Build the backup path the same day you build the primary.</strong> The second sync script cost an afternoon while the first was fresh. Written six months later, after the first one broke, it would have cost a weekend and a lost transcript.</p>
 
-                <p>Fourth lesson: <strong>own your corpus</strong>. Every transcript I have ever recorded is sitting in my Dropbox tree as plain markdown, dated and named consistently. I can grep it. I can feed it into a personal RAG. I can run analytics. I can fine-tune on it eventually. None of that is available to an Otter user.</p>
+                <p><strong>Keep the intelligence in one editable artifact.</strong> All routing logic lives in <code>PROMPT.md</code>; the cron and scripts are deliberately dumb. Every behaviour change is a text edit with no redeploy, which is the same separation of policy from mechanism I push for in production pipelines.</p>
 
                 <h2>Tech Stack</h2>
 
@@ -325,7 +324,7 @@ KEEP only:
 
                 <h2>Source</h2>
 
-                <p>The pipeline runs on personal infrastructure and processes private meeting content (client work, family conversations, legal discussions), so the production scripts stay private. Code patterns, architecture, and component-level snippets shown above are representative of the production system. Reach out if you would like a deeper walk-through of the prompt design or the dual-path sync.</p>
+                <p>The pipeline runs on personal infrastructure and processes private meeting content, so the production scripts stay private and client and family names above are placeholders. The architecture and component-level snippets are representative of the production system. Reach out for a deeper walk-through of the prompt design or the dual-path sync.</p>
 
             </div>
         </div>

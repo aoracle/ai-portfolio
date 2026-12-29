@@ -25,11 +25,13 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">IceOder.ai</h1>
-            <p class="project-page-tagline">AI-Powered Productivity Suite</p>
+            <p class="project-page-tagline">One Electron frame for screenshot analysis, live transcription and the four tools I kept switching to &mdash; built to stay invisible during a screen share</p>
             <div class="project-page-badges">
+                <span class="badge">Prototype</span>
                 <span class="badge">Desktop App</span>
                 <span class="badge">6 Integrations</span>
                 <span class="badge">Cross-Platform</span>
+                <span class="badge">v0.2</span>
             </div>
         </div>
     </section>
@@ -37,14 +39,14 @@
     <section class="project-content">
         <div class="container">
             <div class="readme-content">
-                <p class="lead">A cross-platform desktop app that pulls five productivity surfaces &mdash; AI screenshot analysis, live transcription with interview coaching, Calendar, multi-tab browser, Notion-synced notes, and YouTube analysis &mdash; into one frame with a single 5-icon toolbar. Replaces context-switching across six SaaS tabs with one workspace.</p>
+                <p class="lead">A cross-platform Electron desktop app that pulls six productivity surfaces &mdash; GPT-4 Vision screenshot analysis, live transcription with speaker diarization, Google Calendar, a multi-tab browser, Notion-synced notes and YouTube analysis &mdash; into one frame behind a single 5-icon toolbar. The problem it solves is context-switching: six SaaS tabs become one workspace. Status: a working prototype at v0.2 on macOS, Windows and Linux.</p>
 
-                <h2>Philosophy</h2>
+                <h2>Design Principles</h2>
                 <ul>
-                    <li><strong>Unified Workspace:</strong> One app, multiple powerful integrations</li>
-                    <li><strong>Actually working:</strong> Built on proven patterns from successful projects</li>
-                    <li><strong>Clean architecture:</strong> Easy to understand, maintain, and extend</li>
-                    <li><strong>Cross-platform:</strong> Works on Windows, macOS, and Linux</li>
+                    <li><strong>One frame, many integrations:</strong> each tool is a panel, not a separate window</li>
+                    <li><strong>Reuse before rebuild:</strong> the YouTube panel wraps my existing YuBrain tool unchanged; transcription builds on RealtimeSTT rather than a custom pipeline</li>
+                    <li><strong>Main/renderer separation:</strong> OS access lives in the Electron main process behind a typed IPC bridge; the React renderer never touches the system directly</li>
+                    <li><strong>Cross-platform by default:</strong> every OS-level feature has per-platform fallbacks</li>
                 </ul>
 
                 <h2>Features</h2>
@@ -53,17 +55,17 @@
                 <ul>
                     <li><strong>Cross-platform screenshot capture</strong> with multiple fallback methods</li>
                     <li><strong>OpenAI GPT-4 Vision integration</strong> for image analysis</li>
-                    <li><strong>Invisible window</strong> that stays hidden during screen sharing</li>
+                    <li><strong>Private analysis window</strong> kept out of the shared screen during presentations</li>
                     <li><strong>Global keyboard shortcuts</strong> for quick access</li>
                     <li><strong>Follow-up chat</strong> with conversational AI responses</li>
                 </ul>
 
-                <h3>Live Transcription & Interview Coaching</h3>
+                <h3>Live Transcription &amp; Meeting Coaching</h3>
                 <ul>
-                    <li><strong>Real-time speech-to-text</strong> with live text display as you speak</li>
+                    <li><strong>Real-time speech-to-text</strong> displayed live as you speak</li>
                     <li><strong>Speaker diarization</strong> to distinguish between multiple speakers</li>
-                    <li><strong>Interview coaching</strong> with AI-powered response suggestions</li>
-                    <li><strong>Question detection</strong> for automatic interview scenario recognition</li>
+                    <li><strong>Meeting coaching</strong> &mdash; suggested talking points when a question is detected in the transcript</li>
+                    <li><strong>Question detection</strong> so the coaching panel only speaks up when asked</li>
                     <li><strong>Dedicated transcription window</strong> with auto-scrolling</li>
                     <li><strong>CSV export</strong> for session analysis</li>
                 </ul>
@@ -80,22 +82,22 @@
                 <h4>Integrated Browser</h4>
                 <ul>
                     <li>Multi-tab browser within the app</li>
-                    <li>Optimized for productivity - Teams, Gmail, Slack, etc.</li>
+                    <li>Aimed at the always-open tabs &mdash; Teams, Gmail, Slack</li>
                     <li>Session management with bookmark support</li>
                 </ul>
 
                 <h4>Smart Notes with Notion Integration</h4>
                 <ul>
-                    <li>Beautiful sticky notes interface</li>
-                    <li>Direct Notion saving to your TODO database</li>
-                    <li>Real-time sync with immediate feedback</li>
+                    <li>Sticky-notes interface</li>
+                    <li>Saves directly to a Notion TODO database</li>
+                    <li>Immediate sync confirmation</li>
                 </ul>
 
                 <h4>YouTube Analysis (YuBrain Integration)</h4>
                 <ul>
-                    <li>AI-powered video analysis for any YouTube URL</li>
+                    <li>Analysis of any YouTube URL via my YuBrain tool</li>
                     <li>Full transcript extraction with timestamps</li>
-                    <li>Intelligent summaries and key insights</li>
+                    <li>Summaries and key points</li>
                     <li>Word cloud generation and content analysis</li>
                 </ul>
 
@@ -141,16 +143,16 @@
 ├── calendar/                   # Google Calendar integration
 └── docs/                       # Documentation</code></pre>
 
-                <h2>What's New in v0.2.0+</h2>
+                <h2>What Shipped in v0.2</h2>
                 <ul>
                     <li><strong>5-Icon Productivity Toolbar</strong> - Quick access to all features</li>
                     <li><strong>Google Calendar Integration</strong> - See appointments without switching apps</li>
                     <li><strong>Integrated Browser</strong> - Multi-tab browsing within the app</li>
                     <li><strong>Smart Notes + Notion</strong> - Instant note-taking with cloud sync</li>
-                    <li><strong>YouTube AI Analysis</strong> - Extract insights from any video</li>
+                    <li><strong>YouTube Analysis</strong> - Transcript, summary and word cloud for any video</li>
                     <li><strong>System Monitoring</strong> - Built-in debug and health monitoring</li>
                     <li><strong>Conversational AI</strong> - Follow-up questions on screenshot analysis</li>
-                    <li><strong>Enhanced Transcription</strong> - Better accuracy and coaching features</li>
+                    <li><strong>Transcription</strong> - Speaker diarization, question detection and coaching</li>
                 </ul>
 
                 <h2>What I Learned</h2>
@@ -159,7 +161,7 @@
 
                 <p>Second: <strong>the 5-icon toolbar was the constraint that made the app coherent.</strong> Six integrations would have been one too many. Five toolbar slots force a decision every time: does this new idea earn a slot? Most ideas don't. The constraint shipped a cleaner product than the "everything app" version would have.</p>
 
-                <p>Third: <strong>"invisible during screen share" is a real product requirement.</strong> Lots of AI assistant windows would happily leak your screen during a Zoom call. Making the window invisible-by-default wasn't a hypothetical &mdash; it came from a real moment where an analysis window popped up mid-presentation. Constraints born from real incidents are the ones that stick.</p>
+                <p>Third: <strong>"keep the assistant out of the shared screen" is a real product requirement.</strong> Most AI assistant windows will happily leak onto a Zoom call. Keeping the analysis window off the shared surface wasn't a hypothetical &mdash; it came from a real moment where one popped up mid-presentation. Constraints born from real incidents are the ones that stick.</p>
 
                 <p>Fourth: <strong>composed integrations beat the all-in-one SaaS.</strong> Calendar + Browser + Notion + YouTube + Logs in one frame is a workflow I can't get from any single SaaS, and none of them goes deep enough on its own to be irreplaceable. The suite earns its keep by removing context switches, not by being best-in-class on any single axis. The value is the frame, not the parts.</p>
 
@@ -178,7 +180,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025. Built with first principles.</p>
+            <p>&copy; Anand Mahajan &middot; <a href="../index.html">Back to portfolio</a></p>
         </div>
     </footer>
 </body>

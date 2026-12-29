@@ -45,8 +45,9 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">Self-Hosted LLM Cluster on 2&times; NVIDIA DGX Spark</h1>
-            <p class="project-page-tagline">A two-node GB10 Grace Blackwell cluster wired with 200 Gb/s fabric, running distributed vLLM&nbsp;+&nbsp;Ray inference on hardware I own &mdash; so the models, the data, and the latency are mine, not a metered API.</p>
+            <p class="project-page-tagline">A two-node GB10 Grace Blackwell cluster on a 200 Gb/s fabric, serving distributed vLLM&nbsp;+&nbsp;Ray inference on hardware I own &mdash; built to learn, first-hand, what it costs to run capable models without a metered API or data egress.</p>
             <div class="project-page-badges">
+                <span class="badge">In Daily Use</span>
                 <span class="badge">On-Prem LLM Inference</span>
                 <span class="badge">2&times; DGX Spark (GB10)</span>
                 <span class="badge">200 Gb/s Fabric</span>
@@ -60,17 +61,17 @@
         <div class="container">
             <div class="readme-content">
 
-                <p class="lead">Cloud LLM APIs are excellent and I use them daily. They are also a metered hose: cost compounds with usage, every prompt leaves my machine, and the interesting part &mdash; how inference actually runs &mdash; stays behind someone else's endpoint. I wanted the capable models <em>here</em>, on my desk, running on silicon I control, with my trading data never leaving the LAN. So I stood up a two-node NVIDIA DGX Spark cluster, linked them at 200&nbsp;Gb/s, and worked through the unglamorous plumbing required to actually serve a modern model across both of them. This is that system.</p>
+                <p class="lead">Every client I advise on GenAI eventually asks the same question: <em>when does it make sense to run the model ourselves?</em> I wanted an answer grounded in operating the stack, not in vendor slides. So I stood up a two-node NVIDIA DGX Spark cluster, linked the nodes at 200&nbsp;Gb/s, and worked through the plumbing required to serve a modern model across both of them with agent tool-use on top. The cluster now serves local models to my other systems; the gotchas it surfaced are the most useful output.</p>
 
                 <h2>The Problem I Was Solving</h2>
 
-                <p>Three things pushed me toward owning the inference layer. First, <strong>cost shape</strong>: my trading research and agent loops fire a lot of tokens, and per-token pricing that looks trivial on a demo becomes the line item that matters at volume. Second, <strong>data residency</strong>: a meaningful slice of what I want a model to reason over &mdash; positions, flow, proprietary signals &mdash; shouldn't have to leave my network to be processed. Third, <strong>understanding</strong>: I am suspicious of infrastructure I depend on but can't see inside. Running the full stack &mdash; fabric, NCCL, quantization format, serving runtime, tool-call parser &mdash; is the only way to actually learn where the sharp edges are.</p>
+                <p>Three forces push toward owning the inference layer, and all three apply at enterprise scale as much as on my desk. <strong>Cost shape</strong>: agent loops fire a lot of tokens, and per-token pricing that looks trivial in a demo becomes the line item that matters at volume. <strong>Data residency</strong>: a meaningful slice of what a model should reason over &mdash; in my case trading positions and proprietary signals &mdash; should not have to leave the network to be processed. <strong>Understanding</strong>: infrastructure you depend on but cannot see inside is a risk. Running the full stack &mdash; fabric, NCCL, quantization format, serving runtime, tool-call parser &mdash; is the only way to learn where the sharp edges are.</p>
 
-                <p>The NVIDIA DGX Spark (GB10 Grace Blackwell, 128&nbsp;GB unified memory) made it concrete. Two of them on a LAN, connected by ConnectX-7 fabric, is a real little datacenter. The question became: <em>what does it take to serve a capable model across both nodes, correctly, with agent tool-use on top?</em> The answer turned out to be about 10% model and 90% plumbing &mdash; exactly the lesson I came for.</p>
+                <p>The NVIDIA DGX Spark (GB10 Grace Blackwell, 128&nbsp;GB unified memory) made it concrete. Two of them on a LAN, connected by ConnectX-7 fabric, is a small datacenter. The question became: <em>what does it take to serve a capable model across both nodes, correctly, with agent tool-use on top?</em> The answer was about 10% model and 90% plumbing.</p>
 
                 <h2>System Architecture</h2>
 
-                <p>Three machines: a MacBook Pro as the dedicated controller (where I work, where the editor and SSH client live), and two DGX Spark nodes forming the GPU cluster. The nodes are linked by a 200&nbsp;Gb/s ConnectX-7 fabric brought up by NVIDIA's Sync Cluster Assistant. Models are served with vLLM, distributed across both nodes by Ray at tensor-parallel&nbsp;=&nbsp;2, and an OpenCode agent layer talks to the resulting OpenAI-compatible endpoint.</p>
+                <p>Three machines: a MacBook Pro as the dedicated controller (editor, SSH client, cluster tooling) and two DGX Spark nodes forming the GPU cluster. The nodes are linked by a 200&nbsp;Gb/s ConnectX-7 fabric brought up by NVIDIA's Sync Cluster Assistant. Models are served with vLLM, distributed across both nodes by Ray at tensor-parallel&nbsp;=&nbsp;2, and an OpenCode agent layer talks to the resulting OpenAI-compatible endpoint.</p>
 
 <svg class="arch-diagram" viewBox="0 0 820 560" role="img" aria-label="Architecture diagram of the two-node DGX Spark LLM cluster">
   <!-- Controller -->
@@ -78,22 +79,22 @@
   <text x="410" y="40" text-anchor="middle" class="t-title">Controller &mdash; 16" MacBook Pro</text>
   <text x="410" y="58" text-anchor="middle" class="t-sub">editor &middot; SSH client &middot; NVIDIA Sync</text>
 
-  <!-- Controller -> spark1 link -->
+  <!-- Controller -> head node link -->
   <line x1="410" y1="76" x2="410" y2="108" class="link" marker-end="url(#arrow)"/>
   <text x="490" y="96" class="t-link">LAN / SSH</text>
 
-  <!-- Node 1: spark1 (head) -->
+  <!-- Node 1: head -->
   <rect x="40" y="110" width="330" height="150" rx="10" class="box-node"/>
-  <text x="205" y="134" text-anchor="middle" class="t-node-title">Node 1 &mdash; spark1 (head)</text>
+  <text x="205" y="134" text-anchor="middle" class="t-node-title">Node 1 &mdash; head</text>
   <text x="205" y="152" text-anchor="middle" class="t-node-sub">DGX Spark &middot; GB10 Grace Blackwell &middot; 128 GB</text>
   <rect x="62" y="166" width="286" height="78" rx="6" class="box-inner"/>
   <text x="205" y="188" text-anchor="middle" class="t-inner">Ray head &middot; vLLM (NGC 26.05)</text>
   <text x="205" y="208" text-anchor="middle" class="t-inner">Docker &middot; NCCL over fabric</text>
   <text x="205" y="228" text-anchor="middle" class="t-inner">tensor-parallel shard &middot; NVFP4</text>
 
-  <!-- Node 2: spark2 (worker) -->
+  <!-- Node 2: worker -->
   <rect x="450" y="110" width="330" height="150" rx="10" class="box-node"/>
-  <text x="615" y="134" text-anchor="middle" class="t-node-title">Node 2 &mdash; spark2 (worker)</text>
+  <text x="615" y="134" text-anchor="middle" class="t-node-title">Node 2 &mdash; worker</text>
   <text x="615" y="152" text-anchor="middle" class="t-node-sub">DGX Spark &middot; GB10 Grace Blackwell &middot; 128 GB</text>
   <rect x="472" y="166" width="286" height="78" rx="6" class="box-inner"/>
   <text x="615" y="188" text-anchor="middle" class="t-inner">Ray worker &middot; vLLM</text>
@@ -140,13 +141,13 @@
 
                 <h2>The Hardware</h2>
 
-                <p>Two NVIDIA DGX Spark units, each a GB10 Grace Blackwell SoC with 128&nbsp;GB of unified memory (note: <code>nvidia-smi</code> reports <code>[N/A]</code> for memory on GB10 because it's unified, not discrete VRAM &mdash; normal, not an error). They run DGX&nbsp;OS / Ubuntu 24.04, driver pinned at 580. The two nodes are joined by a 200&nbsp;Gb/s ConnectX-7 fabric (CX7) that NVIDIA's Sync Cluster Assistant stands up &mdash; it handles the fabric bring-up and node-to-node SSH. Everything is headless and survives reboots. The MacBook Pro is the dedicated controller; I never run the cluster from a node's attached monitor.</p>
+                <p>Two NVIDIA DGX Spark units, each a GB10 Grace Blackwell SoC with 128&nbsp;GB of unified memory (<code>nvidia-smi</code> reports <code>[N/A]</code> for memory on GB10 because it is unified, not discrete VRAM &mdash; normal, not an error). They run DGX&nbsp;OS / Ubuntu 24.04 with the driver pinned at 580. NVIDIA's Sync Cluster Assistant brings up the 200&nbsp;Gb/s ConnectX-7 fabric and node-to-node SSH. Both nodes are headless and survive reboots unattended.</p>
 
                 <h2>The Serving Stack</h2>
 
-                <p>The serving runtime is <strong>vLLM</strong>, run from NVIDIA's NGC container, with <strong>Ray</strong> orchestrating the two-node distributed serve at tensor-parallel&nbsp;=&nbsp;2. NCCL and GLOO are pinned to the fabric interfaces (<code>NCCL_SOCKET_IFNAME</code>, <code>GLOO_SOCKET_IFNAME</code>), InfiniBand disabled in favor of the Ethernet fabric, and the head node starts the Ray cluster while the worker joins over SSH. The endpoint is OpenAI-compatible, which is what lets any agent framework plug in without modification.</p>
+                <p>The serving runtime is <strong>vLLM</strong>, run from NVIDIA's NGC container, with <strong>Ray</strong> orchestrating the two-node distributed serve at tensor-parallel&nbsp;=&nbsp;2. NCCL and GLOO are pinned to the fabric interfaces (<code>NCCL_SOCKET_IFNAME</code>, <code>GLOO_SOCKET_IFNAME</code>), InfiniBand is disabled in favor of the Ethernet fabric, and the head node starts the Ray cluster while the worker joins over SSH. The endpoint is OpenAI-compatible, which lets any agent framework plug in without modification.</p>
 
-<pre><code># head node (spark1) &mdash; starts Ray + serves the model across both nodes
+<pre><code># head node &mdash; starts Ray + serves the model across both nodes
 docker run -d --name ray-head --gpus all --network host --ipc host \
   -e NCCL_SOCKET_IFNAME=enp1s0f0np0 -e GLOO_SOCKET_IFNAME=enp1s0f0np0 \
   -e NCCL_IB_DISABLE=1 -e VLLM_HOST_IP=&lt;head-fabric-ip&gt; \
@@ -158,39 +159,41 @@ docker run -d --name ray-head --gpus all --network host --ipc host \
 
                 <h2>The Model-Selection Journey (the real engineering)</h2>
 
-                <p>This is where the time went, and it's the part worth documenting. Serving <em>a</em> model is easy; serving a <em>capable</em> model on brand-new silicon (GB10) is a moving target. The path:</p>
+                <p>This is where the time went. Serving <em>a</em> model is easy; serving a <em>capable</em> model on new silicon (GB10) is a moving target. The path:</p>
 
                 <ul>
                     <li><strong>vLLM 0.19 failed on modern models.</strong> Tokenizer/arch errors on current Qwen and DeepSeek releases &mdash; the runtime hadn't caught up to the model formats yet.</li>
                     <li><strong>Never serve a GGUF on vLLM 0.19.</strong> Its experimental GGUF loader <em>silently corrupts weights</em> &mdash; the server starts, returns output, and the output is garbage. Confirmed on Qwen2.5-72B-Q4 at both TP=2 and TP=1, so it isn't a parallelism bug. Use <strong>llama.cpp</strong> (<code>llama-server</code>) for GGUF; it serves them correctly.</li>
-                    <li><strong>The capable-model path (found after real digging):</strong> NGC <code>nvcr.io/nvidia/vllm:26.05-py3</code> &mdash; vLLM&nbsp;0.20.1 + transformers&nbsp;5.6.0 &mdash; serves <strong>Qwen3.6-35B-A3B-NVFP4</strong> correctly on GB10: coherent, ~13&nbsp;tok/s, NVFP4 quantization. The right runtime version was the unlock, not a newer one.</li>
+                    <li><strong>The capable-model path:</strong> NGC <code>nvcr.io/nvidia/vllm:26.05-py3</code> &mdash; vLLM&nbsp;0.20.1 + transformers&nbsp;5.6.0 &mdash; serves <strong>Qwen3.6-35B-A3B-NVFP4</strong> correctly on GB10: coherent, ~13&nbsp;tok/s. The <em>right</em> runtime version was the unlock, not the newest one.</li>
                     <li><strong>Tool-call parsers are per-model.</strong> Qwen2.5 emits the Hermes format (&ndash;&ndash;<code>tool-call-parser hermes</code>); Qwen3.6 emits XML <code>&lt;function=...&gt;</code> blocks (&ndash;&ndash;<code>tool-call-parser qwen3_coder</code>). Get this wrong and agents get <code>400 auto tool choice requires...</code> or silently never call tools.</li>
                     <li><strong>Long context via YaRN.</strong> Pushing past training context needs <code>--rope-scaling yarn</code> with careful JSON (the docker <code>bash -c</code> wrapper is fragile), plus Qwen-specific <code>--override-kv qwen2.context_length=int:131072</code> or vLLM caps at training length.</li>
                 </ul>
 
-                <p>Throughput on the cluster today: ~13&nbsp;tok/s on the 35B NVFP4 model, ~10&nbsp;tok/s on the 32B coder at 128k context. Bigger targets (Llama-3.3-70B-NVFP4, DeepSeek-V4-Flash at W4A16 with 1M context) are projected around ~1800&nbsp;tok/s prefill / 40&nbsp;tok/s generation once the vLLM&nbsp;0.22 line is stable on GB10.</p>
+                <p>Measured throughput today: ~13&nbsp;tok/s on the 35B NVFP4 model, ~10&nbsp;tok/s on the 32B coder at 128k context. Larger targets (Llama-3.3-70B-NVFP4, DeepSeek-V4-Flash at W4A16 with 1M context) wait on a vLLM line that is stable on GB10; I am not quoting numbers I have not measured.</p>
 
                 <h2>Agent Layer on Top</h2>
 
-                <p>A model is only useful if something drives it. I run <strong>OpenCode</strong> as the agent loop on the head node, pointed at the cluster's OpenAI-compatible endpoint. Generation and agentic bash tool-use are both verified end-to-end in-window. The one open edge: reasoning models (Qwen3.6 is a <em>thinking</em> model) make the agentic <em>tool-execution</em> loop unreliable &mdash; with the reasoning parser on, the agent waits on <code>content</code> while vLLM streams <code>reasoning_content</code> and hangs; without it, the model narrates and skips the tool call. Raw generation and curl-level tool calls work today; closing that agent loop is the next milestone.</p>
+                <p>A model is only useful if something drives it. I run <strong>OpenCode</strong> as the agent loop on the head node, pointed at the cluster's OpenAI-compatible endpoint; other systems in my portfolio (an <a href="alexa-agent-bridge.html">Alexa bridge</a>, a locally served &ldquo;junior developer&rdquo; agent) consume the same endpoint. Generation and agentic bash tool-use are verified end-to-end. The one open edge: reasoning models (Qwen3.6 is a <em>thinking</em> model) make the agentic <em>tool-execution</em> loop unreliable &mdash; with the reasoning parser on, the agent waits on <code>content</code> while vLLM streams <code>reasoning_content</code> and hangs; without it, the model narrates and skips the tool call. Raw generation and curl-level tool calls work today; closing that loop is the next milestone.</p>
 
                 <h2>Why It Works &mdash; Design Decisions</h2>
 
                 <ol>
-                    <li><strong>Own the hardware.</strong> No per-token tax, no data egress, no rate limits, no model deprecations I didn't choose. The cluster is a fixed cost that gets cheaper every time I use it.</li>
-                    <li><strong>NVFP4 to fit capability in 128&nbsp;GB.</strong> A 70B-class model doesn't fit one Spark at full precision; NVFP4 quantization is what makes a capable model servable on this hardware at useful throughput.</li>
+                    <li><strong>Own the hardware.</strong> No per-token cost, no data egress, no rate limits, no model deprecations I did not choose. The cluster is a fixed cost whose unit economics improve with every token served.</li>
+                    <li><strong>NVFP4 to fit capability in 128&nbsp;GB.</strong> A 70B-class model does not fit one Spark at full precision; NVFP4 quantization makes a capable model servable on this hardware at useful throughput.</li>
                     <li><strong>Ray for multi-node tensor parallelism.</strong> Two single-node serves would have been simpler but would cap model size at what fits one 128&nbsp;GB unit. TP=2 across the fabric doubles the addressable memory and is the whole point of clustering.</li>
-                    <li><strong>Reproducible, not one-off.</strong> Every working configuration is captured as a versioned serve script + a validated-recipe doc, so bringing the cluster back after a driver update or a model swap is a known procedure, not an archaeology project.</li>
-                    <li><strong>Honest about the frontier.</strong> I document what works <em>and</em> what doesn't (GGUF-on-vLLM corruption, the reasoning-agent loop). The gotchas are the most valuable output of the project; hiding them would make it marketing, not engineering.</li>
+                    <li><strong>Reproducible, not one-off.</strong> Every working configuration is captured as a versioned serve script plus a validated-recipe doc, so bringing the cluster back after a driver update or a model swap is a procedure, not archaeology.</li>
+                    <li><strong>Honest about the frontier.</strong> I document what works <em>and</em> what does not (GGUF-on-vLLM corruption, the reasoning-agent loop). The gotchas are the most valuable output of the project.</li>
                 </ol>
 
                 <h2>What I Learned</h2>
 
-                <p>The headline lesson: <strong>distributed inference is 10% model and 90% plumbing.</strong> The model is a file. The hard, interesting work is NCCL over a fabric, picking the quantization format the runtime actually supports, matching the tool-call parser to the model's emission format, and pinning driver/runtime versions that haven't drifted past each other. None of that is visible from an API.</p>
+                <p><strong>Distributed inference is 10% model and 90% plumbing.</strong> The model is a file. The hard work is NCCL over a fabric, picking the quantization format the runtime actually supports, matching the tool-call parser to the model's emission format, and pinning driver and runtime versions that have not drifted past each other. None of that is visible from an API, and all of it belongs in a build-vs-buy estimate.</p>
 
-                <p>Second: <strong>the quantization format and the serving runtime are a coupled pair.</strong> A model that "works" on paper (right size, right license) is useless if your runtime silently mangles its weights in that format. You find out by reading the output, not the startup log.</p>
+                <p><strong>The quantization format and the serving runtime are a coupled pair.</strong> A model that works on paper (right size, right license) is useless if the runtime silently mangles its weights in that format. You find out by reading the output, not the startup log &mdash; so output validation belongs in the deployment checklist, not in the demo.</p>
 
-                <p>Third, and the one I'm still working on: <strong>the agent loop is the real frontier, not raw generation.</strong> Getting tokens out of a local model is a solved problem. Getting a reasoning model to reliably <em>execute</em> a tool call inside an agent loop &mdash; where the runtime streams <code>reasoning_content</code> the agent doesn't know to wait on &mdash; is where the next real work is.</p>
+                <p><strong>The agent loop is the real frontier, not raw generation.</strong> Getting tokens out of a local model is a solved problem. Getting a reasoning model to reliably <em>execute</em> a tool call inside an agent loop &mdash; where the runtime streams <code>reasoning_content</code> the agent does not know to wait on &mdash; is where the next real work is.</p>
+
+                <p><strong>Self-hosting is a cost-shape decision, not an ideology.</strong> The cluster wins on data residency and on high, steady token volume; a metered API still wins on burst, on frontier capability, and on zero operations. Having run both, I can now size that trade-off for a client with real numbers instead of a vendor's.</p>
 
                 <h2>Tech Stack</h2>
 
@@ -198,7 +201,7 @@ docker run -d --name ray-head --gpus all --network host --ipc host \
 
                 <h2>Source</h2>
 
-                <p>The cluster is private infrastructure &mdash; access details, network topology, and credentials stay off the public site. The architecture, the serving configuration (head/worker Ray + vLLM startup), the validated model &times; runtime matrix, and the gotchas are reproduced faithfully above. Reach out if you'd like a deeper walk-through of distributed vLLM on GB10, NVFP4 serving, or standing up a multi-node inference cluster of your own.</p>
+                <p>The cluster is private infrastructure &mdash; access details, network topology, and credentials stay off the public site. The architecture, the serving configuration (head/worker Ray + vLLM startup), the validated model &times; runtime matrix, and the gotchas are reproduced faithfully above. Reach out for a deeper walk-through of distributed vLLM on GB10, NVFP4 serving, or standing up a multi-node inference cluster of your own.</p>
 
             </div>
         </div>

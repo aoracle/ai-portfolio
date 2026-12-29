@@ -27,6 +27,7 @@
             <h1 class="project-page-title">Browser Automation Toolkit</h1>
             <p class="project-page-tagline">An optimized fork of browser-use paired with a custom Chromium devtools panel for inspecting, debugging, and benchmarking LLM-driven browser sessions end-to-end.</p>
             <div class="project-page-badges">
+                <span class="badge">Production</span>
                 <span class="badge">Playwright + Chromium</span>
                 <span class="badge">LLM-driven</span>
                 <span class="badge">Custom DevTools</span>
@@ -40,7 +41,7 @@
         <div class="container">
             <div class="readme-content">
 
-                <p class="lead">LLM-driven browser agents look magical for ten seconds and then fall apart the moment you put them in front of a real workload. The popular libraries are easy to install, but they rebuild the DOM on every step, spin up a fresh browser per task, and give you almost no way to see <em>why</em> the agent clicked what it clicked. I rebuilt the parts that hurt. This toolkit is two halves &mdash; an optimized fork of <code>browser-use</code> that makes the runtime cheap enough to actually use, and a custom Chromium DevTools panel that lets me watch the agent reason in real time and grade its runs with an LLM-as-judge harness.</p>
+                <p class="lead">LLM-driven browser agents demo well and fall apart in front of a real workload. The popular libraries are easy to install, but they rebuild the DOM on every step, spin up a fresh browser per task, and give you almost no way to see <em>why</em> the agent clicked what it clicked. I rebuilt the parts that hurt &mdash; and measured each change: DOM build 200&nbsp;ms &rarr; 60&nbsp;ms, cold start 2.5&nbsp;s &rarr; 0.5&nbsp;s, hour-long memory 2.5&nbsp;GB &rarr; 1&nbsp;GB. This toolkit is two halves &mdash; an optimized fork of <code>browser-use</code> that makes the runtime cheap enough to actually use, and a custom Chromium DevTools panel that lets me watch the agent reason in real time and grade its runs with an LLM-as-judge harness.</p>
 
                 <h2>The Problem I Was Solving</h2>
 

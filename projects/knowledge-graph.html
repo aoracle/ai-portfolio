@@ -44,9 +44,10 @@
             <p class="project-page-tagline">450+ real legal documents &rarr; provenance-tagged entity graph &rarr; Neo4j + GraphRAG retrieval</p>
             <div class="project-page-badges">
                 <span class="badge">Production</span>
-                <span class="badge">375 Entities</span>
+                <span class="badge">Personal Project</span>
+                <span class="badge">375 Entities &middot; 455 Relationships</span>
                 <span class="badge">74 Communities</span>
-                <span class="badge">Neo4j</span>
+                <span class="badge">Neo4j + GraphRAG</span>
             </div>
         </div>
     </section>
@@ -55,7 +56,7 @@
     <section class="project-content">
         <div class="container">
             <div class="readme-content">
-                <p class="lead">A production knowledge graph built from a real 40-year property-litigation corpus in India &mdash; 450+ documents spanning 1940&ndash;2026: registered sale deeds, court orders across multiple suits, government mutation registers, survey maps, receipts, and photographs of handwritten records in two languages. An LLM-agent extraction pipeline turns the entire paper trail into one queryable entity graph &mdash; with an honesty model that tags every relationship with its provenance and confidence.</p>
+                <p class="lead">I designed and built a knowledge graph from a real 40-year property-litigation corpus in India &mdash; 450+ documents spanning 1940&ndash;2026: registered sale deeds, court orders across multiple suits, government mutation registers, survey maps, receipts, and photographs of handwritten records in two languages. An LLM-agent extraction pipeline turns the whole paper trail into one queryable entity graph in Neo4j, and every relationship carries its provenance and a confidence score. The graph surfaced cross-document connections that years of manual review had missed, and GraphRAG retrieval answers ownership-chain questions from a ~2K-token subgraph instead of a ~500K-token document dump.</p>
 
                 <div class="metric-strip" aria-label="Headline metrics">
                     <div class="metric"><span class="num">450+</span><span class="lbl">source documents (1940&ndash;2026)</span></div>
@@ -83,8 +84,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&bull; GraphRAG queries (BFS/DFS, token-budgeted)&nbsp;&nbsp;&bull; Audit report (god nodes &middot; bridges)
                 </div>
 
-                <h2>The Honesty Model &mdash; Every Edge Is Auditable</h2>
-                <p>In legal work, an invented connection is worse than a missing one. Every relationship carries a provenance tag and a confidence score &mdash; nothing is silently dropped, nothing is silently invented.</p>
+                <h2>The Provenance Model &mdash; Every Edge Is Auditable</h2>
+                <p>In legal work an invented connection is worse than a missing one. Every relationship carries a provenance tag and a confidence score: nothing is silently dropped and nothing is silently invented.</p>
                 <table class="conf-table">
                     <tr><th>Tag</th><th>Meaning</th><th>Score</th><th>This corpus</th></tr>
                     <tr><td><strong>EXTRACTED</strong></td><td>Explicit in a source document (a deed names both parties)</td><td>1.0</td><td>383 edges</td></tr>
@@ -101,13 +102,21 @@
                 </ul>
 
                 <h2>GraphRAG: Traverse, Don&rsquo;t Stuff</h2>
-                <p>For entity-centric questions, graph traversal beats context stuffing. <em>&ldquo;Trace the ownership chain&rdquo;</em> against the raw corpus needs ~500K tokens of documents in context &mdash; and still misses cross-document links. The BFS retrieval engine matches question terms to entities, walks the graph, ranks the subgraph by relevance, and serializes it within a token budget: <strong>a ~2K-token subgraph where every node cites its source file</strong>. The LLM answers from the subgraph only &mdash; no hallucinated relationships, because the graph itself is provenance-tagged.</p>
+                <p>For entity-centric questions, graph traversal beats context stuffing. <em>&ldquo;Trace the ownership chain&rdquo;</em> against the raw corpus needs ~500K tokens of documents in context and still misses cross-document links. The BFS retrieval engine matches question terms to entities, walks the graph, ranks the subgraph by relevance, and serializes it within a token budget: <strong>a ~2K-token subgraph where every node cites its source file</strong>. The LLM answers from the subgraph only. It cannot hallucinate a relationship, because every relationship it sees is provenance-tagged.</p>
 
                 <h2>Graph Database: Neo4j</h2>
                 <p>The graph exports to Neo4j two ways: a generated Cypher file (833 MERGE statements &mdash; idempotent, safe to re-run) for <code>cypher-shell</code> import, or a direct bolt-protocol push. Detected communities become node properties, so Neo4j Browser and Bloom color by cluster out of the box. The same graph also serves as an agent-facing surface &mdash; <code>get_node</code>, <code>get_neighbors</code>, <code>shortest_path</code>, <code>get_community</code> exposed as typed tools, so an AI agent asking &ldquo;how are these two parties connected?&rdquo; gets an evidence chain with citations instead of a hallucination.</p>
 
                 <h2>Why This Pattern Matters Beyond Litigation</h2>
-                <p>The same architecture applies anywhere entities and relationships hide in document piles: legal tech (matters, clients, attorneys, invoices, contracts across practice-management platforms), compliance obligation tracing, M&amp;A data-room diligence &mdash; and any AI agent platform, where a provenance-tagged knowledge graph is the most deterministic context an agent can retrieve from: every fact carries its source and its confidence.</p>
+                <p>The same architecture applies anywhere entities and relationships hide in document piles: legal tech (matters, clients, attorneys, invoices, contracts across practice-management platforms), compliance obligation tracing, M&amp;A data-room diligence, and any AI agent platform. A provenance-tagged knowledge graph is the most deterministic context an agent can retrieve from, because every fact carries its source and its confidence.</p>
+
+                <h2>What I Learned</h2>
+                <ul>
+                    <li><strong>Provenance is the product, not a feature.</strong> Tagging every edge EXTRACTED / INFERRED / AMBIGUOUS with a confidence score is what makes the graph usable in a dispute. The 72 INFERRED edges were the most valuable output precisely because they were labelled as inferences, not buried as facts.</li>
+                    <li><strong>Traverse, don&rsquo;t stuff.</strong> For entity-centric questions a token-budgeted BFS subgraph (~2K tokens, every node cited) beat loading the corpus into context (~500K tokens) on both cost and correctness. The retrieval needed no embeddings at all.</li>
+                    <li><strong>The bridges between communities are where the findings are.</strong> Community detection grouped documents the way the filing cabinets did; the cross-community INFERRED edges connected a 1987 death, a successor power-of-attorney and a 1940 purchase record that had never been read together.</li>
+                    <li><strong>Make the load idempotent and the graph becomes infrastructure.</strong> MERGE-based Cypher that is safe to re-run, communities stored as node properties, and typed tools (<code>get_node</code>, <code>get_neighbors</code>, <code>shortest_path</code>) turned a one-off analysis into a surface other agents can query.</li>
+                </ul>
 
                 <h2>Tech Stack</h2>
                 <div class="project-tech" style="margin-bottom: 32px;">
@@ -129,7 +138,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 AI Portfolio. Built with passion for AI systems.</p>
+            <p>&copy; Anand Mahajan &middot; <a href="../index.html">Back to portfolio</a></p>
         </div>
     </footer>
 </body>

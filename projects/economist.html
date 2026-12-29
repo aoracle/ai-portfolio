@@ -51,7 +51,7 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">Economist Archive Agent</h1>
-            <p class="project-page-tagline">A weekly magazine&rsquo;s archive &rarr; clean article corpus &rarr; a 5W1H classification frame &rarr; an agent that discusses it like a long-time reader</p>
+            <p class="project-page-tagline">A weekly magazine&rsquo;s archive &rarr; 9,528 clean articles &rarr; a provably exhaustive 5W1H classification frame &rarr; an agent that discusses the archive like a long-time reader</p>
             <div class="project-page-badges">
                 <span class="badge">In Progress</span>
                 <span class="badge">9,528 Articles</span>
@@ -73,12 +73,12 @@
                     <div class="metric"><span class="num">7.6M</span><span class="lbl">words of clean body text</span></div>
                     <div class="metric"><span class="num">27</span><span class="lbl">sections parsed</span></div>
                     <div class="metric"><span class="num">6</span><span class="lbl">classification dimensions (5W1H)</span></div>
-                    <div class="metric"><span class="num">1,888</span><span class="lbl">public-domain catalogue items indexed</span></div>
+                    <div class="metric"><span class="num">82</span><span class="lbl">articles hand-tagged as calibration set</span></div>
                 </div>
 
                 <h2>The Problem</h2>
                 <p>A weekly news magazine is one of the best longitudinal records of how informed opinion moves &mdash; but only if you can query it. Search boxes answer &ldquo;find articles that mention X&rdquo;. The questions worth asking are structural: <em>how did coverage of a region shift over a decade? when did a topic go from evergreen to breaking? which columns argue with the leaders?</em> Those need every article placed on the same coordinates, consistently, at scale &mdash; and a full-text search over 7.6M words gives you none of that.</p>
-                <p>There is also a hard boundary that shapes the design: the magazine&rsquo;s run splits into eras with very different access rules. The 19th-century volumes are public domain; modern issues are licensed, and library databases prohibit bulk or automated download. The project is scoped to lawful sources only &mdash; public-domain scans for the early run, read-only library access and non-consumptive derived features (page-level token counts) for later years, and a private collection for personal analysis. Nothing is redistributed, and the agent is instructed to summarise in its own words rather than reproduce articles.</p>
+                <p>A second constraint shapes the design as much as the technical ones: the magazine&rsquo;s run splits into eras with different access rules. The 19th-century volumes are public domain; modern issues are licensed, and library databases prohibit bulk download. The project is scoped to lawful sources only &mdash; public-domain scans for the early run, read-only library access and non-consumptive derived features (page-level token counts) for later years, and a privately held archive for personal, non-commercial research. Nothing is redistributed, and the agent is instructed to summarise in its own words rather than reproduce articles.</p>
 
                 <h2>The Pipeline</h2>
 <svg class="arch-diagram" viewBox="0 0 820 470" role="img" aria-label="Pipeline diagram: issues to articles to tags to warehouse and graph to agent">
@@ -120,10 +120,10 @@
   <text x="410" y="426" text-anchor="middle" class="t-title">5 &middot; The agent</text>
   <text x="410" y="444" text-anchor="middle" class="t-sub">conversational persona &middot; cites issue date + headline &middot; says when the archive has a gap &middot; never invents a quote</text>
 </svg>
-                <p class="diagram-caption">Solid stages are built and run on the full corpus; the classifier (accent) is built and calibrated; dashed stages are designed and next in line.</p>
+                <p class="diagram-caption">Status in one line: solid stages are built and have run on the full corpus; the classifier (accent) is built and hand-calibrated, with the batch run over 9,528 articles next; dashed stages are designed, not yet built.</p>
 
                 <h2>Extraction: Boring, and Exactly Right</h2>
-                <p>EPUB editions carry the magazine&rsquo;s own table of contents, so extraction follows the publisher&rsquo;s structure instead of guessing at PDF layout. Two TOC formats appear in the corpus (an HTML nav document and an NCX tree). The first pass looked clean &mdash; until an adversarial sweep found eight issues whose NCX was three levels deep, which the parser had flattened into a phantom section. Rewriting the NCX reader as a leaf-based stack parser fixed it: <strong>119 issues &rarr; 9,528 articles, 0 failures, 0 phantom sections.</strong> The run had to work on a Python build without an XML parser, so the NCX reader is a small regex-driven scanner rather than an ElementTree walk.</p>
+                <p>EPUB editions carry the magazine&rsquo;s own table of contents, so extraction follows the publisher&rsquo;s structure instead of guessing at PDF layout. Two TOC formats appear in the corpus (an HTML nav document and an NCX tree). The first pass looked clean &mdash; until an adversarial sweep that enumerated every section name across the corpus found eight issues whose NCX was three levels deep, which the parser had flattened into a phantom section. Rewriting the NCX reader as a leaf-based stack parser fixed it: <strong>119 issues &rarr; 9,528 articles across 27 sections, 0 failures, 0 phantom sections.</strong> The run had to work on a Python build without an XML parser, so the NCX reader is a small regex-driven scanner rather than an ElementTree walk.</p>
 
                 <h2>The Frame: Every Article Answers Six Questions</h2>
                 <p>Instead of a flat list of topic labels, every article is placed on journalism&rsquo;s own 5W1H coordinates. The design goal was <strong>totality by construction</strong>: each dimension has an explicit residual member, so no article can fall outside the frame.</p>
@@ -150,13 +150,13 @@
                 <p>Calibration was done by hand first: every article in one full issue (82 pieces) was tagged manually and used to write explicit rulings for the hard cases &mdash; when to tag an internal node, how crime splits three ways by angle, why reviews carry the topic of their subject while the form carries the genre, and why the &ldquo;meeting of humans and nature&rdquo; branch applies only when the interaction <em>is</em> the story. Then the frame was stress-tested against the corpus&rsquo;s strangest content &mdash; counterfactual &ldquo;what if&rdquo; essays, holiday specials, special reports, data pages &mdash; and everything fit.</p>
 
                 <h2>Retrieval Design</h2>
-                <p>Because every article carries the same six coordinates, most questions become structured queries rather than similarity searches. &ldquo;How did coverage of a region change&rdquo; is a GROUP BY over WHERE &times; WHEN; &ldquo;which pieces were evergreen rather than news-driven&rdquo; is a filter on WHY. The planned agent combines that warehouse with the graph projection (events as hubs, actors and places as nodes) and only then reads article bodies &mdash; so it can cite issue date and headline for every claim and say plainly when the archive simply doesn&rsquo;t cover something.</p>
+                <p>Because every article carries the same six coordinates, most questions become structured queries rather than similarity searches &mdash; the same reason a star schema beats a document store for analytics. &ldquo;How did coverage of a region change&rdquo; is a GROUP BY over WHERE &times; WHEN; &ldquo;which pieces were evergreen rather than news-driven&rdquo; is a filter on WHY. The planned agent combines that warehouse with the graph projection (events as hubs, actors and places as nodes) and only then reads article bodies &mdash; so it can cite issue date and headline for every claim and say plainly when the archive simply doesn&rsquo;t cover something.</p>
 
                 <h2>What I Learned</h2>
-                <p><strong>The taxonomy is the product.</strong> A classifier is only as good as the frame it classifies into. Two weeks of LLM tagging into a sloppy taxonomy produces a confident-looking mess; one day spent proving the frame is exhaustive and non-overlapping makes every later query trustworthy.</p>
-                <p><strong>Normal forms are not just for tables.</strong> The moment a tag fuses two dimensions (&ldquo;the Ukraine war&rdquo;), rollups break and counts double. Applying 1NF/2NF/3NF to labels caught problems that would otherwise surface months later as wrong charts.</p>
-                <p><strong>Adversarial sweeps beat happy-path tests.</strong> The extractor &ldquo;passed&rdquo; on the first run. Only enumerating every section name across the whole corpus exposed the phantom section from three-level TOCs.</p>
-                <p><strong>Scope the data lawfully before writing code.</strong> Mapping which eras are public domain, which are read-only by licence, and which can be analysed through non-consumptive derived features decided the architecture more than any technical choice did.</p>
+                <p>The headline lesson: <strong>the taxonomy is the product.</strong> A classifier is only as good as the frame it classifies into. LLM tagging into a sloppy taxonomy produces a confident-looking mess; proving the frame exhaustive and non-overlapping first makes every later query trustworthy.</p>
+                <p>Second: <strong>normal forms are not just for tables.</strong> The moment a tag fuses two dimensions (&ldquo;the Ukraine war&rdquo;), rollups break and counts double. Applying 1NF/2NF/3NF to labels caught problems that would otherwise surface months later as wrong charts.</p>
+                <p>Third: <strong>adversarial sweeps beat happy-path tests.</strong> The extractor &ldquo;passed&rdquo; on the first run. Only enumerating every section name across the whole corpus exposed the phantom section from three-level TOCs.</p>
+                <p>Fourth: <strong>scope the data lawfully before writing code.</strong> Mapping which eras are public domain, which are read-only by licence, and which can be analysed through non-consumptive derived features decided the architecture more than any technical choice did.</p>
 
                 <h2>Tech Stack</h2>
                 <div class="project-tech" style="margin-bottom: 32px;">
@@ -170,7 +170,7 @@
                     <span class="tech-badge">Taxonomy design</span>
                 </div>
 
-                <p style="font-size: 0.9rem; color: #6b7280; font-style: italic;">This is a personal, non-commercial research project. The archive itself is not published or redistributed; code and the classification frame are in a private repository and a walkthrough is available on request.</p>
+                <p style="font-size: 0.9rem; color: #6b7280; font-style: italic;">Personal, non-commercial research over a privately held archive. The archive is not published or redistributed; the code and the classification frame are in a private repository, and a walkthrough is available on request.</p>
             </div>
         </div>
     </section>
@@ -178,7 +178,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 AI Portfolio. Built with passion for AI systems.</p>
+            <p>&copy; Anand Mahajan &middot; <a href="../index.html">Back to portfolio</a></p>
         </div>
     </footer>
 </body>

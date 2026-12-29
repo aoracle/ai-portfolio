@@ -9,6 +9,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/project-page.css">
+    <style>
+        .metric-strip { display: flex; flex-wrap: wrap; gap: 28px; margin: 8px 0 32px; padding: 16px 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; }
+        .metric-strip .metric { display: flex; flex-direction: column; gap: 2px; }
+        .metric-strip .metric .num { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.1; }
+        .metric-strip .metric .lbl { font-size: 11.5px; color: var(--text-secondary); letter-spacing: .2px; text-transform: uppercase; }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -25,11 +31,13 @@
         <div class="container">
             <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
             <h1 class="project-page-title">Cars180</h1>
-            <p class="project-page-tagline">Every Used Car in India, One Place</p>
+            <p class="project-page-tagline">Every used car in India, one place &mdash; a founder-built marketplace that aggregates online listings and the offline dealer inventory that never gets listed</p>
             <div class="project-page-badges">
-                <span class="badge">Live Site</span>
+                <span class="badge">Live in Production</span>
+                <span class="badge">Founder Project</span>
                 <span class="badge">8,840+ Listings</span>
                 <span class="badge">7 Platforms</span>
+                <span class="badge">Pune First</span>
             </div>
         </div>
     </section>
@@ -37,11 +45,18 @@
     <section class="project-content">
         <div class="container">
             <div class="readme-content">
-                <p class="lead"><strong>Every used car in India, one place.</strong> Aggregates 8,840+ live listings across 7 platforms (Cars24, OLX, Spinny, CarDekho, CarWale + dealer network) into a single searchable surface &mdash; capturing the ~70-80% of inventory that never lists online.</p>
+                <p class="lead">A used-car buyer in India has to search Cars24, OLX, Spinny, CarDekho and CarWale separately, and still misses the majority of inventory, which sits with local dealers who never list online. I founded and built Cars180 to put all of it in one place: scrapers for the online platforms, a dealer portal for the offline lots, one unified vehicle table behind a free, unbiased comparison site with a Claude-powered buyer agent. It runs live at cars180.com with 8,840+ listings (scraped plus dealer-uploaded) across 7 source platforms, starting with Pune.</p>
 
-                <h2>Project Overview</h2>
-                <p><strong>Cars180's mission: Show EVERY used car available in India in one place.</strong></p>
-                <p>A buyer should find ANY used car on Cars180 - whether it's on Cars24, OLX, Spinny, CarDekho, CarWale, or in a local dealer's lot that's never been online.</p>
+                <div class="metric-strip" aria-label="Headline metrics">
+                    <div class="metric"><span class="num">8,840+</span><span class="lbl">listings, scraped + dealer-uploaded</span></div>
+                    <div class="metric"><span class="num">7</span><span class="lbl">source platforms</span></div>
+                    <div class="metric"><span class="num">373+</span><span class="lbl">Pune dealers onboarded of ~3,500</span></div>
+                    <div class="metric"><span class="num">140</span><span class="lbl">columns in the unified vehicle schema</span></div>
+                    <div class="metric"><span class="num">4</span><span class="lbl">portals, each with its own API and auth</span></div>
+                </div>
+
+                <h2>The Problem</h2>
+                <p>A buyer should find any used car on Cars180 &mdash; whether it is on Cars24, OLX, Spinny, CarDekho, CarWale, CarTrade, or in a local dealer's lot that has never been online.</p>
 
                 <h3>Two Sources of Inventory</h3>
                 <div class="mode-table">
@@ -56,8 +71,8 @@
                     </table>
                 </div>
 
-                <h3>Why Dealer Network is Critical</h3>
-                <p>Most used cars in India sit with local dealers who never list online. Without capturing this offline inventory, any aggregator only shows 20-30% of the market. The dealer network unlocks the remaining 70-80%.</p>
+                <h3>Why the Dealer Network Matters</h3>
+                <p>Most used cars in India sit with local dealers who never list online. Without that offline inventory an aggregator shows 20&ndash;30% of the market; the dealer network unlocks the remaining 70&ndash;80%.</p>
 
                 <h3>Current Focus: Pune</h3>
                 <div class="mode-table">
@@ -82,8 +97,8 @@
                     <li><strong>Free:</strong> Price comparison is always free</li>
                 </ul>
 
-                <h2>Architecture Overview</h2>
-                <h3>Clean API Separation</h3>
+                <h2>Architecture</h2>
+                <h3>One API per Portal</h3>
                 <div class="mode-table">
                     <table>
                         <thead><tr><th>Portal</th><th>Login Page</th><th>API File</th><th>Auth</th></tr></thead>
@@ -128,23 +143,24 @@
 
                 <h2>What I Learned</h2>
 
-                <p>The headline lesson: <strong>the aggregation layer is the product.</strong> A unified 140-column vehicle schema stitched together from five different scrapers and a dealer-upload pipeline is 80% of the work; the comparison UI is the easy 20%. Each source has its own schema, its own update cadence, its own quirks. Normalizing all of that into one queryable table is the actual engineering, and anyone who thinks "aggregator" means "a few scrapers" hasn't shipped one.</p>
+                <p>The headline lesson: <strong>the aggregation layer is the product.</strong> A unified 140-column vehicle schema stitched together from several scrapers and a dealer-upload pipeline is 80% of the work; the comparison UI is the easy 20%. Each source has its own schema, update cadence and quirks. Normalizing all of that into one queryable table is the real engineering.</p>
 
-                <p>Second: <strong>the offline inventory is the moat.</strong> Online platforms only cover ~20-30% of the market. The 70-80% sitting with local dealers who never list online is what an aggregator has to capture to be useful &mdash; without the dealer network, you're just a thinner version of Cars24. That insight shaped the entire roadmap: dealer portal first, comparison UI second.</p>
+                <p>Second: <strong>the offline inventory is the moat.</strong> Online platforms cover roughly 20&ndash;30% of the market. The rest sits with local dealers who never list online, and without them an aggregator is a thinner version of Cars24. That shaped the roadmap: dealer portal first, comparison UI second.</p>
 
-                <p>Third: <strong>per-portal API separation pays off the first time you rotate credentials.</strong> Separate API files per portal (comparison, dealer, admin, dealer-admin) with their own auth sounded like over-engineering until the first time I needed to change auth on the dealer portal without touching the public site. Two hours of work instead of a risky cross-cutting change on a live site.</p>
+                <p>Third: <strong>per-portal API separation pays off the first time you rotate credentials.</strong> Separate API files per portal (public, dealer, site admin, dealer admin), each with its own auth, looked like over-engineering until I had to change auth on the dealer portal without touching the public site. It was a contained change instead of a cross-cutting one on a live system.</p>
 
-                <p>Fourth: <strong>Pune-first was the right call.</strong> 3,500 dealers in one city is a tractable data problem; nationwide on day one would have been a thin incomplete product. Capture one city properly, prove the unit economics, then expand. The temptation to launch everywhere at once is a vanity move that produces a worse product in every city.</p>
+                <p>Fourth: <strong>Pune-first was the right call.</strong> Roughly 3,500 dealers in one city is a tractable data problem; nationwide on day one would have been thin everywhere. Capture one city properly, prove the unit economics, then expand.</p>
 
-                <p>Fifth, and the one I'd repeat on any marketplace: <strong>"no paid placements" is a design decision, not a feature.</strong> Aggregator trust dies the moment listings stop being unbiased. Building that constraint in from day one is cheap; retrofitting it after you've taken placement money is impossible.</p>
+                <p>Fifth: <strong>&ldquo;no paid placements&rdquo; is a design decision, not a feature.</strong> Aggregator trust dies the moment listings stop being unbiased. Building that constraint in from day one is cheap; retrofitting it after taking placement money is not possible.</p>
 
                 <h2>Tech Stack</h2>
                 <div class="tech-badges">
                     <span class="tech-badge">Python</span>
                     <span class="tech-badge">PostgreSQL</span>
                     <span class="tech-badge">FastAPI</span>
-                    <span class="tech-badge">React</span>
-                    <span class="tech-badge">OpenAI</span>
+                    <span class="tech-badge">Vanilla JS + HTML</span>
+                    <span class="tech-badge">Claude (buyer agent)</span>
+                    <span class="tech-badge">Playwright scrapers</span>
                 </div>
 
                 <p style="margin-top: 32px;"><a href="https://cars180.com" target="_blank" class="btn-visit-dark">Visit Live Site &rarr;</a></p>
@@ -154,7 +170,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025. Built with first principles.</p>
+            <p>&copy; Anand Mahajan &middot; <a href="../index.html">Back to portfolio</a></p>
         </div>
     </footer>
 </body>
