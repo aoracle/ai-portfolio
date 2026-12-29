@@ -109,9 +109,9 @@
             <div class="filter-bar-wrapper" style="margin-bottom: 32px;">
                 <p style="color: #666; font-size: 0.85rem; margin-bottom: 10px; font-weight: 500;">FILTER BY TECH OR CATEGORY:</p>
                 <div class="chip-row">
-                    <span class="filter-chip active" data-filter="all">All (19)</span>
+                    <span class="filter-chip active" data-filter="all">All (20)</span>
                     <span class="filter-chip" data-filter="enterprise">Enterprise (6)</span>
-                    <span class="filter-chip" data-filter="personal">Personal AI (8)</span>
+                    <span class="filter-chip" data-filter="personal">Personal AI (9)</span>
                     <span class="filter-chip" data-filter="browser">Browser (1)</span>
                     <span class="filter-chip" data-filter="trading">Trading (1)</span>
                     <span class="filter-chip" data-filter="media">Media (3)</span>
@@ -498,6 +498,39 @@
                     </div>
                     <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Mar 2026 — Present</div><div style="margin-top: 4px;"><em>Markdown files with frontmatter make a portable, queryable memory layer.</em></div></div>
                     <a href="projects/claude-infra.html" class="btn-details">View Details →</a>
+                </div>
+<!-- Project: Engineering Library -->
+                <div class="project-card">
+                    <div class="project-badge">In Daily Use</div>
+                    <h3 class="project-title has-tooltip"><a href="projects/engineering-library.html" class="project-link">Engineering Library</a>
+                        <div class="tooltip">
+                            <strong>236 Reusable Agent Capabilities &mdash; Skills &rarr; Tuls &rarr; Jobs</strong>
+                            <p>Every hard problem solved with an AI agent gets packaged so it is never solved twice &mdash; loaded on demand by Claude, Codex or Gemini.</p>
+                            <ul>
+                                <li><strong>62 Skills:</strong> operating guides for data platforms, GUI automation, documents, meetings, infra</li>
+                                <li><strong>5 Tuls:</strong> composites with SETUP / PLAYBOOK / TROUBLESHOOTING / LEARNING_LOG</li>
+                                <li><strong>Jobs:</strong> scheduled recurrences with draft-only send policy and run budgets</li>
+                                <li><strong>219 logged lessons:</strong> dated learning logs so a mistake is made at most once</li>
+                                <li><strong>Skill Explorer:</strong> searchable, sortable, CSV-exportable inventory</li>
+                            </ul>
+                            <span class="tooltip-tech">Claude Code &bull; Agent Skills &bull; MCP &bull; Python &bull; Bash</span>
+                        </div>
+                    </h3>
+                    <p class="project-tagline">236 Agent Capabilities, One Canonical Copy Each</p>
+                    <p class="project-description">A personal library of reusable agent capabilities built over 2026: 62 deep skills, 5 composite Tuls, a scheduled Job and 168 automation commands, each with a dated learning log. Browse the full inventory in a spreadsheet-style explorer.</p>
+                    <div class="project-metrics">
+                        <span class="metric"><strong>62</strong> Skills</span>
+                        <span class="metric"><strong>5</strong> Tuls</span>
+                        <span class="metric"><strong>219</strong> Logged Lessons</span>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-badge">Claude Code</span>
+                        <span class="tech-badge">Agent Skills</span>
+                        <span class="tech-badge">MCP</span>
+                        <span class="tech-badge">Python</span>
+                    </div>
+                    <div class="card-meta" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; font-size: 0.82rem; color: #666;"><div><strong>Active:</strong> Jun 2026 &mdash; Present</div><div style="margin-top: 4px;"><em>A skill without a learning log is a document; with one, it compounds.</em></div></div>
+                    <a href="projects/engineering-library.html" class="btn-details">View Details &rarr;</a>
                 </div>
 <!-- Project: Alexa Agent Bridge -->
                 <div class="project-card">
@@ -1004,6 +1037,7 @@
                 'alexa-agent-bridge': ['personal', 'python', 'local-llm'],
                 'economist': ['personal', 'claude', 'python', 'local-llm'],
                 'knowledge-base': ['personal', 'claude', 'python'],
+                'engineering-library': ['personal', 'claude', 'mcp', 'python'],
             };
             const chips = document.querySelectorAll('.filter-chip');
             const projectCards = document.querySelectorAll('.project-card, .project-card-showcase');
